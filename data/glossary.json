@@ -1,0 +1,255 @@
+{
+  "generated_at": "2026-12-27",
+  "terms": [
+    {
+      "id": "algorithmus",
+      "term_de": "Algorithmus",
+      "term_en": "Algorithm",
+      "category": "Grundlagen",
+      "explain_de": "Ein Algorithmus ist eine klare Schritt-für-Schritt-Anleitung, mit der ein Computer eine Aufgabe löst. In der KI legt er fest, wie Daten ausgewertet und Ergebnisse berechnet werden.",
+      "explain_en": "An algorithm is a clear step-by-step set of instructions that a computer follows to solve a task. In AI, it defines how data is evaluated and how results are calculated.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14775",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "autonomes-fahren",
+      "term_de": "Autonomes Fahren",
+      "term_en": "Autonomous driving",
+      "category": "Robotik & Hardware",
+      "explain_de": "Autonomes Fahren bedeutet, dass ein Fahrzeug ohne menschliche Lenkung fährt und Verkehr, Hindernisse und Route selbst einschätzt. Wie weit das erlaubt ist, hängt von Technik, Ort und Zulassung ab.",
+      "explain_en": "Autonomous driving means that a vehicle drives without a human steering and judges traffic, obstacles and the route itself. How far this is allowed depends on the technology, the place and the approval.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14782",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "benchmark",
+      "term_de": "Benchmark",
+      "term_en": "Benchmark",
+      "category": "Sicherheit & Qualität",
+      "explain_de": "Ein Benchmark ist ein festgelegter Test, mit dem man KI-Systeme unter gleichen Bedingungen vergleicht. Er zeigt Stärken und Grenzen, gilt aber nur für die Aufgaben, die wirklich geprüft wurden.",
+      "explain_en": "A benchmark is a fixed test used to compare AI systems under the same conditions. It shows strengths and limits, but only for the tasks that were actually tested.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14799",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "chatbot",
+      "term_de": "Chatbot",
+      "term_en": "Chatbot",
+      "category": "Agenten & Alltag",
+      "explain_de": "Ein Chatbot ist ein Programm, mit dem du in normaler Sprache schreiben oder sprechen kannst. Er antwortet auf deine Fragen, kann sich aber irren, deshalb solltest du wichtige Antworten nicht ungeprüft übernehmen.",
+      "explain_en": "A chatbot is a program you can write or talk to in ordinary language. It answers your questions, but it can be wrong, so you should not rely on important answers without checking them.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14787",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "fine-tuning",
+      "term_de": "Fine-Tuning (Nachtrainieren)",
+      "term_en": "Fine-tuning",
+      "category": "Modelle & Training",
+      "explain_de": "Fine-Tuning ist das gezielte Nachtrainieren eines fertigen Modells mit zusätzlichen Beispielen. So wird es für eine bestimmte Aufgabe oder ein Fachgebiet angepasst, ohne ganz von vorn zu lernen.",
+      "explain_en": "Fine-tuning means training an existing model further with additional examples. This adapts it to a specific task or field without learning everything from scratch.",
+      "example_post_url": "https://t.me/AI_Superintelligence/17",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "generative-ki",
+      "term_de": "Generative KI",
+      "term_en": "Generative AI",
+      "category": "Grundlagen",
+      "explain_de": "Generative KI erzeugt neue Inhalte wie Text, Bilder, Musik oder 3D-Welten, statt nur vorhandene Daten einzuordnen. Das Ergebnis entsteht aus gelernten Mustern und ist keine einfach abgerufene Kopie.",
+      "explain_en": "Generative AI creates new content such as text, images, music or 3D worlds, instead of only sorting existing data. The result is built from learned patterns and is not simply a retrieved copy.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14819",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "sprachmodell",
+      "term_de": "Grosses Sprachmodell (LLM)",
+      "term_en": "Large language model (LLM)",
+      "category": "Modelle & Training",
+      "explain_de": "Ein grosses Sprachmodell ist eine KI, die an riesigen Textmengen gelernt hat, Sprache zu verstehen und fortzusetzen. Darauf bauen viele Chatbots auf, die dir Texte schreiben, übersetzen oder Fragen beantworten.",
+      "explain_en": "A large language model is an AI trained on huge amounts of text to understand and continue language. Many chatbots are built on it to write, translate or answer questions.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14778",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "halluzination",
+      "term_de": "Halluzination",
+      "term_en": "Hallucination",
+      "category": "Sicherheit & Qualität",
+      "explain_de": "Eine Halluzination ist eine Antwort einer KI, die überzeugend klingt, aber sachlich falsch oder erfunden ist. Deshalb solltest du wichtige Angaben wie Quellen, Zahlen und Zitate immer selbst prüfen.",
+      "explain_en": "A hallucination is an AI answer that sounds convincing but is factually wrong or invented. That is why you should always check important details such as sources, figures and citations yourself.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14778",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "humanoider-roboter",
+      "term_de": "Humanoider Roboter",
+      "term_en": "Humanoid robot",
+      "category": "Robotik & Hardware",
+      "explain_de": "Ein humanoider Roboter ist eine Maschine, deren Körper dem Menschen nachempfunden ist, oft mit zwei Armen und zwei Beinen. Dadurch soll er Werkzeuge und Umgebungen nutzen können, die für Menschen gebaut sind.",
+      "explain_en": "A humanoid robot is a machine whose body is modelled on the human body, often with two arms and two legs. The idea is that it can use tools and spaces built for people.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14789",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "inferenz",
+      "term_de": "Inferenz",
+      "term_en": "Inference",
+      "category": "Modelle & Training",
+      "explain_de": "Inferenz ist der Moment, in dem ein fertig trainiertes Modell eine konkrete Anfrage beantwortet. Dabei entstehen laufende Rechenkosten, weil jede Antwort erneut Rechenleistung braucht.",
+      "explain_en": "Inference is the moment when a trained model answers a specific request. It creates ongoing computing costs, because every answer needs computing power again.",
+      "example_post_url": "https://t.me/AI_Superintelligence/20",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "ki-agent",
+      "term_de": "KI-Agent",
+      "term_en": "AI agent",
+      "category": "Agenten & Alltag",
+      "explain_de": "Ein KI-Agent ist ein System, das nicht nur antwortet, sondern selbstständig Schritte plant und Werkzeuge benutzt, um ein Ziel zu erreichen. Du gibst das Ziel vor, und der Agent arbeitet mehrere Teilaufgaben ab.",
+      "explain_en": "An AI agent is a system that does not only answer, but plans steps and uses tools on its own to reach a goal. You set the goal, and the agent works through several subtasks.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14778",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "ki-chip",
+      "term_de": "KI-Chip",
+      "term_en": "AI chip",
+      "category": "Robotik & Hardware",
+      "explain_de": "Ein KI-Chip ist ein Prozessor, der auf die vielen parallelen Rechenschritte von KI-Modellen spezialisiert ist. Solche Chips machen Training und Nutzung schneller, werden dabei aber sehr heiss und brauchen viel Strom.",
+      "explain_en": "An AI chip is a processor specialised in the many parallel calculations of AI models. Such chips make training and use faster, but they get very hot and need a lot of electricity.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14781",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "maschinelles-lernen",
+      "term_de": "Maschinelles Lernen",
+      "term_en": "Machine learning",
+      "category": "Grundlagen",
+      "explain_de": "Maschinelles Lernen ist ein Teilgebiet der KI, bei dem ein System Muster aus Beispieldaten lernt, statt jede Regel fest einzuprogrammieren. So kann es später neue Fälle einschätzen, auch wenn niemand sie vorher einzeln beschrieben hat.",
+      "explain_en": "Machine learning is a branch of AI in which a system learns patterns from example data instead of having every rule programmed by hand. It can then judge new cases, even if nobody described them one by one beforehand.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14778",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "multiagenten-system",
+      "term_de": "Multiagenten-System",
+      "term_en": "Multi-agent system",
+      "category": "Agenten & Alltag",
+      "explain_de": "Ein Multiagenten-System besteht aus mehreren KI-Agenten, die eine Aufgabe gemeinsam bearbeiten. Sie können sich Teilaufgaben aufteilen und Ergebnisse austauschen, brauchen dafür aber klare Absprachen.",
+      "explain_en": "A multi-agent system consists of several AI agents that work on a task together. They can split subtasks and exchange results, but they need clear coordination to do so.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14778",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "open-source",
+      "term_de": "Open Source",
+      "term_en": "Open source",
+      "category": "Sicherheit & Qualität",
+      "explain_de": "Open Source bedeutet, dass der Code einer Software öffentlich einsehbar ist und unter den jeweiligen Lizenzbedingungen genutzt und verändert werden darf. Bei KI-Modellen spricht man ähnlich von offenen Gewichten, wenn die trainierten Modellwerte freigegeben sind.",
+      "explain_en": "Open source means that a software's code can be inspected publicly and may be used and changed under the terms of its licence. For AI models, people similarly speak of open weights when the trained model values are released.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14778",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "parameter",
+      "term_de": "Parameter",
+      "term_en": "Parameter",
+      "category": "Modelle & Training",
+      "explain_de": "Parameter sind die inneren Zahlenwerte, die ein Modell beim Training anpasst. Ihre Anzahl wird oft in Milliarden angegeben und sagt etwas über die Grösse des Modells, aber nicht allein über seine Qualität.",
+      "explain_en": "Parameters are the internal numerical values that a model adjusts during training. Their number is often given in billions and says something about the size of the model, but not by itself about its quality.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14814",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "peer-review",
+      "term_de": "Peer-Review",
+      "term_en": "Peer review",
+      "category": "Sicherheit & Qualität",
+      "explain_de": "Peer-Review ist die Begutachtung einer wissenschaftlichen Arbeit durch andere Fachleute, bevor sie in einer Zeitschrift erscheint. Die Prüfung senkt das Risiko von Fehlern, schliesst sie aber nicht vollständig aus.",
+      "explain_en": "Peer review is the assessment of a scientific paper by other experts before it is published in a journal. The check reduces the risk of errors, but it does not rule them out completely.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14806",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "reasoning",
+      "term_de": "Reasoning (Schlussfolgern)",
+      "term_en": "Reasoning",
+      "category": "Modelle & Training",
+      "explain_de": "Reasoning bedeutet, dass ein Modell eine Aufgabe in Denkschritte zerlegt, bevor es antwortet. Das kann bei Logik- und Rechenaufgaben helfen, macht die Antwort aber nicht automatisch richtig.",
+      "explain_en": "Reasoning means that a model breaks a task into thinking steps before it answers. This can help with logic and maths tasks, but it does not automatically make the answer correct.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14817",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "rechenzentrum",
+      "term_de": "Rechenzentrum",
+      "term_en": "Data center",
+      "category": "Robotik & Hardware",
+      "explain_de": "Ein Rechenzentrum ist ein Gebäude voller Server, auf denen KI-Modelle trainiert und betrieben werden. Es braucht viel Strom und Kühlung, deshalb ist seine Energieversorgung ein wichtiges Zukunftsthema.",
+      "explain_en": "A data center is a building full of servers on which AI models are trained and run. It needs a lot of electricity and cooling, so its energy supply is an important future topic.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14781",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "reinforcement-learning",
+      "term_de": "Reinforcement Learning (bestärkendes Lernen)",
+      "term_en": "Reinforcement learning",
+      "category": "Modelle & Training",
+      "explain_de": "Beim Reinforcement Learning lernt ein System durch Versuch und Rückmeldung: Gute Ergebnisse werden belohnt, schlechte nicht. So kann es Schritt für Schritt eine bessere Strategie finden.",
+      "explain_en": "In reinforcement learning, a system learns through trial and feedback: good results are rewarded and poor ones are not. Step by step, it can find a better strategy.",
+      "example_post_url": "https://t.me/AI_Superintelligence/19",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "sprachassistent",
+      "term_de": "Sprachassistent",
+      "term_en": "Voice assistant",
+      "category": "Agenten & Alltag",
+      "explain_de": "Ein Sprachassistent nimmt gesprochene Befehle entgegen und setzt sie in Aktionen oder Antworten um. So kannst du ein Gerät bedienen, ohne zu tippen, etwa im Auto oder zu Hause.",
+      "explain_en": "A voice assistant takes spoken commands and turns them into actions or answers. This lets you operate a device without typing, for example in a car or at home.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14820",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "supercomputer",
+      "term_de": "Supercomputer",
+      "term_en": "Supercomputer",
+      "category": "Robotik & Hardware",
+      "explain_de": "Ein Supercomputer ist ein besonders leistungsfähiger Rechner, der sehr grosse wissenschaftliche Berechnungen ausführt. Forschung und KI nutzen ihn, wenn normale Computer zu langsam wären.",
+      "explain_en": "A supercomputer is an especially powerful computer that carries out very large scientific calculations. Research and AI use it when ordinary computers would be too slow.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14811",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "superintelligenz",
+      "term_de": "Superintelligenz",
+      "term_en": "Superintelligence",
+      "category": "Grundlagen",
+      "explain_de": "Superintelligenz meint eine künstliche Intelligenz, die Menschen in fast allen geistigen Aufgaben deutlich übertrifft. Der Begriff beschreibt ein mögliches Ziel der Forschung, nicht ein System, das heute schon sicher existiert.",
+      "explain_en": "Superintelligence means an artificial intelligence that clearly surpasses humans in almost every mental task. The term describes a possible research goal, not a system that is known to exist today.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14801",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "token",
+      "term_de": "Token",
+      "term_en": "Token",
+      "category": "Modelle & Training",
+      "explain_de": "Ein Token ist ein kleines Textstück, zum Beispiel ein Wort oder ein Wortteil, mit dem ein Sprachmodell arbeitet. Viele Dienste messen ihre Nutzung in Tokens, deshalb beeinflusst die Textlänge den Rechenaufwand.",
+      "explain_en": "A token is a small piece of text, such as a word or part of a word, that a language model works with. Many services measure usage in tokens, so the length of a text affects the computing effort.",
+      "example_post_url": "https://t.me/AI_Superintelligence/17",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "training",
+      "term_de": "Training",
+      "term_en": "Training",
+      "category": "Modelle & Training",
+      "explain_de": "Training ist die Lernphase einer KI: Das Modell sieht sehr viele Beispiele und passt seine inneren Werte so an, dass seine Antworten besser werden. Was es dabei lernt, hängt stark von der Qualität dieser Daten ab.",
+      "explain_en": "Training is the learning phase of an AI: the model sees a very large number of examples and adjusts its internal values so that its answers improve. What it learns depends strongly on the quality of that data.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14767",
+      "added_date": "2026-12-27"
+    }
+  ]
+}

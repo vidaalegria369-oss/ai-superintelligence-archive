@@ -269,6 +269,8 @@ footer {{ padding: 18px 0 36px; color: var(--muted); font-family: system-ui, san
   <p><a href="https://t.me/KI_Superintelligenz">@KI_Superintelligenz</a> · <a href="https://t.me/KI_Superintelligenz_Hub">Hub Deutsch</a></p>
   <p><a href="https://t.me/AI_Superintelligence">@AI_Superintelligence</a> · <a href="https://t.me/AI_Superintelligence_Hub">Hub English</a></p>
   <p><a href="../index.html">Archiv · Archive</a></p>
+  <!-- ki-glossar -->
+  <p><a href="../glossar/">KI-Glossar · AI Glossary</a></p>
 </footer>
 <script type="application/json" id="tools-data">{payload}</script>
 <script>

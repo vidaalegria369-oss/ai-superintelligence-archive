@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Glossar · AI Glossary</title>
+  <meta name="description" content="KI- und Robotik-Fachbegriffe einfach erklaert, Deutsch und Englisch, mit Beispiel-Beitraegen aus @KI_Superintelligenz und @AI_Superintelligence.">
+  <link rel="canonical" href="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/glossar/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KI-Glossar · AI Glossary">
+  <meta property="og:description" content="KI- und Robotik-Fachbegriffe einfach erklaert, Deutsch und Englisch.">
+  <meta property="og:url" content="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/glossar/">
+  <meta name="robots" content="index,follow">
+  <style>
+:root { color-scheme: light; --ink:#1c1c1c; --muted:#5c5c5c; --line:#e6e2da; --paper:#f7f5f1; --card:#fff; --accent:#1f4d3a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+a { color: var(--accent); }
+header, main, footer { width:min(760px, calc(100% - 32px)); margin:0 auto; }
+header { padding: 28px 0 8px; }
+h1 { font-size: 1.8rem; line-height:1.2; margin: 0 0 8px; font-weight: 600; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 12px; }
+.toolbar input { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border:1px solid var(--line); border-radius: 8px; font: inherit; background:#fff; }
+.toolbar button, .chips button, .az button { border:1px solid var(--line); background:#fff; border-radius: 999px; padding: 8px 12px; font: inherit; cursor:pointer; }
+.toolbar button[aria-pressed="true"], .chips button[aria-pressed="true"], .az button[aria-pressed="true"] { background: var(--accent); color:#fff; border-color: var(--accent); }
+.chips, .az { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 12px; }
+.az button { min-width: 40px; padding: 6px 10px; font-family: system-ui, sans-serif; }
+.label { font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); margin: 0 0 6px; }
+.count { font-family: system-ui, sans-serif; color: var(--muted); margin: 0 0 14px; }
+.card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.86rem; margin: 0 0 6px; }
+.card h2 { font-size: 1.15rem; margin: 0 0 2px; line-height: 1.3; }
+.alt { color: var(--muted); font-style: italic; margin: 0 0 8px; }
+.card p { margin: 0 0 10px; }
+.quiet { font-family: system-ui, sans-serif; font-size: 0.95rem; }
+.letter { font-family: system-ui, sans-serif; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--accent); margin: 18px 0 8px; font-weight: 600; }
+footer { padding: 18px 0 36px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+<header>
+  <p class="meta"><a href="../index.html" data-de>Zurück zum Archiv</a><a href="../index.html" data-en hidden>Back to the archive</a></p>
+  <h1 data-de>KI-Glossar</h1>
+  <h1 data-en hidden>AI Glossary</h1>
+  <p class="lead" data-de>KI- und Robotik-Fachbegriffe aus den echten Beiträgen von @KI_Superintelligenz und @AI_Superintelligence, einfach erklärt. Suche einen Begriff, filtere nach Kategorie oder springe über A–Z.</p>
+  <p class="lead" data-en hidden>AI and robotics terms from the real posts of @KI_Superintelligenz and @AI_Superintelligence, explained in plain English. Search for a term, filter by category or jump via A–Z.</p>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Begriff suchen" aria-label="Begriff suchen" data-placeholder-de="Begriff suchen" data-placeholder-en="Search terms">
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+  <p class="label" data-de>Kategorie</p>
+  <p class="label" data-en hidden>Category</p>
+  <div class="chips" id="cats">
+    <button type="button" data-cat="all" aria-pressed="true"><span data-de>Alle</span><span data-en hidden>All</span></button>
+    <button type="button" data-cat="Grundlagen" aria-pressed="false"><span data-de>Grundlagen</span><span data-en hidden>Basics</span></button>
+    <button type="button" data-cat="Modelle &amp; Training" aria-pressed="false"><span data-de>Modelle &amp; Training</span><span data-en hidden>Models &amp; training</span></button>
+    <button type="button" data-cat="Agenten &amp; Alltag" aria-pressed="false"><span data-de>Agenten &amp; Alltag</span><span data-en hidden>Agents &amp; everyday use</span></button>
+    <button type="button" data-cat="Robotik &amp; Hardware" aria-pressed="false"><span data-de>Robotik &amp; Hardware</span><span data-en hidden>Robotics &amp; hardware</span></button>
+    <button type="button" data-cat="Sicherheit &amp; Qualität" aria-pressed="false"><span data-de>Sicherheit &amp; Qualität</span><span data-en hidden>Safety &amp; quality</span></button>
+  </div>
+  <p class="label" data-de>A–Z</p>
+  <p class="label" data-en hidden>A–Z</p>
+  <div class="az" id="az" aria-label="A–Z"></div>
+  <p class="count" id="count"></p>
+</header>
+<main id="list">
+<article class="card term" id="b-algorithmus" data-category="Grundlagen" data-de-term="Algorithmus" data-en-term="Algorithm" data-search="algorithmus algorithm grundlagen ein algorithmus ist eine klare schritt-für-schritt-anleitung, mit der ein computer eine aufgabe löst. in der ki legt er fest, wie daten ausgewertet und ergebnisse berechnet werden. an algorithm is a clear step-by-step set of instructions that a computer follows to solve a task. in ai, it defines how data is evaluated and how results are calculated.">
+  <p class="meta"><span data-cat-de>Grundlagen</span><span data-cat-en hidden>Basics</span></p>
+  <h2><span data-term-de>Algorithmus</span><span data-term-en hidden>Algorithm</span></h2>
+  <p class="alt"><span data-term-en>Algorithm</span><span data-term-de hidden>Algorithmus</span></p>
+  <p data-sum-de>Ein Algorithmus ist eine klare Schritt-für-Schritt-Anleitung, mit der ein Computer eine Aufgabe löst. In der KI legt er fest, wie Daten ausgewertet und Ergebnisse berechnet werden.</p>
+  <p data-sum-en hidden>An algorithm is a clear step-by-step set of instructions that a computer follows to solve a task. In AI, it defines how data is evaluated and how results are calculated.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14775" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14775" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-autonomes-fahren" data-category="Robotik &amp; Hardware" data-de-term="Autonomes Fahren" data-en-term="Autonomous driving" data-search="autonomes fahren autonomous driving robotik &amp; hardware autonomes fahren bedeutet, dass ein fahrzeug ohne menschliche lenkung fährt und verkehr, hindernisse und route selbst einschätzt. wie weit das erlaubt ist, hängt von technik, ort und zulassung ab. autonomous driving means that a vehicle drives without a human steering and judges traffic, obstacles and the route itself. how far this is allowed depends on the technology, the place and the approval.">
+  <p class="meta"><span data-cat-de>Robotik &amp; Hardware</span><span data-cat-en hidden>Robotics &amp; hardware</span></p>
+  <h2><span data-term-de>Autonomes Fahren</span><span data-term-en hidden>Autonomous driving</span></h2>
+  <p class="alt"><span data-term-en>Autonomous driving</span><span data-term-de hidden>Autonomes Fahren</span></p>
+  <p data-sum-de>Autonomes Fahren bedeutet, dass ein Fahrzeug ohne menschliche Lenkung fährt und Verkehr, Hindernisse und Route selbst einschätzt. Wie weit das erlaubt ist, hängt von Technik, Ort und Zulassung ab.</p>
+  <p data-sum-en hidden>Autonomous driving means that a vehicle drives without a human steering and judges traffic, obstacles and the route itself. How far this is allowed depends on the technology, the place and the approval.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14782" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14782" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-benchmark" data-category="Sicherheit &amp; Qualität" data-de-term="Benchmark" data-en-term="Benchmark" data-search="benchmark benchmark sicherheit &amp; qualität ein benchmark ist ein festgelegter test, mit dem man ki-systeme unter gleichen bedingungen vergleicht. er zeigt stärken und grenzen, gilt aber nur für die aufgaben, die wirklich geprüft wurden. a benchmark is a fixed test used to compare ai systems under the same conditions. it shows strengths and limits, but only for the tasks that were actually tested.">
+  <p class="meta"><span data-cat-de>Sicherheit &amp; Qualität</span><span data-cat-en hidden>Safety &amp; quality</span></p>
+  <h2><span data-term-de>Benchmark</span><span data-term-en hidden>Benchmark</span></h2>
+  <p class="alt"><span data-term-en>Benchmark</span><span data-term-de hidden>Benchmark</span></p>
+  <p data-sum-de>Ein Benchmark ist ein festgelegter Test, mit dem man KI-Systeme unter gleichen Bedingungen vergleicht. Er zeigt Stärken und Grenzen, gilt aber nur für die Aufgaben, die wirklich geprüft wurden.</p>
+  <p data-sum-en hidden>A benchmark is a fixed test used to compare AI systems under the same conditions. It shows strengths and limits, but only for the tasks that were actually tested.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14799" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14799" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-chatbot" data-category="Agenten &amp; Alltag" data-de-term="Chatbot" data-en-term="Chatbot" data-search="chatbot chatbot agenten &amp; alltag ein chatbot ist ein programm, mit dem du in normaler sprache schreiben oder sprechen kannst. er antwortet auf deine fragen, kann sich aber irren, deshalb solltest du wichtige antworten nicht ungeprüft übernehmen. a chatbot is a program you can write or talk to in ordinary language. it answers your questions, but it can be wrong, so you should not rely on important answers without checking them.">
+  <p class="meta"><span data-cat-de>Agenten &amp; Alltag</span><span data-cat-en hidden>Agents &amp; everyday use</span></p>
+  <h2><span data-term-de>Chatbot</span><span data-term-en hidden>Chatbot</span></h2>
+  <p class="alt"><span data-term-en>Chatbot</span><span data-term-de hidden>Chatbot</span></p>
+  <p data-sum-de>Ein Chatbot ist ein Programm, mit dem du in normaler Sprache schreiben oder sprechen kannst. Er antwortet auf deine Fragen, kann sich aber irren, deshalb solltest du wichtige Antworten nicht ungeprüft übernehmen.</p>
+  <p data-sum-en hidden>A chatbot is a program you can write or talk to in ordinary language. It answers your questions, but it can be wrong, so you should not rely on important answers without checking them.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14787" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14787" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-fine-tuning" data-category="Modelle &amp; Training" data-de-term="Fine-Tuning (Nachtrainieren)" data-en-term="Fine-tuning" data-search="fine-tuning (nachtrainieren) fine-tuning modelle &amp; training fine-tuning ist das gezielte nachtrainieren eines fertigen modells mit zusätzlichen beispielen. so wird es für eine bestimmte aufgabe oder ein fachgebiet angepasst, ohne ganz von vorn zu lernen. fine-tuning means training an existing model further with additional examples. this adapts it to a specific task or field without learning everything from scratch.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Fine-Tuning (Nachtrainieren)</span><span data-term-en hidden>Fine-tuning</span></h2>
+  <p class="alt"><span data-term-en>Fine-tuning</span><span data-term-de hidden>Fine-Tuning (Nachtrainieren)</span></p>
+  <p data-sum-de>Fine-Tuning ist das gezielte Nachtrainieren eines fertigen Modells mit zusätzlichen Beispielen. So wird es für eine bestimmte Aufgabe oder ein Fachgebiet angepasst, ohne ganz von vorn zu lernen.</p>
+  <p data-sum-en hidden>Fine-tuning means training an existing model further with additional examples. This adapts it to a specific task or field without learning everything from scratch.</p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/17" data-de>Beispiel im Kanal</a><a href="https://t.me/AI_Superintelligence/17" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-generative-ki" data-category="Grundlagen" data-de-term="Generative KI" data-en-term="Generative AI" data-search="generative ki generative ai grundlagen generative ki erzeugt neue inhalte wie text, bilder, musik oder 3d-welten, statt nur vorhandene daten einzuordnen. das ergebnis entsteht aus gelernten mustern und ist keine einfach abgerufene kopie. generative ai creates new content such as text, images, music or 3d worlds, instead of only sorting existing data. the result is built from learned patterns and is not simply a retrieved copy.">
+  <p class="meta"><span data-cat-de>Grundlagen</span><span data-cat-en hidden>Basics</span></p>
+  <h2><span data-term-de>Generative KI</span><span data-term-en hidden>Generative AI</span></h2>
+  <p class="alt"><span data-term-en>Generative AI</span><span data-term-de hidden>Generative KI</span></p>
+  <p data-sum-de>Generative KI erzeugt neue Inhalte wie Text, Bilder, Musik oder 3D-Welten, statt nur vorhandene Daten einzuordnen. Das Ergebnis entsteht aus gelernten Mustern und ist keine einfach abgerufene Kopie.</p>
+  <p data-sum-en hidden>Generative AI creates new content such as text, images, music or 3D worlds, instead of only sorting existing data. The result is built from learned patterns and is not simply a retrieved copy.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14819" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14819" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-sprachmodell" data-category="Modelle &amp; Training" data-de-term="Grosses Sprachmodell (LLM)" data-en-term="Large language model (LLM)" data-search="grosses sprachmodell (llm) large language model (llm) modelle &amp; training ein grosses sprachmodell ist eine ki, die an riesigen textmengen gelernt hat, sprache zu verstehen und fortzusetzen. darauf bauen viele chatbots auf, die dir texte schreiben, übersetzen oder fragen beantworten. a large language model is an ai trained on huge amounts of text to understand and continue language. many chatbots are built on it to write, translate or answer questions.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Grosses Sprachmodell (LLM)</span><span data-term-en hidden>Large language model (LLM)</span></h2>
+  <p class="alt"><span data-term-en>Large language model (LLM)</span><span data-term-de hidden>Grosses Sprachmodell (LLM)</span></p>
+  <p data-sum-de>Ein grosses Sprachmodell ist eine KI, die an riesigen Textmengen gelernt hat, Sprache zu verstehen und fortzusetzen. Darauf bauen viele Chatbots auf, die dir Texte schreiben, übersetzen oder Fragen beantworten.</p>
+  <p data-sum-en hidden>A large language model is an AI trained on huge amounts of text to understand and continue language. Many chatbots are built on it to write, translate or answer questions.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14778" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-halluzination" data-category="Sicherheit &amp; Qualität" data-de-term="Halluzination" data-en-term="Hallucination" data-search="halluzination hallucination sicherheit &amp; qualität eine halluzination ist eine antwort einer ki, die überzeugend klingt, aber sachlich falsch oder erfunden ist. deshalb solltest du wichtige angaben wie quellen, zahlen und zitate immer selbst prüfen. a hallucination is an ai answer that sounds convincing but is factually wrong or invented. that is why you should always check important details such as sources, figures and citations yourself.">
+  <p class="meta"><span data-cat-de>Sicherheit &amp; Qualität</span><span data-cat-en hidden>Safety &amp; quality</span></p>
+  <h2><span data-term-de>Halluzination</span><span data-term-en hidden>Hallucination</span></h2>
+  <p class="alt"><span data-term-en>Hallucination</span><span data-term-de hidden>Halluzination</span></p>
+  <p data-sum-de>Eine Halluzination ist eine Antwort einer KI, die überzeugend klingt, aber sachlich falsch oder erfunden ist. Deshalb solltest du wichtige Angaben wie Quellen, Zahlen und Zitate immer selbst prüfen.</p>
+  <p data-sum-en hidden>A hallucination is an AI answer that sounds convincing but is factually wrong or invented. That is why you should always check important details such as sources, figures and citations yourself.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14778" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-humanoider-roboter" data-category="Robotik &amp; Hardware" data-de-term="Humanoider Roboter" data-en-term="Humanoid robot" data-search="humanoider roboter humanoid robot robotik &amp; hardware ein humanoider roboter ist eine maschine, deren körper dem menschen nachempfunden ist, oft mit zwei armen und zwei beinen. dadurch soll er werkzeuge und umgebungen nutzen können, die für menschen gebaut sind. a humanoid robot is a machine whose body is modelled on the human body, often with two arms and two legs. the idea is that it can use tools and spaces built for people.">
+  <p class="meta"><span data-cat-de>Robotik &amp; Hardware</span><span data-cat-en hidden>Robotics &amp; hardware</span></p>
+  <h2><span data-term-de>Humanoider Roboter</span><span data-term-en hidden>Humanoid robot</span></h2>
+  <p class="alt"><span data-term-en>Humanoid robot</span><span data-term-de hidden>Humanoider Roboter</span></p>
+  <p data-sum-de>Ein humanoider Roboter ist eine Maschine, deren Körper dem Menschen nachempfunden ist, oft mit zwei Armen und zwei Beinen. Dadurch soll er Werkzeuge und Umgebungen nutzen können, die für Menschen gebaut sind.</p>
+  <p data-sum-en hidden>A humanoid robot is a machine whose body is modelled on the human body, often with two arms and two legs. The idea is that it can use tools and spaces built for people.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14789" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14789" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-inferenz" data-category="Modelle &amp; Training" data-de-term="Inferenz" data-en-term="Inference" data-search="inferenz inference modelle &amp; training inferenz ist der moment, in dem ein fertig trainiertes modell eine konkrete anfrage beantwortet. dabei entstehen laufende rechenkosten, weil jede antwort erneut rechenleistung braucht. inference is the moment when a trained model answers a specific request. it creates ongoing computing costs, because every answer needs computing power again.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Inferenz</span><span data-term-en hidden>Inference</span></h2>
+  <p class="alt"><span data-term-en>Inference</span><span data-term-de hidden>Inferenz</span></p>
+  <p data-sum-de>Inferenz ist der Moment, in dem ein fertig trainiertes Modell eine konkrete Anfrage beantwortet. Dabei entstehen laufende Rechenkosten, weil jede Antwort erneut Rechenleistung braucht.</p>
+  <p data-sum-en hidden>Inference is the moment when a trained model answers a specific request. It creates ongoing computing costs, because every answer needs computing power again.</p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/20" data-de>Beispiel im Kanal</a><a href="https://t.me/AI_Superintelligence/20" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-ki-agent" data-category="Agenten &amp; Alltag" data-de-term="KI-Agent" data-en-term="AI agent" data-search="ki-agent ai agent agenten &amp; alltag ein ki-agent ist ein system, das nicht nur antwortet, sondern selbstständig schritte plant und werkzeuge benutzt, um ein ziel zu erreichen. du gibst das ziel vor, und der agent arbeitet mehrere teilaufgaben ab. an ai agent is a system that does not only answer, but plans steps and uses tools on its own to reach a goal. you set the goal, and the agent works through several subtasks.">
+  <p class="meta"><span data-cat-de>Agenten &amp; Alltag</span><span data-cat-en hidden>Agents &amp; everyday use</span></p>
+  <h2><span data-term-de>KI-Agent</span><span data-term-en hidden>AI agent</span></h2>
+  <p class="alt"><span data-term-en>AI agent</span><span data-term-de hidden>KI-Agent</span></p>
+  <p data-sum-de>Ein KI-Agent ist ein System, das nicht nur antwortet, sondern selbstständig Schritte plant und Werkzeuge benutzt, um ein Ziel zu erreichen. Du gibst das Ziel vor, und der Agent arbeitet mehrere Teilaufgaben ab.</p>
+  <p data-sum-en hidden>An AI agent is a system that does not only answer, but plans steps and uses tools on its own to reach a goal. You set the goal, and the agent works through several subtasks.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14778" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-ki-chip" data-category="Robotik &amp; Hardware" data-de-term="KI-Chip" data-en-term="AI chip" data-search="ki-chip ai chip robotik &amp; hardware ein ki-chip ist ein prozessor, der auf die vielen parallelen rechenschritte von ki-modellen spezialisiert ist. solche chips machen training und nutzung schneller, werden dabei aber sehr heiss und brauchen viel strom. an ai chip is a processor specialised in the many parallel calculations of ai models. such chips make training and use faster, but they get very hot and need a lot of electricity.">
+  <p class="meta"><span data-cat-de>Robotik &amp; Hardware</span><span data-cat-en hidden>Robotics &amp; hardware</span></p>
+  <h2><span data-term-de>KI-Chip</span><span data-term-en hidden>AI chip</span></h2>
+  <p class="alt"><span data-term-en>AI chip</span><span data-term-de hidden>KI-Chip</span></p>
+  <p data-sum-de>Ein KI-Chip ist ein Prozessor, der auf die vielen parallelen Rechenschritte von KI-Modellen spezialisiert ist. Solche Chips machen Training und Nutzung schneller, werden dabei aber sehr heiss und brauchen viel Strom.</p>
+  <p data-sum-en hidden>An AI chip is a processor specialised in the many parallel calculations of AI models. Such chips make training and use faster, but they get very hot and need a lot of electricity.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14781" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14781" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-maschinelles-lernen" data-category="Grundlagen" data-de-term="Maschinelles Lernen" data-en-term="Machine learning" data-search="maschinelles lernen machine learning grundlagen maschinelles lernen ist ein teilgebiet der ki, bei dem ein system muster aus beispieldaten lernt, statt jede regel fest einzuprogrammieren. so kann es später neue fälle einschätzen, auch wenn niemand sie vorher einzeln beschrieben hat. machine learning is a branch of ai in which a system learns patterns from example data instead of having every rule programmed by hand. it can then judge new cases, even if nobody described them one by one beforehand.">
+  <p class="meta"><span data-cat-de>Grundlagen</span><span data-cat-en hidden>Basics</span></p>
+  <h2><span data-term-de>Maschinelles Lernen</span><span data-term-en hidden>Machine learning</span></h2>
+  <p class="alt"><span data-term-en>Machine learning</span><span data-term-de hidden>Maschinelles Lernen</span></p>
+  <p data-sum-de>Maschinelles Lernen ist ein Teilgebiet der KI, bei dem ein System Muster aus Beispieldaten lernt, statt jede Regel fest einzuprogrammieren. So kann es später neue Fälle einschätzen, auch wenn niemand sie vorher einzeln beschrieben hat.</p>
+  <p data-sum-en hidden>Machine learning is a branch of AI in which a system learns patterns from example data instead of having every rule programmed by hand. It can then judge new cases, even if nobody described them one by one beforehand.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14778" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-multiagenten-system" data-category="Agenten &amp; Alltag" data-de-term="Multiagenten-System" data-en-term="Multi-agent system" data-search="multiagenten-system multi-agent system agenten &amp; alltag ein multiagenten-system besteht aus mehreren ki-agenten, die eine aufgabe gemeinsam bearbeiten. sie können sich teilaufgaben aufteilen und ergebnisse austauschen, brauchen dafür aber klare absprachen. a multi-agent system consists of several ai agents that work on a task together. they can split subtasks and exchange results, but they need clear coordination to do so.">
+  <p class="meta"><span data-cat-de>Agenten &amp; Alltag</span><span data-cat-en hidden>Agents &amp; everyday use</span></p>
+  <h2><span data-term-de>Multiagenten-System</span><span data-term-en hidden>Multi-agent system</span></h2>
+  <p class="alt"><span data-term-en>Multi-agent system</span><span data-term-de hidden>Multiagenten-System</span></p>
+  <p data-sum-de>Ein Multiagenten-System besteht aus mehreren KI-Agenten, die eine Aufgabe gemeinsam bearbeiten. Sie können sich Teilaufgaben aufteilen und Ergebnisse austauschen, brauchen dafür aber klare Absprachen.</p>
+  <p data-sum-en hidden>A multi-agent system consists of several AI agents that work on a task together. They can split subtasks and exchange results, but they need clear coordination to do so.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14778" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-open-source" data-category="Sicherheit &amp; Qualität" data-de-term="Open Source" data-en-term="Open source" data-search="open source open source sicherheit &amp; qualität open source bedeutet, dass der code einer software öffentlich einsehbar ist und unter den jeweiligen lizenzbedingungen genutzt und verändert werden darf. bei ki-modellen spricht man ähnlich von offenen gewichten, wenn die trainierten modellwerte freigegeben sind. open source means that a software&#x27;s code can be inspected publicly and may be used and changed under the terms of its licence. for ai models, people similarly speak of open weights when the trained model values are released.">
+  <p class="meta"><span data-cat-de>Sicherheit &amp; Qualität</span><span data-cat-en hidden>Safety &amp; quality</span></p>
+  <h2><span data-term-de>Open Source</span><span data-term-en hidden>Open source</span></h2>
+  <p class="alt"><span data-term-en>Open source</span><span data-term-de hidden>Open Source</span></p>
+  <p data-sum-de>Open Source bedeutet, dass der Code einer Software öffentlich einsehbar ist und unter den jeweiligen Lizenzbedingungen genutzt und verändert werden darf. Bei KI-Modellen spricht man ähnlich von offenen Gewichten, wenn die trainierten Modellwerte freigegeben sind.</p>
+  <p data-sum-en hidden>Open source means that a software&#x27;s code can be inspected publicly and may be used and changed under the terms of its licence. For AI models, people similarly speak of open weights when the trained model values are released.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14778" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-parameter" data-category="Modelle &amp; Training" data-de-term="Parameter" data-en-term="Parameter" data-search="parameter parameter modelle &amp; training parameter sind die inneren zahlenwerte, die ein modell beim training anpasst. ihre anzahl wird oft in milliarden angegeben und sagt etwas über die grösse des modells, aber nicht allein über seine qualität. parameters are the internal numerical values that a model adjusts during training. their number is often given in billions and says something about the size of the model, but not by itself about its quality.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Parameter</span><span data-term-en hidden>Parameter</span></h2>
+  <p class="alt"><span data-term-en>Parameter</span><span data-term-de hidden>Parameter</span></p>
+  <p data-sum-de>Parameter sind die inneren Zahlenwerte, die ein Modell beim Training anpasst. Ihre Anzahl wird oft in Milliarden angegeben und sagt etwas über die Grösse des Modells, aber nicht allein über seine Qualität.</p>
+  <p data-sum-en hidden>Parameters are the internal numerical values that a model adjusts during training. Their number is often given in billions and says something about the size of the model, but not by itself about its quality.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14814" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14814" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-peer-review" data-category="Sicherheit &amp; Qualität" data-de-term="Peer-Review" data-en-term="Peer review" data-search="peer-review peer review sicherheit &amp; qualität peer-review ist die begutachtung einer wissenschaftlichen arbeit durch andere fachleute, bevor sie in einer zeitschrift erscheint. die prüfung senkt das risiko von fehlern, schliesst sie aber nicht vollständig aus. peer review is the assessment of a scientific paper by other experts before it is published in a journal. the check reduces the risk of errors, but it does not rule them out completely.">
+  <p class="meta"><span data-cat-de>Sicherheit &amp; Qualität</span><span data-cat-en hidden>Safety &amp; quality</span></p>
+  <h2><span data-term-de>Peer-Review</span><span data-term-en hidden>Peer review</span></h2>
+  <p class="alt"><span data-term-en>Peer review</span><span data-term-de hidden>Peer-Review</span></p>
+  <p data-sum-de>Peer-Review ist die Begutachtung einer wissenschaftlichen Arbeit durch andere Fachleute, bevor sie in einer Zeitschrift erscheint. Die Prüfung senkt das Risiko von Fehlern, schliesst sie aber nicht vollständig aus.</p>
+  <p data-sum-en hidden>Peer review is the assessment of a scientific paper by other experts before it is published in a journal. The check reduces the risk of errors, but it does not rule them out completely.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14806" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14806" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-reasoning" data-category="Modelle &amp; Training" data-de-term="Reasoning (Schlussfolgern)" data-en-term="Reasoning" data-search="reasoning (schlussfolgern) reasoning modelle &amp; training reasoning bedeutet, dass ein modell eine aufgabe in denkschritte zerlegt, bevor es antwortet. das kann bei logik- und rechenaufgaben helfen, macht die antwort aber nicht automatisch richtig. reasoning means that a model breaks a task into thinking steps before it answers. this can help with logic and maths tasks, but it does not automatically make the answer correct.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Reasoning (Schlussfolgern)</span><span data-term-en hidden>Reasoning</span></h2>
+  <p class="alt"><span data-term-en>Reasoning</span><span data-term-de hidden>Reasoning (Schlussfolgern)</span></p>
+  <p data-sum-de>Reasoning bedeutet, dass ein Modell eine Aufgabe in Denkschritte zerlegt, bevor es antwortet. Das kann bei Logik- und Rechenaufgaben helfen, macht die Antwort aber nicht automatisch richtig.</p>
+  <p data-sum-en hidden>Reasoning means that a model breaks a task into thinking steps before it answers. This can help with logic and maths tasks, but it does not automatically make the answer correct.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14817" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14817" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-rechenzentrum" data-category="Robotik &amp; Hardware" data-de-term="Rechenzentrum" data-en-term="Data center" data-search="rechenzentrum data center robotik &amp; hardware ein rechenzentrum ist ein gebäude voller server, auf denen ki-modelle trainiert und betrieben werden. es braucht viel strom und kühlung, deshalb ist seine energieversorgung ein wichtiges zukunftsthema. a data center is a building full of servers on which ai models are trained and run. it needs a lot of electricity and cooling, so its energy supply is an important future topic.">
+  <p class="meta"><span data-cat-de>Robotik &amp; Hardware</span><span data-cat-en hidden>Robotics &amp; hardware</span></p>
+  <h2><span data-term-de>Rechenzentrum</span><span data-term-en hidden>Data center</span></h2>
+  <p class="alt"><span data-term-en>Data center</span><span data-term-de hidden>Rechenzentrum</span></p>
+  <p data-sum-de>Ein Rechenzentrum ist ein Gebäude voller Server, auf denen KI-Modelle trainiert und betrieben werden. Es braucht viel Strom und Kühlung, deshalb ist seine Energieversorgung ein wichtiges Zukunftsthema.</p>
+  <p data-sum-en hidden>A data center is a building full of servers on which AI models are trained and run. It needs a lot of electricity and cooling, so its energy supply is an important future topic.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14781" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14781" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-reinforcement-learning" data-category="Modelle &amp; Training" data-de-term="Reinforcement Learning (bestärkendes Lernen)" data-en-term="Reinforcement learning" data-search="reinforcement learning (bestärkendes lernen) reinforcement learning modelle &amp; training beim reinforcement learning lernt ein system durch versuch und rückmeldung: gute ergebnisse werden belohnt, schlechte nicht. so kann es schritt für schritt eine bessere strategie finden. in reinforcement learning, a system learns through trial and feedback: good results are rewarded and poor ones are not. step by step, it can find a better strategy.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Reinforcement Learning (bestärkendes Lernen)</span><span data-term-en hidden>Reinforcement learning</span></h2>
+  <p class="alt"><span data-term-en>Reinforcement learning</span><span data-term-de hidden>Reinforcement Learning (bestärkendes Lernen)</span></p>
+  <p data-sum-de>Beim Reinforcement Learning lernt ein System durch Versuch und Rückmeldung: Gute Ergebnisse werden belohnt, schlechte nicht. So kann es Schritt für Schritt eine bessere Strategie finden.</p>
+  <p data-sum-en hidden>In reinforcement learning, a system learns through trial and feedback: good results are rewarded and poor ones are not. Step by step, it can find a better strategy.</p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/19" data-de>Beispiel im Kanal</a><a href="https://t.me/AI_Superintelligence/19" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-sprachassistent" data-category="Agenten &amp; Alltag" data-de-term="Sprachassistent" data-en-term="Voice assistant" data-search="sprachassistent voice assistant agenten &amp; alltag ein sprachassistent nimmt gesprochene befehle entgegen und setzt sie in aktionen oder antworten um. so kannst du ein gerät bedienen, ohne zu tippen, etwa im auto oder zu hause. a voice assistant takes spoken commands and turns them into actions or answers. this lets you operate a device without typing, for example in a car or at home.">
+  <p class="meta"><span data-cat-de>Agenten &amp; Alltag</span><span data-cat-en hidden>Agents &amp; everyday use</span></p>
+  <h2><span data-term-de>Sprachassistent</span><span data-term-en hidden>Voice assistant</span></h2>
+  <p class="alt"><span data-term-en>Voice assistant</span><span data-term-de hidden>Sprachassistent</span></p>
+  <p data-sum-de>Ein Sprachassistent nimmt gesprochene Befehle entgegen und setzt sie in Aktionen oder Antworten um. So kannst du ein Gerät bedienen, ohne zu tippen, etwa im Auto oder zu Hause.</p>
+  <p data-sum-en hidden>A voice assistant takes spoken commands and turns them into actions or answers. This lets you operate a device without typing, for example in a car or at home.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14820" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14820" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-supercomputer" data-category="Robotik &amp; Hardware" data-de-term="Supercomputer" data-en-term="Supercomputer" data-search="supercomputer supercomputer robotik &amp; hardware ein supercomputer ist ein besonders leistungsfähiger rechner, der sehr grosse wissenschaftliche berechnungen ausführt. forschung und ki nutzen ihn, wenn normale computer zu langsam wären. a supercomputer is an especially powerful computer that carries out very large scientific calculations. research and ai use it when ordinary computers would be too slow.">
+  <p class="meta"><span data-cat-de>Robotik &amp; Hardware</span><span data-cat-en hidden>Robotics &amp; hardware</span></p>
+  <h2><span data-term-de>Supercomputer</span><span data-term-en hidden>Supercomputer</span></h2>
+  <p class="alt"><span data-term-en>Supercomputer</span><span data-term-de hidden>Supercomputer</span></p>
+  <p data-sum-de>Ein Supercomputer ist ein besonders leistungsfähiger Rechner, der sehr grosse wissenschaftliche Berechnungen ausführt. Forschung und KI nutzen ihn, wenn normale Computer zu langsam wären.</p>
+  <p data-sum-en hidden>A supercomputer is an especially powerful computer that carries out very large scientific calculations. Research and AI use it when ordinary computers would be too slow.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14811" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14811" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-superintelligenz" data-category="Grundlagen" data-de-term="Superintelligenz" data-en-term="Superintelligence" data-search="superintelligenz superintelligence grundlagen superintelligenz meint eine künstliche intelligenz, die menschen in fast allen geistigen aufgaben deutlich übertrifft. der begriff beschreibt ein mögliches ziel der forschung, nicht ein system, das heute schon sicher existiert. superintelligence means an artificial intelligence that clearly surpasses humans in almost every mental task. the term describes a possible research goal, not a system that is known to exist today.">
+  <p class="meta"><span data-cat-de>Grundlagen</span><span data-cat-en hidden>Basics</span></p>
+  <h2><span data-term-de>Superintelligenz</span><span data-term-en hidden>Superintelligence</span></h2>
+  <p class="alt"><span data-term-en>Superintelligence</span><span data-term-de hidden>Superintelligenz</span></p>
+  <p data-sum-de>Superintelligenz meint eine künstliche Intelligenz, die Menschen in fast allen geistigen Aufgaben deutlich übertrifft. Der Begriff beschreibt ein mögliches Ziel der Forschung, nicht ein System, das heute schon sicher existiert.</p>
+  <p data-sum-en hidden>Superintelligence means an artificial intelligence that clearly surpasses humans in almost every mental task. The term describes a possible research goal, not a system that is known to exist today.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14801" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14801" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-token" data-category="Modelle &amp; Training" data-de-term="Token" data-en-term="Token" data-search="token token modelle &amp; training ein token ist ein kleines textstück, zum beispiel ein wort oder ein wortteil, mit dem ein sprachmodell arbeitet. viele dienste messen ihre nutzung in tokens, deshalb beeinflusst die textlänge den rechenaufwand. a token is a small piece of text, such as a word or part of a word, that a language model works with. many services measure usage in tokens, so the length of a text affects the computing effort.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Token</span><span data-term-en hidden>Token</span></h2>
+  <p class="alt"><span data-term-en>Token</span><span data-term-de hidden>Token</span></p>
+  <p data-sum-de>Ein Token ist ein kleines Textstück, zum Beispiel ein Wort oder ein Wortteil, mit dem ein Sprachmodell arbeitet. Viele Dienste messen ihre Nutzung in Tokens, deshalb beeinflusst die Textlänge den Rechenaufwand.</p>
+  <p data-sum-en hidden>A token is a small piece of text, such as a word or part of a word, that a language model works with. Many services measure usage in tokens, so the length of a text affects the computing effort.</p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/17" data-de>Beispiel im Kanal</a><a href="https://t.me/AI_Superintelligence/17" data-en hidden>Example post</a></p>
+</article>
+<article class="card term" id="b-training" data-category="Modelle &amp; Training" data-de-term="Training" data-en-term="Training" data-search="training training modelle &amp; training training ist die lernphase einer ki: das modell sieht sehr viele beispiele und passt seine inneren werte so an, dass seine antworten besser werden. was es dabei lernt, hängt stark von der qualität dieser daten ab. training is the learning phase of an ai: the model sees a very large number of examples and adjusts its internal values so that its answers improve. what it learns depends strongly on the quality of that data.">
+  <p class="meta"><span data-cat-de>Modelle &amp; Training</span><span data-cat-en hidden>Models &amp; training</span></p>
+  <h2><span data-term-de>Training</span><span data-term-en hidden>Training</span></h2>
+  <p class="alt"><span data-term-en>Training</span><span data-term-de hidden>Training</span></p>
+  <p data-sum-de>Training ist die Lernphase einer KI: Das Modell sieht sehr viele Beispiele und passt seine inneren Werte so an, dass seine Antworten besser werden. Was es dabei lernt, hängt stark von der Qualität dieser Daten ab.</p>
+  <p data-sum-en hidden>Training is the learning phase of an AI: the model sees a very large number of examples and adjusts its internal values so that its answers improve. What it learns depends strongly on the quality of that data.</p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14767" data-de>Beispiel im Kanal</a><a href="https://t.me/KI_Superintelligenz/14767" data-en hidden>Example post</a></p>
+</article>
+<p id="empty" hidden data-de>Keine Treffer.</p>
+<p id="empty-en" hidden data-en>No matches.</p>
+</main>
+<footer>
+  <p><a href="../index.html">Archiv · Archive</a> · <a href="../tools/">KI-Tool-Verzeichnis · AI Tool Directory</a></p>
+  <p><a href="https://t.me/KI_Superintelligenz">@KI_Superintelligenz</a> · <a href="https://t.me/KI_Superintelligenz_Hub">Hub Deutsch</a></p>
+  <p><a href="https://t.me/AI_Superintelligence">@AI_Superintelligence</a> · <a href="https://t.me/AI_Superintelligence_Hub">Hub English</a></p>
+</footer>
+<script type="application/json" id="glossary-data">[{"id": "algorithmus", "term_de": "Algorithmus", "term_en": "Algorithm", "category": "Grundlagen", "explain_de": "Ein Algorithmus ist eine klare Schritt-für-Schritt-Anleitung, mit der ein Computer eine Aufgabe löst. In der KI legt er fest, wie Daten ausgewertet und Ergebnisse berechnet werden.", "explain_en": "An algorithm is a clear step-by-step set of instructions that a computer follows to solve a task. In AI, it defines how data is evaluated and how results are calculated.", "example_post_url": "https://t.me/KI_Superintelligenz/14775", "added_date": "2026-12-27"}, {"id": "autonomes-fahren", "term_de": "Autonomes Fahren", "term_en": "Autonomous driving", "category": "Robotik & Hardware", "explain_de": "Autonomes Fahren bedeutet, dass ein Fahrzeug ohne menschliche Lenkung fährt und Verkehr, Hindernisse und Route selbst einschätzt. Wie weit das erlaubt ist, hängt von Technik, Ort und Zulassung ab.", "explain_en": "Autonomous driving means that a vehicle drives without a human steering and judges traffic, obstacles and the route itself. How far this is allowed depends on the technology, the place and the approval.", "example_post_url": "https://t.me/KI_Superintelligenz/14782", "added_date": "2026-12-27"}, {"id": "benchmark", "term_de": "Benchmark", "term_en": "Benchmark", "category": "Sicherheit & Qualität", "explain_de": "Ein Benchmark ist ein festgelegter Test, mit dem man KI-Systeme unter gleichen Bedingungen vergleicht. Er zeigt Stärken und Grenzen, gilt aber nur für die Aufgaben, die wirklich geprüft wurden.", "explain_en": "A benchmark is a fixed test used to compare AI systems under the same conditions. It shows strengths and limits, but only for the tasks that were actually tested.", "example_post_url": "https://t.me/KI_Superintelligenz/14799", "added_date": "2026-12-27"}, {"id": "chatbot", "term_de": "Chatbot", "term_en": "Chatbot", "category": "Agenten & Alltag", "explain_de": "Ein Chatbot ist ein Programm, mit dem du in normaler Sprache schreiben oder sprechen kannst. Er antwortet auf deine Fragen, kann sich aber irren, deshalb solltest du wichtige Antworten nicht ungeprüft übernehmen.", "explain_en": "A chatbot is a program you can write or talk to in ordinary language. It answers your questions, but it can be wrong, so you should not rely on important answers without checking them.", "example_post_url": "https://t.me/KI_Superintelligenz/14787", "added_date": "2026-12-27"}, {"id": "fine-tuning", "term_de": "Fine-Tuning (Nachtrainieren)", "term_en": "Fine-tuning", "category": "Modelle & Training", "explain_de": "Fine-Tuning ist das gezielte Nachtrainieren eines fertigen Modells mit zusätzlichen Beispielen. So wird es für eine bestimmte Aufgabe oder ein Fachgebiet angepasst, ohne ganz von vorn zu lernen.", "explain_en": "Fine-tuning means training an existing model further with additional examples. This adapts it to a specific task or field without learning everything from scratch.", "example_post_url": "https://t.me/AI_Superintelligence/17", "added_date": "2026-12-27"}, {"id": "generative-ki", "term_de": "Generative KI", "term_en": "Generative AI", "category": "Grundlagen", "explain_de": "Generative KI erzeugt neue Inhalte wie Text, Bilder, Musik oder 3D-Welten, statt nur vorhandene Daten einzuordnen. Das Ergebnis entsteht aus gelernten Mustern und ist keine einfach abgerufene Kopie.", "explain_en": "Generative AI creates new content such as text, images, music or 3D worlds, instead of only sorting existing data. The result is built from learned patterns and is not simply a retrieved copy.", "example_post_url": "https://t.me/KI_Superintelligenz/14819", "added_date": "2026-12-27"}, {"id": "sprachmodell", "term_de": "Grosses Sprachmodell (LLM)", "term_en": "Large language model (LLM)", "category": "Modelle & Training", "explain_de": "Ein grosses Sprachmodell ist eine KI, die an riesigen Textmengen gelernt hat, Sprache zu verstehen und fortzusetzen. Darauf bauen viele Chatbots auf, die dir Texte schreiben, übersetzen oder Fragen beantworten.", "explain_en": "A large language model is an AI trained on huge amounts of text to understand and continue language. Many chatbots are built on it to write, translate or answer questions.", "example_post_url": "https://t.me/KI_Superintelligenz/14778", "added_date": "2026-12-27"}, {"id": "halluzination", "term_de": "Halluzination", "term_en": "Hallucination", "category": "Sicherheit & Qualität", "explain_de": "Eine Halluzination ist eine Antwort einer KI, die überzeugend klingt, aber sachlich falsch oder erfunden ist. Deshalb solltest du wichtige Angaben wie Quellen, Zahlen und Zitate immer selbst prüfen.", "explain_en": "A hallucination is an AI answer that sounds convincing but is factually wrong or invented. That is why you should always check important details such as sources, figures and citations yourself.", "example_post_url": "https://t.me/KI_Superintelligenz/14778", "added_date": "2026-12-27"}, {"id": "humanoider-roboter", "term_de": "Humanoider Roboter", "term_en": "Humanoid robot", "category": "Robotik & Hardware", "explain_de": "Ein humanoider Roboter ist eine Maschine, deren Körper dem Menschen nachempfunden ist, oft mit zwei Armen und zwei Beinen. Dadurch soll er Werkzeuge und Umgebungen nutzen können, die für Menschen gebaut sind.", "explain_en": "A humanoid robot is a machine whose body is modelled on the human body, often with two arms and two legs. The idea is that it can use tools and spaces built for people.", "example_post_url": "https://t.me/KI_Superintelligenz/14789", "added_date": "2026-12-27"}, {"id": "inferenz", "term_de": "Inferenz", "term_en": "Inference", "category": "Modelle & Training", "explain_de": "Inferenz ist der Moment, in dem ein fertig trainiertes Modell eine konkrete Anfrage beantwortet. Dabei entstehen laufende Rechenkosten, weil jede Antwort erneut Rechenleistung braucht.", "explain_en": "Inference is the moment when a trained model answers a specific request. It creates ongoing computing costs, because every answer needs computing power again.", "example_post_url": "https://t.me/AI_Superintelligence/20", "added_date": "2026-12-27"}, {"id": "ki-agent", "term_de": "KI-Agent", "term_en": "AI agent", "category": "Agenten & Alltag", "explain_de": "Ein KI-Agent ist ein System, das nicht nur antwortet, sondern selbstständig Schritte plant und Werkzeuge benutzt, um ein Ziel zu erreichen. Du gibst das Ziel vor, und der Agent arbeitet mehrere Teilaufgaben ab.", "explain_en": "An AI agent is a system that does not only answer, but plans steps and uses tools on its own to reach a goal. You set the goal, and the agent works through several subtasks.", "example_post_url": "https://t.me/KI_Superintelligenz/14778", "added_date": "2026-12-27"}, {"id": "ki-chip", "term_de": "KI-Chip", "term_en": "AI chip", "category": "Robotik & Hardware", "explain_de": "Ein KI-Chip ist ein Prozessor, der auf die vielen parallelen Rechenschritte von KI-Modellen spezialisiert ist. Solche Chips machen Training und Nutzung schneller, werden dabei aber sehr heiss und brauchen viel Strom.", "explain_en": "An AI chip is a processor specialised in the many parallel calculations of AI models. Such chips make training and use faster, but they get very hot and need a lot of electricity.", "example_post_url": "https://t.me/KI_Superintelligenz/14781", "added_date": "2026-12-27"}, {"id": "maschinelles-lernen", "term_de": "Maschinelles Lernen", "term_en": "Machine learning", "category": "Grundlagen", "explain_de": "Maschinelles Lernen ist ein Teilgebiet der KI, bei dem ein System Muster aus Beispieldaten lernt, statt jede Regel fest einzuprogrammieren. So kann es später neue Fälle einschätzen, auch wenn niemand sie vorher einzeln beschrieben hat.", "explain_en": "Machine learning is a branch of AI in which a system learns patterns from example data instead of having every rule programmed by hand. It can then judge new cases, even if nobody described them one by one beforehand.", "example_post_url": "https://t.me/KI_Superintelligenz/14778", "added_date": "2026-12-27"}, {"id": "multiagenten-system", "term_de": "Multiagenten-System", "term_en": "Multi-agent system", "category": "Agenten & Alltag", "explain_de": "Ein Multiagenten-System besteht aus mehreren KI-Agenten, die eine Aufgabe gemeinsam bearbeiten. Sie können sich Teilaufgaben aufteilen und Ergebnisse austauschen, brauchen dafür aber klare Absprachen.", "explain_en": "A multi-agent system consists of several AI agents that work on a task together. They can split subtasks and exchange results, but they need clear coordination to do so.", "example_post_url": "https://t.me/KI_Superintelligenz/14778", "added_date": "2026-12-27"}, {"id": "open-source", "term_de": "Open Source", "term_en": "Open source", "category": "Sicherheit & Qualität", "explain_de": "Open Source bedeutet, dass der Code einer Software öffentlich einsehbar ist und unter den jeweiligen Lizenzbedingungen genutzt und verändert werden darf. Bei KI-Modellen spricht man ähnlich von offenen Gewichten, wenn die trainierten Modellwerte freigegeben sind.", "explain_en": "Open source means that a software's code can be inspected publicly and may be used and changed under the terms of its licence. For AI models, people similarly speak of open weights when the trained model values are released.", "example_post_url": "https://t.me/KI_Superintelligenz/14778", "added_date": "2026-12-27"}, {"id": "parameter", "term_de": "Parameter", "term_en": "Parameter", "category": "Modelle & Training", "explain_de": "Parameter sind die inneren Zahlenwerte, die ein Modell beim Training anpasst. Ihre Anzahl wird oft in Milliarden angegeben und sagt etwas über die Grösse des Modells, aber nicht allein über seine Qualität.", "explain_en": "Parameters are the internal numerical values that a model adjusts during training. Their number is often given in billions and says something about the size of the model, but not by itself about its quality.", "example_post_url": "https://t.me/KI_Superintelligenz/14814", "added_date": "2026-12-27"}, {"id": "peer-review", "term_de": "Peer-Review", "term_en": "Peer review", "category": "Sicherheit & Qualität", "explain_de": "Peer-Review ist die Begutachtung einer wissenschaftlichen Arbeit durch andere Fachleute, bevor sie in einer Zeitschrift erscheint. Die Prüfung senkt das Risiko von Fehlern, schliesst sie aber nicht vollständig aus.", "explain_en": "Peer review is the assessment of a scientific paper by other experts before it is published in a journal. The check reduces the risk of errors, but it does not rule them out completely.", "example_post_url": "https://t.me/KI_Superintelligenz/14806", "added_date": "2026-12-27"}, {"id": "reasoning", "term_de": "Reasoning (Schlussfolgern)", "term_en": "Reasoning", "category": "Modelle & Training", "explain_de": "Reasoning bedeutet, dass ein Modell eine Aufgabe in Denkschritte zerlegt, bevor es antwortet. Das kann bei Logik- und Rechenaufgaben helfen, macht die Antwort aber nicht automatisch richtig.", "explain_en": "Reasoning means that a model breaks a task into thinking steps before it answers. This can help with logic and maths tasks, but it does not automatically make the answer correct.", "example_post_url": "https://t.me/KI_Superintelligenz/14817", "added_date": "2026-12-27"}, {"id": "rechenzentrum", "term_de": "Rechenzentrum", "term_en": "Data center", "category": "Robotik & Hardware", "explain_de": "Ein Rechenzentrum ist ein Gebäude voller Server, auf denen KI-Modelle trainiert und betrieben werden. Es braucht viel Strom und Kühlung, deshalb ist seine Energieversorgung ein wichtiges Zukunftsthema.", "explain_en": "A data center is a building full of servers on which AI models are trained and run. It needs a lot of electricity and cooling, so its energy supply is an important future topic.", "example_post_url": "https://t.me/KI_Superintelligenz/14781", "added_date": "2026-12-27"}, {"id": "reinforcement-learning", "term_de": "Reinforcement Learning (bestärkendes Lernen)", "term_en": "Reinforcement learning", "category": "Modelle & Training", "explain_de": "Beim Reinforcement Learning lernt ein System durch Versuch und Rückmeldung: Gute Ergebnisse werden belohnt, schlechte nicht. So kann es Schritt für Schritt eine bessere Strategie finden.", "explain_en": "In reinforcement learning, a system learns through trial and feedback: good results are rewarded and poor ones are not. Step by step, it can find a better strategy.", "example_post_url": "https://t.me/AI_Superintelligence/19", "added_date": "2026-12-27"}, {"id": "sprachassistent", "term_de": "Sprachassistent", "term_en": "Voice assistant", "category": "Agenten & Alltag", "explain_de": "Ein Sprachassistent nimmt gesprochene Befehle entgegen und setzt sie in Aktionen oder Antworten um. So kannst du ein Gerät bedienen, ohne zu tippen, etwa im Auto oder zu Hause.", "explain_en": "A voice assistant takes spoken commands and turns them into actions or answers. This lets you operate a device without typing, for example in a car or at home.", "example_post_url": "https://t.me/KI_Superintelligenz/14820", "added_date": "2026-12-27"}, {"id": "supercomputer", "term_de": "Supercomputer", "term_en": "Supercomputer", "category": "Robotik & Hardware", "explain_de": "Ein Supercomputer ist ein besonders leistungsfähiger Rechner, der sehr grosse wissenschaftliche Berechnungen ausführt. Forschung und KI nutzen ihn, wenn normale Computer zu langsam wären.", "explain_en": "A supercomputer is an especially powerful computer that carries out very large scientific calculations. Research and AI use it when ordinary computers would be too slow.", "example_post_url": "https://t.me/KI_Superintelligenz/14811", "added_date": "2026-12-27"}, {"id": "superintelligenz", "term_de": "Superintelligenz", "term_en": "Superintelligence", "category": "Grundlagen", "explain_de": "Superintelligenz meint eine künstliche Intelligenz, die Menschen in fast allen geistigen Aufgaben deutlich übertrifft. Der Begriff beschreibt ein mögliches Ziel der Forschung, nicht ein System, das heute schon sicher existiert.", "explain_en": "Superintelligence means an artificial intelligence that clearly surpasses humans in almost every mental task. The term describes a possible research goal, not a system that is known to exist today.", "example_post_url": "https://t.me/KI_Superintelligenz/14801", "added_date": "2026-12-27"}, {"id": "token", "term_de": "Token", "term_en": "Token", "category": "Modelle & Training", "explain_de": "Ein Token ist ein kleines Textstück, zum Beispiel ein Wort oder ein Wortteil, mit dem ein Sprachmodell arbeitet. Viele Dienste messen ihre Nutzung in Tokens, deshalb beeinflusst die Textlänge den Rechenaufwand.", "explain_en": "A token is a small piece of text, such as a word or part of a word, that a language model works with. Many services measure usage in tokens, so the length of a text affects the computing effort.", "example_post_url": "https://t.me/AI_Superintelligence/17", "added_date": "2026-12-27"}, {"id": "training", "term_de": "Training", "term_en": "Training", "category": "Modelle & Training", "explain_de": "Training ist die Lernphase einer KI: Das Modell sieht sehr viele Beispiele und passt seine inneren Werte so an, dass seine Antworten besser werden. Was es dabei lernt, hängt stark von der Qualität dieser Daten ab.", "explain_en": "Training is the learning phase of an AI: the model sees a very large number of examples and adjusts its internal values so that its answers improve. What it learns depends strongly on the quality of that data.", "example_post_url": "https://t.me/KI_Superintelligenz/14767", "added_date": "2026-12-27"}]</script>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var list = document.getElementById('list');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.term'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var emptyEn = document.getElementById('empty-en');
+  var az = document.getElementById('az');
+  var cat = 'all';
+  var letter = 'all';
+  var lang = 'de';
+  function termOf(card) {
+    return lang === 'de' ? card.getAttribute('data-de-term') : card.getAttribute('data-en-term');
+  }
+  function letterOf(card) {
+    var s = (termOf(card) || '').trim().charAt(0).toUpperCase();
+    s = s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '') : s;
+    return /[A-Z]/.test(s) ? s : '#';
+  }
+  function sortCards() {
+    cards.sort(function (a, b) {
+      return termOf(a).localeCompare(termOf(b), lang, { sensitivity: 'base' });
+    });
+  }
+  function buildAz() {
+    var letters = {};
+    cards.forEach(function (c) { letters[letterOf(c)] = true; });
+    az.innerHTML = '';
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.setAttribute('data-letter', 'all');
+    all.textContent = lang === 'de' ? 'Alle' : 'All';
+    az.appendChild(all);
+    Object.keys(letters).sort().forEach(function (l) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-letter', l);
+      b.textContent = l;
+      az.appendChild(b);
+    });
+    Array.prototype.forEach.call(az.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-letter') === letter ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        letter = b.getAttribute('data-letter');
+        Array.prototype.forEach.call(az.querySelectorAll('button'), function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        apply();
+      });
+    });
+  }
+  function setLang(next) {
+    lang = next;
+    letter = 'all';
+    document.documentElement.lang = next;
+    document.querySelectorAll('[data-de]').forEach(function (el) { el.hidden = next !== 'de'; });
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.hidden = next !== 'en'; });
+    document.querySelectorAll('[data-cat-de], [data-sum-de], [data-term-de]').forEach(function (el) { el.hidden = next !== 'de'; });
+    document.querySelectorAll('[data-cat-en], [data-sum-en], [data-term-en]').forEach(function (el) { el.hidden = next !== 'en'; });
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === next ? 'true' : 'false');
+    });
+    q.placeholder = next === 'de' ? q.getAttribute('data-placeholder-de') : q.getAttribute('data-placeholder-en');
+    q.setAttribute('aria-label', q.placeholder);
+    sortCards();
+    buildAz();
+    apply();
+  }
+  function apply() {
+    var needle = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okCat = cat === 'all' || card.getAttribute('data-category') === cat;
+      var okLetter = letter === 'all' || letterOf(card) === letter;
+      var hay = card.getAttribute('data-search') || '';
+      var okText = !needle || hay.indexOf(needle) !== -1;
+      var show = okCat && okLetter && okText;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    // Liste in der Reihenfolge der aktuellen Sprache neu aufbauen, mit Buchstaben-Ueberschriften.
+    Array.prototype.slice.call(list.querySelectorAll('.letter')).forEach(function (h) { h.remove(); });
+    var current = '';
+    cards.forEach(function (card) {
+      if (card.hidden) { list.appendChild(card); return; }
+      var l = letterOf(card);
+      if (l !== current) {
+        current = l;
+        var h = document.createElement('p');
+        h.className = 'letter';
+        h.textContent = l;
+        list.appendChild(h);
+      }
+      list.appendChild(card);
+    });
+    list.appendChild(empty);
+    list.appendChild(emptyEn);
+    count.textContent = lang === 'de'
+      ? shown + ' von ' + cards.length + ' Begriffen'
+      : shown + ' of ' + cards.length + ' terms';
+    empty.hidden = !(shown === 0 && lang === 'de');
+    emptyEn.hidden = !(shown === 0 && lang === 'en');
+  }
+  q.addEventListener('input', apply);
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll('#cats [data-cat]'));
+  catButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      cat = btn.getAttribute('data-cat');
+      catButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  document.querySelectorAll('[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+  });
+  setLang('de');
+})();
+</script>
+</body>
+</html>

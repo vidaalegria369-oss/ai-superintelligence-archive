@@ -34,13 +34,21 @@ jobs:
         continue-on-error: true
         run: python3 scripts/update_tools.py
 
-      - name: Commit only if archive or tool directory changed
+      - name: Update glossary (does not fail the archive build)
+        continue-on-error: true
+        run: python3 scripts/update_glossary.py
+
+      - name: Commit only if archive, tool directory or glossary changed
         run: |
           git add data/posts.json index.html posts sitemap.xml robots.txt .nojekyll
           if [ -f data/tools.json ]; then git add data/tools.json; fi
           if [ -f data/tool_catalog.json ]; then git add data/tool_catalog.json; fi
           if [ -d tools ]; then git add tools; fi
           if [ -f scripts/update_tools.py ]; then git add scripts/update_tools.py; fi
+          if [ -d glossar ]; then git add glossar; fi
+          if [ -f data/glossary.json ]; then git add data/glossary.json; fi
+          if [ -f data/glossary_catalog.json ]; then git add data/glossary_catalog.json; fi
+          if [ -f scripts/update_glossary.py ]; then git add scripts/update_glossary.py; fi
           if git diff --cached --quiet; then
             echo "Archiv und Tool-Verzeichnis unveraendert, kein Commit."
           else
