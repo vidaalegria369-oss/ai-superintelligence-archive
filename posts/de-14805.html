@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧪 Google-KI liest Moleküle · Teil 1/3</title>
+  <meta name="description" content="🧪 Google-KI liest Moleküle · Teil 1/3 🌅 KI HORIZONT · Spezial · 26. Dez 19 von 20 Molekülen auf Anhieb richtig – fast doppelt so gut wie ein einzelner…">
+  <link rel="canonical" href="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/posts/de-14805.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="🧪 Google-KI liest Moleküle · Teil 1/3">
+  <meta property="og:description" content="🧪 Google-KI liest Moleküle · Teil 1/3 🌅 KI HORIZONT · Spezial · 26. Dez 19 von 20 Molekülen auf Anhieb richtig – fast doppelt so gut wie ein einzelner…">
+  <meta property="og:url" content="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/posts/de-14805.html">
+  <meta name="robots" content="index,follow">
+  <style>
+:root { color-scheme: light; --ink:#1c1c1c; --muted:#5c5c5c; --line:#e6e2da; --paper:#f7f5f1; --card:#fff; --accent:#1f4d3a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+a { color: var(--accent); }
+header, main, footer { width:min(760px, calc(100% - 32px)); margin:0 auto; }
+header { padding: 28px 0 8px; }
+h1 { font-size: 1.8rem; line-height:1.2; margin: 0 0 8px; font-weight: 600; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 18px; }
+.toolbar input { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border:1px solid var(--line); border-radius: 8px; font: inherit; background:#fff; }
+.toolbar button { border:1px solid var(--line); background:#fff; border-radius: 999px; padding: 8px 12px; font: inherit; cursor:pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--accent); color:#fff; border-color: var(--accent); }
+.card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.86rem; margin: 0 0 6px; }
+.card h2 { font-size: 1.15rem; margin: 0 0 8px; line-height: 1.3; }
+.card p { margin: 0 0 10px; }
+.quiet { font-family: system-ui, sans-serif; font-size: 0.95rem; }
+footer { padding: 18px 0 36px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.92rem; }
+article p { margin: 0 0 14px; }
+.sources { padding-left: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <p class="meta"><a href="../index.html">Zurück zum Archiv</a></p>
+  <p class="meta">Deutsch · 26. Dez 2026</p>
+  <h1>🧪 Google-KI liest Moleküle · Teil 1/3</h1>
+</header>
+<main>
+  <article>
+    <p>🧪 Google-KI liest Moleküle · Teil 1/3<br>
+🌅 KI HORIZONT · Spezial · 26. Dez</p>
+<p>19 von 20 Molekülen auf Anhieb richtig – fast doppelt so gut wie ein einzelner KI-Agent.<br>
+Wie hat ein Team von KI-Agenten das geschafft?</p>
+<p>Am 23. Dezember 2026 hat Google Research ein KI-System vorgestellt, das aus NMR-Daten die Struktur eines Moleküls erschliesst.</p>
+<p>🔬 Warum das so schwer ist</p>
+<p>NMR steht für Kernspinresonanz. Die Probe kommt in ein starkes Magnetfeld, und die Atomkerne senden Signale zurück. Daraus entsteht ein Spektrum: ein Muster aus Linien, das verrät, wie die Atome miteinander verbunden sind.</p>
+<p>Der Weg zurück ist knifflig. Eine einzige chemische Formel kann für Millionen mögliche Strukturen stehen. Oft überlagern sich die Linien. Bei komplexen Molekülen brauchen selbst erfahrene Chemiker zusätzliche, zeitaufwendige Messungen.</p>
+<p>Genau diese Struktur entscheidet, was ein Stoff tut. Schon eine falsch verbundene Bindung oder ein verdrehtes Zentrum kann aus einem Wirkstoffkandidaten eine unwirksame Verbindung machen.</p>
+<p>🤖 Wie das Agenten-Team vorgeht</p>
+<p>Das System rät nicht einmal, sondern arbeitet in einer Schleife:</p>
+<p>1️⃣ Es schlägt Dutzende bis Hunderte mögliche Strukturen vor.<br>
+2️⃣ Feste Chemie-Regeln sortieren aus, was chemisch gar nicht möglich ist.<br>
+3️⃣ Ein Simulator berechnet, welches Spektrum jede Struktur ergeben würde, und vergleicht es mit der Messung.<br>
+4️⃣ Ein Team von «Kritikern» sucht Abweichungen, korrigiert sie und schickt den Vorschlag zurück in die Schleife.<br>
+5️⃣ Am Ende steht eine Rangliste mit einer nachprüfbaren Beweisspur.</p>
+<p>Und das alles ohne Zugriff auf externe Datenbanken.</p>
+<p>📊 Das Ergebnis</p>
+<p>Getestet wurde auf 20 Aufgaben mit echten, veröffentlichten NMR-Daten aus der Datenbank NMRBank:</p>
+<p>✅ 19 von 20 Strukturen beim ersten Vorschlag exakt richtig (95 %)<br>
+✅ 20 von 20 unter den ersten drei Vorschlägen (100 %)<br>
+✅ Ein einzelner Gemini-4-Argon-Agent kam auf 10 von 20 (50 %)</p>
+<p>Die anderen Modelle ohne Agenten-Team: Gemini 4 Neon 16/20, Claude Opus 5.5 und Gemini 4 Carbon je 15/20, GPT-6-Astra 11/20.</p>
+<p>Zum Nachbauen gibt es eine Anleitung: Wer den technischen Bericht in Googles Programmierumgebung Antigravity lädt, kann laut Google eine Variante des Systems selbst aufsetzen.</p>
+<p>Doch 95 % klingen eindeutiger, als sie sind. In Teil 2: Warum die 3D-Form der Moleküle gar nicht mitgezählt wurde – und weshalb die Studie selbst zur Vorsicht rät.</p>
+<p>Verstehen, was kommt – bevor alle darüber reden. 🌅<br>
+👉 Teilen: t.me/KI_Superintelligenz<br>
+#KI #Robotik #Superintelligenz #AGI</p>
+    <h2>Quelle</h2>
+<ul class="sources">
+<li><a href="http://t.me/KI_Superintelligenz" rel="noopener noreferrer">http://t.me/KI_Superintelligenz</a></li>
+</ul>
+    <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14805">Original auf Telegram</a></p>
+    <p class="quiet"><a href="https://t.me/KI_Superintelligenz">Täglich live auf Telegram lesen</a></p>
+  </article>
+</main>
+<footer>
+  <p>📡 @KI_Superintelligenz</p>
+</footer>
+
+</body>
+</html>
