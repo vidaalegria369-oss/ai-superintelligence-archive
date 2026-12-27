@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vidaalegria369-oss.github.io/ai-superintelligence-archive/sitemap.xml

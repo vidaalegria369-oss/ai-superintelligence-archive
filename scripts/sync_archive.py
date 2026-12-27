@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""Kostenloses Google-Archiv fuer @KI_Superintelligenz und @AI_Superintelligence.
+
+Liest nur die oeffentlichen Telegram-Vorschauen (https://t.me/s/...).
+Braucht keine Tokens, keine API-Schluessel und kostet CHF 0.
+Bereits gespeicherte Beitraege werden zusammengefuehrt und nie geloescht.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "posts.json"
+POSTS_DIR = ROOT / "posts"
+TZ = ZoneInfo("Europe/Berlin")
+
+# Oeffentliche GitHub-Pages-Adresse des Archivs.
+SITE_URL = os.environ.get(
+    "SITE_URL", "https://vidaalegria369-oss.github.io/ai-superintelligence-archive"
+).rstrip("/")
+
+CHANNELS = {
+    "de": {
+        "username": "KI_Superintelligenz",
+        "label": "Deutsch",
+        "channel_url": "https://t.me/KI_Superintelligenz",
+        "cta": "Täglich live auf Telegram lesen",
+        "source": "Quelle",
+        "original": "Original auf Telegram",
+        "archive": "Zurück zum Archiv",
+    },
+    "en": {
+        "username": "AI_Superintelligence",
+        "label": "English",
+        "channel_url": "https://t.me/AI_Superintelligence",
+        "cta": "Read daily live on Telegram",
+        "source": "Source",
+        "original": "Original on Telegram",
+        "archive": "Back to the archive",
+    },
+}
+
+UA = "Mozilla/5.0 (compatible; VA-Archiv/1.0; +https://t.me/KI_Superintelligenz)"
+MONTHS_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fetch(url: str) -> str:
+    last_err = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except (urllib.error.URLError, TimeoutError) as err:
+            last_err = err
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"Abruf fehlgeschlagen: {url}: {last_err}")
+
+
+def clean_text(node) -> str:
+    for br in node.find_all("br"):
+        br.replace_with("\n")
+    text = node.get_text()
+    text = text.replace("\xa0", " ")
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def extract_links(node) -> list[str]:
+    links = []
+    for a in node.find_all("a", href=True):
+        href = a["href"].strip()
+        if href.startswith("?q="):
+            continue
+        if href.startswith("//"):
+            href = "https:" + href
+        if not href.startswith("http"):
+            continue
+        if href not in links:
+            links.append(href)
+    return links
+
+
+def source_links(links: list[str], username: str) -> list[str]:
+    out = []
+    own = {
+        f"https://t.me/{username}",
+        f"https://t.me/{username}/",
+        f"https://t.me/s/{username}",
+    }
+    for href in links:
+        if href.rstrip("/") in {u.rstrip("/") for u in own}:
+            continue
+        if "t.me/" in href and "?q=" in href:
+            continue
+        out.append(href)
+    return out
+
+
+def title_of(text: str) -> str:
+    for line in text.splitlines():
+        line = line.strip()
+        if line:
+            return line
+    return ""
+
+
+def parse_page(page_html: str, lang: str) -> tuple[list[dict], list[int], int]:
+    soup = BeautifulSoup(page_html, "html.parser")
+    username = CHANNELS[lang]["username"]
+    posts = []
+    ids = []
+    skipped_service = 0
+    for wrap in soup.select("div.tgme_widget_message_wrap"):
+        msg = wrap.select_one("div.tgme_widget_message[data-post]")
+        if msg is None:
+            continue
+        data_post = msg.get("data-post", "")
+        if "/" not in data_post:
+            continue
+        post_id = int(data_post.split("/")[-1])
+        ids.append(post_id)
+        classes = msg.get("class") or []
+        if "service_message" in classes:
+            skipped_service += 1
+            continue
+        text_node = msg.select_one("div.tgme_widget_message_text")
+        if text_node is None:
+            continue
+        text = clean_text(text_node)
+        if not text:
+            continue
+        time_node = msg.select_one("time[datetime]")
+        iso = time_node["datetime"] if time_node else ""
+        links = extract_links(text_node)
+        posts.append(
+            {
+                "lang": lang,
+                "id": post_id,
+                "channel": username,
+                "date": iso,
+                "title": title_of(text),
+                "text": text,
+                "links": links,
+                "sources": source_links(links, username),
+                "url": f"https://t.me/{username}/{post_id}",
+            }
+        )
+    return posts, ids, skipped_service
+
+
+def crawl_channel(lang: str) -> tuple[list[dict], dict]:
+    username = CHANNELS[lang]["username"]
+    url = f"https://t.me/s/{username}"
+    seen_pages = set()
+    collected: dict[int, dict] = {}
+    skipped_service = 0
+    pages = 0
+    max_pages = 3  # nur die neuesten rund 50-60 Posts pro Kanal
+    while url and url not in seen_pages and pages < max_pages:
+        seen_pages.add(url)
+        page_html = fetch(url)
+        pages += 1
+        posts, ids, skipped = parse_page(page_html, lang)
+        skipped_service += skipped
+        for post in posts:
+            collected[post["id"]] = post
+        if not ids:
+            break
+        oldest = min(ids)
+        if oldest <= 1:
+            break
+        next_url = f"https://t.me/s/{username}?before={oldest}"
+        if next_url in seen_pages:
+            break
+        url = next_url
+        time.sleep(0.25)
+    stats = {
+        "pages": pages,
+        "text_posts": len(collected),
+        "skipped_service": skipped_service,
+    }
+    return list(collected.values()), stats
+
+
+def load_existing() -> list[dict]:
+    if not DATA.exists():
+        return []
+    raw = json.loads(DATA.read_text(encoding="utf-8"))
+    if isinstance(raw, dict):
+        return raw.get("posts", [])
+    return raw
+
+
+def merge(existing: list[dict], fresh: list[dict]) -> list[dict]:
+    merged: dict[tuple[str, int], dict] = {}
+    for post in existing:
+        merged[(post["lang"], int(post["id"]))] = post
+    for post in fresh:
+        merged[(post["lang"], int(post["id"]))] = post
+    return sorted(merged.values(), key=lambda p: (p["lang"], int(p["id"])))
+
+
+def local_dt(iso: str) -> datetime | None:
+    if not iso:
+        return None
+    try:
+        dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(TZ)
+
+
+def format_date(iso: str, lang: str) -> str:
+    dt = local_dt(iso)
+    if dt is None:
+        return ""
+    if lang == "de":
+        return f"{dt.day}. {MONTHS_DE[dt.month - 1]} {dt.year}"
+    return f"{MONTHS_EN[dt.month - 1]} {dt.day}, {dt.year}"
+
+
+def esc(value: str) -> str:
+    return html.escape(value or "", quote=True)
+
+
+def paragraphs(text: str) -> str:
+    blocks = re.split(r"\n\s*\n", text.strip())
+    out = []
+    for block in blocks:
+        lines = [esc(line) for line in block.split("\n")]
+        out.append("<p>" + "<br>\n".join(lines) + "</p>")
+    return "\n".join(out)
+
+
+def description_of(text: str) -> str:
+    flat = re.sub(r"\s+", " ", text).strip()
+    if len(flat) <= 160:
+        return flat
+    cut = flat[:157].rsplit(" ", 1)[0]
+    return cut + "…"
+
+
+CSS = """
+:root { color-scheme: light; --ink:#1c1c1c; --muted:#5c5c5c; --line:#e6e2da; --paper:#f7f5f1; --card:#fff; --accent:#1f4d3a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+a { color: var(--accent); }
+header, main, footer { width:min(760px, calc(100% - 32px)); margin:0 auto; }
+header { padding: 28px 0 8px; }
+h1 { font-size: 1.8rem; line-height:1.2; margin: 0 0 8px; font-weight: 600; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 18px; }
+.toolbar input { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border:1px solid var(--line); border-radius: 8px; font: inherit; background:#fff; }
+.toolbar button { border:1px solid var(--line); background:#fff; border-radius: 999px; padding: 8px 12px; font: inherit; cursor:pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--accent); color:#fff; border-color: var(--accent); }
+.card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.86rem; margin: 0 0 6px; }
+.card h2 { font-size: 1.15rem; margin: 0 0 8px; line-height: 1.3; }
+.card p { margin: 0 0 10px; }
+.quiet { font-family: system-ui, sans-serif; font-size: 0.95rem; }
+footer { padding: 18px 0 36px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.92rem; }
+article p { margin: 0 0 14px; }
+.sources { padding-left: 18px; }
+"""
+
+
+def page_shell(title: str, description: str, canonical: str, body: str, lang: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="{esc(lang)}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta name="robots" content="index,follow">
+  <style>{CSS}</style>
+</head>
+<body>
+{body}
+</body>
+</html>
+"""
+
+
+def render_index(posts: list[dict]) -> str:
+    cards = []
+    ordered = sorted(posts, key=lambda p: (p.get("date") or "", int(p["id"])), reverse=True)
+    for post in ordered:
+        lang = post["lang"]
+        href = f"posts/{lang}-{post['id']}.html"
+        snippet = re.sub(r"\s+", " ", post["text"]).strip()
+        if len(snippet) > 220:
+            snippet = snippet[:217].rsplit(" ", 1)[0] + "…"
+        label = "Deutsch" if lang == "de" else "English"
+        cards.append(
+            f"""<article class="card" data-lang="{esc(lang)}" data-search="{esc((post['title'] + ' ' + post['text']).lower())}">
+  <p class="meta">{esc(label)} · {esc(format_date(post.get('date',''), lang))}</p>
+  <h2><a href="{esc(href)}">{esc(post['title'])}</a></h2>
+  <p>{esc(snippet)}</p>
+  <p class="quiet"><a href="{esc(post['url'])}">Original auf Telegram</a></p>
+</article>"""
+        )
+    body = f"""<header>
+  <h1>Archiv · KI &amp; Superintelligenz</h1>
+  <p class="lead">Echte Beiträge aus den Kanälen @KI_Superintelligenz und @AI_Superintelligence. Ruhig nachlesen und durchsuchen.</p>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Im Archiv suchen" aria-label="Im Archiv suchen">
+    <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+    <button type="button" data-filter="de" aria-pressed="false">Deutsch</button>
+    <button type="button" data-filter="en" aria-pressed="false">English</button>
+  </div>
+</header>
+<main id="list">
+{''.join(cards)}
+<p id="empty" hidden>Keine Treffer.</p>
+</main>
+<footer>
+  <p><a href="https://t.me/KI_Superintelligenz">Täglich live auf Telegram: @KI_Superintelligenz</a></p>
+  <p><a href="https://t.me/AI_Superintelligence">Read daily live on Telegram: @AI_Superintelligence</a></p>
+</footer>
+<script>
+(function () {{
+  var q = document.getElementById('q');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+  var lang = 'all';
+  function apply() {{
+    var needle = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {{
+      var okLang = lang === 'all' || card.getAttribute('data-lang') === lang;
+      var hay = card.getAttribute('data-search') || '';
+      var okText = !needle || hay.indexOf(needle) !== -1;
+      var show = okLang && okText;
+      card.hidden = !show;
+      if (show) shown += 1;
+    }});
+    empty.hidden = shown !== 0;
+  }}
+  q.addEventListener('input', apply);
+  buttons.forEach(function (btn) {{
+    btn.addEventListener('click', function () {{
+      lang = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) {{ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }});
+      apply();
+    }});
+  }});
+}})();
+</script>
+"""
+    return page_shell(
+        "Archiv · KI & Superintelligenz",
+        "Durchsuchbares Archiv der echten Beiträge von @KI_Superintelligenz und @AI_Superintelligence.",
+        SITE_URL + "/",
+        body,
+        "de",
+    )
+
+
+def render_post(post: dict) -> str:
+    lang = post["lang"]
+    cfg = CHANNELS[lang]
+    canonical = f"{SITE_URL}/posts/{lang}-{post['id']}.html"
+    sources = post.get("sources") or []
+    source_html = ""
+    if sources:
+        items = "\n".join(
+            f'<li><a href="{esc(href)}" rel="noopener noreferrer">{esc(href)}</a></li>'
+            for href in sources
+        )
+        source_html = f"<h2>{esc(cfg['source'])}</h2>\n<ul class=\"sources\">\n{items}\n</ul>"
+    body = f"""<header>
+  <p class="meta"><a href="../index.html">{esc(cfg['archive'])}</a></p>
+  <p class="meta">{esc(cfg['label'])} · {esc(format_date(post.get('date',''), lang))}</p>
+  <h1>{esc(post['title'])}</h1>
+</header>
+<main>
+  <article>
+    {paragraphs(post['text'])}
+    {source_html}
+    <p class="quiet"><a href="{esc(post['url'])}">{esc(cfg['original'])}</a></p>
+    <p class="quiet"><a href="{esc(cfg['channel_url'])}">{esc(cfg['cta'])}</a></p>
+  </article>
+</main>
+<footer>
+  <p>📡 @{esc(cfg['username'])}</p>
+</footer>
+"""
+    return page_shell(post["title"], description_of(post["text"]), canonical, body, lang)
+
+
+def write_sitemap(posts: list[dict]) -> int:
+    urls = [SITE_URL + "/"]
+    for post in sorted(posts, key=lambda p: (p["lang"], int(p["id"]))):
+        urls.append(f"{SITE_URL}/posts/{post['lang']}-{post['id']}.html")
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for url in urls:
+        lines.append("  <url><loc>" + esc(url) + "</loc></url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + SITE_URL + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    return len(urls)
+
+
+def main() -> int:
+    fresh = []
+    stats = {}
+    for lang in ("de", "en"):
+        posts, st = crawl_channel(lang)
+        fresh.extend(posts)
+        stats[lang] = st
+        print(f"{lang}: {st['text_posts']} Textbeiträge aus {st['pages']} Seiten, {st['skipped_service']} Service-Hinweise übersprungen")
+    merged = merge(load_existing(), fresh)
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
+        "site_url": SITE_URL,
+        "posts": merged,
+    }
+    DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    POSTS_DIR.mkdir(parents=True, exist_ok=True)
+    for post in merged:
+        (POSTS_DIR / f"{post['lang']}-{post['id']}.html").write_text(render_post(post), encoding="utf-8")
+    (ROOT / "index.html").write_text(render_index(merged), encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    sitemap_urls = write_sitemap(merged)
+    de_n = sum(1 for p in merged if p["lang"] == "de")
+    en_n = sum(1 for p in merged if p["lang"] == "en")
+    print(f"gespeichert: DE {de_n}, EN {en_n}, Seiten {de_n + en_n}, Sitemap-URLs {sitemap_urls}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
