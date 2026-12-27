@@ -30,14 +30,22 @@ jobs:
       - name: Sync newest public posts
         run: python3 scripts/sync_archive.py
 
-      - name: Commit only if posts.json changed
+      - name: Update tool directory (does not fail the archive build)
+        continue-on-error: true
+        run: python3 scripts/update_tools.py
+
+      - name: Commit only if archive or tool directory changed
         run: |
-          if git diff --quiet -- data/posts.json && git diff --cached --quiet -- data/posts.json; then
-            echo "posts.json unveraendert, kein Commit."
+          git add data/posts.json index.html posts sitemap.xml robots.txt .nojekyll
+          if [ -f data/tools.json ]; then git add data/tools.json; fi
+          if [ -f data/tool_catalog.json ]; then git add data/tool_catalog.json; fi
+          if [ -d tools ]; then git add tools; fi
+          if [ -f scripts/update_tools.py ]; then git add scripts/update_tools.py; fi
+          if git diff --cached --quiet; then
+            echo "Archiv und Tool-Verzeichnis unveraendert, kein Commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/posts.json index.html posts sitemap.xml robots.txt .nojekyll
-            git commit -m "Archiv aus den neuesten oeffentlichen Kanalbeitraegen aktualisiert"
+            git commit -m "Archiv und KI-Tool-Verzeichnis aus den neuesten oeffentlichen Kanalbeitraegen aktualisiert"
             git push origin HEAD:main
           fi

@@ -332,6 +332,8 @@ def render_index(posts: list[dict]) -> str:
     <button type="button" data-filter="de" aria-pressed="false">Deutsch</button>
     <button type="button" data-filter="en" aria-pressed="false">English</button>
   </div>
+  <!-- tool-verzeichnis -->
+  <p class="quiet"><a href="tools/">KI-Tool-Verzeichnis · AI Tool Directory</a></p>
 </header>
 <main id="list">
 {''.join(cards)}
@@ -414,7 +416,7 @@ def render_post(post: dict) -> str:
 
 
 def write_sitemap(posts: list[dict]) -> int:
-    urls = [SITE_URL + "/"]
+    urls = [SITE_URL + "/", SITE_URL + "/tools/"]
     for post in sorted(posts, key=lambda p: (p["lang"], int(p["id"]))):
         urls.append(f"{SITE_URL}/posts/{post['lang']}-{post['id']}.html")
     lines = [
