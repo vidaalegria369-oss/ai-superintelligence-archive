@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-29",
   "terms": [
     {
       "id": "algorithmus",
@@ -170,6 +170,16 @@
       "explain_en": "Peer review is the assessment of a scientific paper by other experts before it is published in a journal. The check reduces the risk of errors, but it does not rule them out completely.",
       "example_post_url": "https://t.me/KI_Superintelligenz/14806",
       "added_date": "2026-12-27"
+    },
+    {
+      "id": "prompt",
+      "term_de": "Prompt",
+      "term_en": "Prompt",
+      "category": "Agenten & Alltag",
+      "explain_de": "Ein Prompt ist die Eingabe, mit der du einer KI sagst, was sie tun soll, etwa eine Frage oder eine Anweisung. Je klarer du dein Ziel, den Zusammenhang und die gewünschte Form beschreibst, desto brauchbarer wird meist die Antwort.",
+      "explain_en": "A prompt is the input you use to tell an AI what to do, such as a question or an instruction. The clearer you describe your goal, the context and the format you want, the more useful the answer usually becomes.",
+      "example_post_url": "https://t.me/KI_Superintelligenz/14841",
+      "added_date": "2026-12-29"
     },
     {
       "id": "reasoning",
