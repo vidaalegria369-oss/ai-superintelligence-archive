@@ -18,8 +18,9 @@ KEYS={
 }
 TAG_ATTRS={
 'html':{'lang'},'head':set(),'meta':{'name','content','charset','property'},'title':set(),'link':{'rel','href'},'style':set(),'body':set(),'header':set(),'h1':{'hidden','data-de','data-en'},'p':{'data-sum-de','data-de','data-en','data-sum-en','class','id','hidden'},'div':{'aria-label','class','id'},'input':{'aria-label','data-placeholder-en','id','type','placeholder','data-placeholder-de'},'button':{'data-price','data-lang','aria-pressed','data-cat','data-filter','type'},'a':{'rel','data-de','data-en','href','hidden'},'main':{'id'},'article':{'data-pricing','data-lang','data-search','data-en-term','class','id','data-category','data-de-term'},'h2':set(),'footer':set(),'script':{'id','type'},'span':{'data-de','data-cat-en','data-price-en','data-price-de','data-cat-de','data-en','data-term-de','data-term-en','hidden'},'br':set(),'ul':{'class'},'li':set()}
+INDEX_ATTRS={'h2':{'class'},'nav':{'class','aria-label'},'p':{'lang','role','aria-live'},'button':{'id','lang'},'a':{'lang'}}
 APPROVED={
- 'index.html':('ccb5bc47c2c291f366fe36325cec7d76e3d966945f6d5c94905fcdedca167068','99658861afc0e32f13e85d5f8c1beeddf9ad7cb955fc123e42f15383179ff590',None),
+ 'index.html':('1f7f30d2a409bcf23ca257b812d724fec62d43be1ddbaa227ec73c4cb2f1187b','0ea9b61ac76405e955f21c18b9bb1415e963b86d32f4d732a25ba49ea1d18563',None),
  'tools/index.html':('091f631f3c5885ccf6be370e0316e5d3f5ade2c609114906755c7e382a52d22a','d05a5cb6d129112349e41a959a4d2c50612a27c6601f5b7a2e1cf71a57b84f0f','tools-data'),
  'glossar/index.html':('5eb92ad575ecf7d2599db7466427b0f1d6b95e6dca862e3a9bbad24168b2bc5c','88423f60cff667910a43418c7607672e6a1fb2c59a731b07fd65bfc0a4440a59','glossary-data'),
 }
@@ -89,7 +90,13 @@ class Page(HTMLParser):
   super().__init__(convert_charrefs=True);self.filename=filename;self.data=data;self.active=None;self.hashes=[];self.jsonblocks=[];self.style=[];self.links=[]
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
-  need(t in TAG_ATTRS and len(attrs)==len(a) and set(a)<=TAG_ATTRS[t],'unexpected HTML tag/attribute: '+self.filename)
+  allowed=TAG_ATTRS.get(t)
+  if self.filename=='index.html' and t in INDEX_ATTRS:
+   allowed=(allowed or set())|INDEX_ATTRS[t]
+  need(allowed is not None and len(attrs)==len(a) and set(a)<=allowed,'unexpected HTML tag/attribute: '+self.filename)
+  if 'lang' in a:need(a['lang'] in {'de','en'},'unexpected language')
+  if 'role' in a:need(a['role']=='status','unexpected role')
+  if 'aria-live' in a:need(a['aria-live']=='polite','unexpected live region')
   if t=='meta':
    need(set(a) in ({'charset'},{'name','content'},{'property','content'}),'invalid meta')
    need(a.get('name') in {None,'viewport','description','robots'} and a.get('property') in {None,'og:type','og:title','og:description','og:url'},'unexpected metadata')
@@ -102,7 +109,7 @@ class Page(HTMLParser):
  def handle_data(self,d):
   if self.active:self.active[2].append(d)
  def handle_endtag(self,t):
-  need(t in TAG_ATTRS,'unexpected closing tag')
+  need(t in TAG_ATTRS or (self.filename=='index.html' and t in INDEX_ATTRS),'unexpected closing tag')
   if t in {'script','style'}:
    need(self.active and self.active[0]==t,'unbalanced active block')
    _,a,parts=self.active;s=''.join(parts);self.active=None

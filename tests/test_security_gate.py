@@ -48,6 +48,16 @@ class GateTests(unittest.TestCase):
   self.edit("index.html",lambda s:s.replace('href="https://t.me/KI_Superintelligenz"', "href='http://example.org/'",1));self.rejected()
  def test_reject_unconverted_encoded_http(self):
   self.edit("index.html",lambda s:s.replace('href="https://t.me/KI_Superintelligenz"', 'href="&#104;ttp://example.org/"',1));self.rejected()
+ def test_reader_homepage_controls(self):
+  body=gate.validate(self.root,True)['index.html'].decode()
+  for required in ['href="https://t.me/KI_Superintelligenz"','href="https://t.me/AI_Superintelligence"','href="tools/"','href="glossar/"','id="share"','id="results"','aria-live="polite"','navigator.share','navigator.clipboard.writeText','content="website"']:
+   self.assertIn(required,body)
+  self.assertNotIn('http://',body.split('<header>',1)[0])
+ def test_reader_attrs_are_homepage_only(self):
+  path=next((self.root/'posts').glob('*.html')).relative_to(self.root).as_posix()
+  self.edit(path,lambda s:s.replace('</header>','<nav class="cta-grid"></nav></header>',1));self.rejected()
+ def test_reader_rejects_new_script(self):
+  self.edit('index.html',lambda s:s.replace("typeof navigator.share === 'function'","true",1));self.rejected()
  def test_reject_url_credential(self):
   self.edit('index.html',lambda s:s.replace('href="https://t.me/KI_Superintelligenz"','href="https://example.org/?token=synthetic"',1));self.rejected()
  def test_reject_inline_json_inconsistency(self):
