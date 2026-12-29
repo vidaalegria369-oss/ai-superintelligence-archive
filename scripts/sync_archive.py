@@ -16,6 +16,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -58,13 +59,40 @@ MONTHS_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Ok
 MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
+MAX_RESPONSE_BYTES = 3 * 1024 * 1024
+MAX_POST_TEXT = 20000
+
+def valid_fetch_url(url: str) -> bool:
+    p = urlsplit(url)
+    return (p.scheme == "https" and p.netloc == "t.me" and
+            p.path in {f"/s/{cfg['username']}" for cfg in CHANNELS.values()} and
+            (not p.query or bool(re.fullmatch(r"before=[1-9][0-9]{0,15}", p.query))) and
+            not p.fragment)
+
+class TelegramRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not valid_fetch_url(newurl):
+            raise ValueError("Unexpected Telegram redirect target")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
 def fetch(url: str) -> str:
+    if not valid_fetch_url(url):
+        raise ValueError("Unexpected Telegram request target")
+    opener = urllib.request.build_opener(TelegramRedirect())
     last_err = None
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=40) as resp:
-                return resp.read().decode("utf-8", "replace")
+            with opener.open(req, timeout=40) as resp:
+                if not valid_fetch_url(resp.geturl()):
+                    raise ValueError("Unexpected final Telegram URL")
+                content_type = resp.headers.get_content_type()
+                if content_type != "text/html":
+                    raise ValueError("Unexpected Telegram content type")
+                raw = resp.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw) > MAX_RESPONSE_BYTES:
+                    raise ValueError("Telegram response exceeds size limit")
+                return raw.decode("utf-8", "replace")
         except (urllib.error.URLError, TimeoutError) as err:
             last_err = err
             time.sleep(1.5 * (attempt + 1))
@@ -89,7 +117,7 @@ def extract_links(node) -> list[str]:
             continue
         if href.startswith("//"):
             href = "https:" + href
-        if not href.startswith("http"):
+        if not href.startswith(("https://", "http://")):
             continue
         if href not in links:
             links.append(href)
@@ -131,9 +159,11 @@ def parse_page(page_html: str, lang: str) -> tuple[list[dict], list[int], int]:
         if msg is None:
             continue
         data_post = msg.get("data-post", "")
-        if "/" not in data_post:
+        if not re.fullmatch(re.escape(username) + r"/[1-9][0-9]{0,15}", data_post, flags=re.IGNORECASE):
+            # Telegram may embed another channel's forwarded message metadata.
+            # Never attribute such content to the approved archive channels.
             continue
-        post_id = int(data_post.split("/")[-1])
+        post_id = int(data_post.rsplit("/", 1)[1])
         ids.append(post_id)
         classes = msg.get("class") or []
         if "service_message" in classes:
@@ -145,8 +175,12 @@ def parse_page(page_html: str, lang: str) -> tuple[list[dict], list[int], int]:
         text = clean_text(text_node)
         if not text:
             continue
+        if len(text) > MAX_POST_TEXT:
+            raise ValueError("Telegram article text exceeds size limit")
         time_node = msg.select_one("time[datetime]")
         iso = time_node["datetime"] if time_node else ""
+        if not iso or local_dt(iso) is None:
+            raise ValueError("Telegram article lacks valid datetime")
         links = extract_links(text_node)
         posts.append(
             {
