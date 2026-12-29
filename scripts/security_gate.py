@@ -117,6 +117,13 @@ class Page(HTMLParser):
   style,script,j=APPROVED.get(self.filename,ART)
   need(self.active is None and self.style==[style] and self.hashes==([script]if script else []) and self.jsonblocks==([j]if j else []),'unapproved executable/style/data block: '+self.filename)
   return style,script
+class PublishedLinks(HTMLParser):
+ def handle_starttag(self,t,attrs):
+  for key,value in attrs:
+   if key in {'href','src'} and value:
+    need(urlsplit(value.strip()).scheme.lower()!='http','insecure URL remained after public rewrite')
+ def handle_startendtag(self,t,attrs):self.handle_starttag(t,attrs)
+
 def secure_html(name,raw,data):
  text=raw.decode();p=Page(name,data);p.feed(text);p.close();style,script=p.finish()
  for original,secure in p.links:
@@ -126,6 +133,7 @@ def secure_html(name,raw,data):
  marker='<meta charset="utf-8">'
  need(text.count(marker)==1,'unexpected charset marker')
  text=text.replace(marker,marker+'\n  <meta http-equiv="Content-Security-Policy" content="'+html.escape(policy,quote=True)+'">\n  <meta name="referrer" content="no-referrer">',1)
+ check=PublishedLinks();check.feed(text);check.close()
  return text.encode()
 def secure_json(path,raw):
  obj=parse_json(raw,path)

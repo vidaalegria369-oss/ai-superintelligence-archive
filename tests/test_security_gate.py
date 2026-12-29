@@ -44,6 +44,10 @@ class GateTests(unittest.TestCase):
   self.edit('index.html',lambda s:s.replace('href="https://t.me/KI_Superintelligenz"','href="https://127.0.0.1/"',1));self.rejected()
  def test_reject_private_email(self):
   self.edit("index.html",lambda s:s.replace("</main>","<p>fixture@example.org</p></main>",1));self.rejected()
+ def test_reject_unconverted_singlequoted_http(self):
+  self.edit("index.html",lambda s:s.replace('href="https://t.me/KI_Superintelligenz"', "href='http://example.org/'",1));self.rejected()
+ def test_reject_unconverted_encoded_http(self):
+  self.edit("index.html",lambda s:s.replace('href="https://t.me/KI_Superintelligenz"', 'href="&#104;ttp://example.org/"',1));self.rejected()
  def test_reject_url_credential(self):
   self.edit('index.html',lambda s:s.replace('href="https://t.me/KI_Superintelligenz"','href="https://example.org/?token=synthetic"',1));self.rejected()
  def test_reject_inline_json_inconsistency(self):
