@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:29:02+01:00",
+  "generated_at": "2026-12-29T17:38:15+01:00",
   "site_url": "https://vidaalegria369-oss.github.io/ai-superintelligence-archive",
   "posts": [
     {
@@ -1194,6 +1194,32 @@
       "url": "https://t.me/KI_Superintelligenz/14846"
     },
     {
+      "lang": "de",
+      "id": 14847,
+      "channel": "KI_Superintelligenz",
+      "date": "2026-12-29T14:03:45+00:00",
+      "title": "🏔 KI löst hunderte Mathe-Probleme an einem Tag.",
+      "text": "🏔 KI löst hunderte Mathe-Probleme an einem Tag.\n\n• DACH-Radar • 29.Dez\n\n✨ Was passiert ist:\nOpenAI veröffentlichte im Herbst Lösungen für über 300 mathematische Probleme. Für Mathematiker wie Hugo Duminil-Copin markiert dies eine Zäsur: Die Ära des langsamen, kreativen Forschens scheint vorbei, da KI nun überlegen ist. Mathematiker schliessen sich in Gruppen zusammen, um die Beweise zu entschlüsseln, da die KI oft ein eigenes, schwer verständliches Vokabular nutzt. Auch die Programmiersprache Lean kommt zum Einsatz, die Millionen Zeilen umfassen kann. Was noch fehlt: Die KI liefert zwar die Antwort, doch der für Mathematiker essenzielle Erkenntnisweg bleibt oft verborgen.\n\n💡 Was ist dein Nutzen in Zukunft?\nDu kannst KI nutzen, um komplexe Fachprobleme schneller zu durchdringen, musst Ergebnisse aber kritisch hinterfragen. Lass dir logische Schritte erklären.\n\nBild: KI-generiert\n📡 @KI_Superintelligenz",
+      "links": [
+        "https://t.me/KI_Superintelligenz"
+      ],
+      "sources": [],
+      "url": "https://t.me/KI_Superintelligenz/14847"
+    },
+    {
+      "lang": "de",
+      "id": 14848,
+      "channel": "KI_Superintelligenz",
+      "date": "2026-12-29T15:05:50+00:00",
+      "title": "🔭 Autonome KI-Agenten haben erstmals ein Sieger-Modell für einen bedeutenden Kosmologie-Wettbewerb …",
+      "text": "🔭 Autonome KI-Agenten haben erstmals ein Sieger-Modell für einen bedeutenden Kosmologie-Wettbewerb …\n\n• Weltraum & Wissenschaft • 29.Dez\n\n✨ Was passiert ist:\nEin Forscherteam der Universität Cambridge und der ENS Paris hat bei der FAIR Universe Competition einen Wettbewerb gewonnen. Für die Analyse von stark durch Gravitation verzerrten Weltraumbildern nutzten die Wissenschaftler ein Modell, das sie nicht selbst programmierten. Stattdessen bauten autonome KI-Agenten die Architektur des Systems. Das überrascht, weil das Team selbst keine Experten für die Auswertung dieser astronomischen Bilddaten war. Die Ergebnisse wurden am 15.\n\n💡 Was ist dein Nutzen in Zukunft?\nWissenschaftliche Datenanalysen lassen sich künftig auch in Fachgebieten durchführen, in denen du kein Spezialist bist. Achte darauf, KI-Agenten stets gezielt zu leiten und ihre Ergebnisse kritisch zu prüfen.\n\nBild: KI-generiert\n📡 @KI_Superintelligenz",
+      "links": [
+        "https://t.me/KI_Superintelligenz"
+      ],
+      "sources": [],
+      "url": "https://t.me/KI_Superintelligenz/14848"
+    },
+    {
       "lang": "en",
       "id": 4,
       "channel": "AI_Superintelligence",
@@ -1832,6 +1858,32 @@
         "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
       ],
       "url": "https://t.me/AI_Superintelligence/51"
+    },
+    {
+      "lang": "en",
+      "id": 52,
+      "channel": "AI_Superintelligence",
+      "date": "2026-12-29T15:00:31+00:00",
+      "title": "🌌 Do AI coding agents work better without a manager?",
+      "text": "🌌 Do AI coding agents work better without a manager?\n\n• Future Thought • Dec 29\n\nMicrosoft researchers tested AI coding agents in December 2026 to see if hierarchy improves output. They found that allowing agents to self-organize and recruit teammates without a central boss led to better performance on complex tasks. Hierarchical teams often struggled because leaders failed to assign critical work, even when teammates flagged issues. For example, when tasked with recreating FFmpeg, teams with a lead agent missed key code segments because the leader did not assign the work.\n\n💡 What's your benefit in the future?\nThis signals a shift toward autonomous workflows where you define the goal rather than the process. You will likely interact with tools that allow agents to negotiate tasks and recruit help independently, reducing the need for you to micromanage individual steps.\n\nImage: AI-generated\n📡 @AI_Superintelligence",
+      "links": [
+        "https://t.me/AI_Superintelligence"
+      ],
+      "sources": [],
+      "url": "https://t.me/AI_Superintelligence/52"
+    },
+    {
+      "lang": "en",
+      "id": 53,
+      "channel": "AI_Superintelligence",
+      "date": "2026-12-29T16:19:42+00:00",
+      "title": "🧬 Swiss railway AI cuts major prediction errors by 80%",
+      "text": "🧬 Swiss railway AI cuts major prediction errors by 80%\n\n• Breakthrough of the Day • Dec 29\n\n✨ What happened:\nResearchers at EPFL's Intelligent Maintenance and Operations Systems Laboratory teamed up with SBB to build a new forecasting model. The system improves next-day electricity-demand predictions across Switzerland's rail network. This development is part of EPFL's highlighted research achievements from 2026. The AI successfully reduces major prediction errors by up to 80 percent in practical tests. The catch: The data reflects specific national railway infrastructure conditions, so performance may vary in other power grids.\n\n💡 What's your benefit in the future?\nThis shows how targeted machine learning solves complex grid balancing problems. You can watch for similar grid-optimization tools as utilities adopt predictive models.\n\nImage: AI-generated\n📡 @AI_Superintelligence",
+      "links": [
+        "https://t.me/AI_Superintelligence"
+      ],
+      "sources": [],
+      "url": "https://t.me/AI_Superintelligence/53"
     }
   ]
 }
