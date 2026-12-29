@@ -4,9 +4,17 @@ on:
   schedule:
     - cron: "15 5 * * *"
   workflow_dispatch:
+    inputs:
+      sync_public_archive:
+        description: "Refresh and commit the public Telegram archive (not a dry-run)"
+        type: boolean
+        default: false
+      publish_pages:
+        description: "Request a public Pages deployment (also requires ARCHIVE_PAGES_DEPLOY=true)"
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: update-archive
@@ -14,46 +22,99 @@ concurrency:
 
 jobs:
   update:
+    if: ${{ github.repository == 'vidaalegria369-oss/ai-superintelligence-archive' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    outputs:
+      archive_sha: ${{ steps.commit.outputs.archive_sha }}
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
-
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install parser
+        if: ${{ github.event_name == 'schedule' || inputs.sync_public_archive == true }}
         run: python3 -m pip install beautifulsoup4
-
       - name: Sync newest public posts
+        if: ${{ github.event_name == 'schedule' || inputs.sync_public_archive == true }}
         run: python3 scripts/sync_archive.py
-
-      - name: Update tool directory (does not fail the archive build)
+      - name: Update tool directory (optional generator)
+        if: ${{ github.event_name == 'schedule' || inputs.sync_public_archive == true }}
         continue-on-error: true
         run: python3 scripts/update_tools.py
-
-      - name: Update glossary (does not fail the archive build)
+      - name: Update glossary (optional generator)
+        if: ${{ github.event_name == 'schedule' || inputs.sync_public_archive == true }}
         continue-on-error: true
         run: python3 scripts/update_glossary.py
-
-      - name: Commit only if archive, tool directory or glossary changed
+      - name: Validate public allowlist before any commit
         run: |
-          git add data/posts.json index.html posts sitemap.xml robots.txt .nojekyll
-          if [ -f data/tools.json ]; then git add data/tools.json; fi
-          if [ -f data/tool_catalog.json ]; then git add data/tool_catalog.json; fi
-          if [ -d tools ]; then git add tools; fi
-          if [ -f scripts/update_tools.py ]; then git add scripts/update_tools.py; fi
-          if [ -d glossar ]; then git add glossar; fi
-          if [ -f data/glossary.json ]; then git add data/glossary.json; fi
-          if [ -f data/glossary_catalog.json ]; then git add data/glossary_catalog.json; fi
-          if [ -f scripts/update_glossary.py ]; then git add scripts/update_glossary.py; fi
-          if git diff --cached --quiet; then
-            echo "Archiv und Tool-Verzeichnis unveraendert, kein Commit."
+          python3 scripts/stage_pages.py --root . --out "$RUNNER_TEMP/archive-preflight" --manifest "$RUNNER_TEMP/archive-public-paths.nul"
+      - name: Commit only validated public files if changed
+        id: commit
+        env:
+          SYNC_REQUESTED: ${{ github.event_name == 'schedule' || inputs.sync_public_archive == true }}
+        run: |
+          set -euo pipefail
+          if [ "$SYNC_REQUESTED" = true ]; then
+            git add --pathspec-from-file="$RUNNER_TEMP/archive-public-paths.nul" --pathspec-file-nul
+            python3 scripts/stage_pages.py --check-staged "$RUNNER_TEMP/archive-public-paths.nul" --root .
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "Archiv, KI-Tool-Verzeichnis und Glossar aktualisiert"
+              git push origin HEAD:main
+            fi
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Archiv und KI-Tool-Verzeichnis aus den neuesten oeffentlichen Kanalbeitraegen aktualisiert"
-            git push origin HEAD:main
+            echo "Manuelle DEV-Pruefung ohne Sync und Commit."
           fi
+          echo "archive_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: update
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact validated archive commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.update.outputs.archive_sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stage public files only
+        run: python3 scripts/stage_pages.py --root . --out "$RUNNER_TEMP/archive-pages"
+      - name: Configure GitHub Pages (never auto-enable)
+        if: ${{ vars.ARCHIVE_PAGES_DEPLOY == 'true' && (github.event_name == 'schedule' || inputs.publish_pages == true) }}
+        uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - name: Upload Pages artifact after explicit approval gate
+        if: ${{ vars.ARCHIVE_PAGES_DEPLOY == 'true' && (github.event_name == 'schedule' || inputs.publish_pages == true) }}
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/archive-pages
+          retention-days: 1
+
+  deploy:
+    if: ${{ vars.ARCHIVE_PAGES_DEPLOY == 'true' && (github.event_name == 'schedule' || inputs.publish_pages == true) }}
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy approved public artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
