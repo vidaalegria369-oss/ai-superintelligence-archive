@@ -203,7 +203,7 @@ jobs:
           retention-days: 1
 
   deploy:
-    if: ${{ github.repository == 'vidaalegria369-oss/ai-superintelligence-archive' && github.ref == 'refs/heads/main' && vars.ARCHIVE_PAGES_DEPLOY == 'true' && (github.event_name == 'schedule' || inputs.publish_pages == true) }}
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' && github.repository == 'vidaalegria369-oss/ai-superintelligence-archive' && github.ref == 'refs/heads/main' && vars.ARCHIVE_PAGES_DEPLOY == 'true' && (github.event_name == 'schedule' || inputs.publish_pages == true) }}
     needs: build
     permissions:
       pages: write
