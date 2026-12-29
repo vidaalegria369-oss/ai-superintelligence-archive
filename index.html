@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Archiv · KI &amp; Superintelligenz</title>
-  <meta name="description" content="Durchsuchbares Archiv der echten Beiträge von @KI_Superintelligenz und @AI_Superintelligence.">
+  <title>KI &amp; Superintelligenz | AI &amp; Superintelligence – Archiv</title>
+  <meta name="description" content="KI, Robotik und Forschung: kostenlose deutsch-englische Telegram-Meldungen mit Quellen und Einordnung. Search AI, robotics and research briefings.">
   <link rel="canonical" href="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Archiv · KI &amp; Superintelligenz">
-  <meta property="og:description" content="Durchsuchbares Archiv der echten Beiträge von @KI_Superintelligenz und @AI_Superintelligence.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KI &amp; Superintelligenz | AI &amp; Superintelligence – Archiv">
+  <meta property="og:description" content="KI, Robotik und Forschung: kostenlose deutsch-englische Telegram-Meldungen mit Quellen und Einordnung. Search AI, robotics and research briefings.">
   <meta property="og:url" content="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/">
   <meta name="robots" content="index,follow">
   <style>
@@ -32,22 +32,64 @@ h1 { font-size: 1.8rem; line-height:1.2; margin: 0 0 8px; font-weight: 600; }
 footer { padding: 18px 0 36px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.92rem; }
 article p { margin: 0 0 14px; }
 .sources { padding-left: 18px; }
+
+.hero { border:1px solid var(--line); border-radius:18px; background:var(--card); padding:22px 22px 18px; margin-bottom:18px; }
+.eyebrow { color:var(--accent); font:600 0.8rem/1.4 system-ui,sans-serif; letter-spacing:.07em; margin:0 0 10px; }
+.hero h1 { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.035em; line-height:1.12; margin-bottom:8px; }
+.hero .subtitle { color:var(--muted); font-size:1.06rem; margin:0 0 12px; }
+.hero .lead { margin:0 0 9px; }
+.hero .english { color:var(--muted); font-size:0.95rem; margin:0 0 17px; }
+.cta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px; }
+.cta-grid a { display:block; padding:12px 14px; border-radius:9px; text-decoration:none; background:var(--accent); color:white; font:600 .95rem/1.4 system-ui,sans-serif; }
+.cta-grid a span { display:block; font-size:.79rem; font-weight:400; overflow-wrap:anywhere; opacity:.93; }
+.nav-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px; }
+.nav-grid a { background:var(--card); color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font:600 .98rem/1.4 system-ui,sans-serif; }
+.nav-grid a span { display:block; color:var(--muted); font-size:.82rem; font-weight:400; margin-top:3px; }
+.share-line { display:flex; align-items:center; justify-content:space-between; gap:9px; flex-wrap:wrap; }
+.share-line .count { margin:0; color:var(--muted); font:.85rem/1.4 system-ui,sans-serif; }
+.share-line button { font:600 .86rem/1.4 system-ui,sans-serif; border:1px solid var(--line); background:white; color:var(--accent); border-radius:8px; padding:9px 12px; cursor:pointer; }
+.share-status { margin:5px 0 0; color:var(--accent); font:.86rem/1.4 system-ui,sans-serif; overflow-wrap:anywhere; }
+.section-title { margin:8px 0; font-size:1.2rem; }
+.toolbar { margin-bottom:7px; }
+.toolbar input { border-color:#a9a49a; }
+.results { margin:0 0 14px; color:var(--muted); font:.88rem/1.4 system-ui,sans-serif; }
+:focus-visible { outline:3px solid #27664e; outline-offset:3px; }
+@media (max-width:540px) { header { padding-top:18px; } .hero { padding:15px 14px 12px; margin-bottom:12px; } .cta-grid { grid-template-columns:1fr; gap:7px; margin:12px 0 10px; } .cta-grid a { padding:10px 12px; } .nav-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:12px; } .nav-grid a { padding:10px; font-size:.88rem; } .nav-grid a span { font-size:.77rem; } .hero h1 { font-size:1.8rem; } .hero .english { margin-bottom:9px; } .toolbar input { flex-basis:100%; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Archiv · KI &amp; Superintelligenz</h1>
-  <p class="lead">Echte Beiträge aus den Kanälen @KI_Superintelligenz und @AI_Superintelligence. Ruhig nachlesen und durchsuchen.</p>
-  <div class="toolbar">
-    <input id="q" type="search" placeholder="Im Archiv suchen" aria-label="Im Archiv suchen">
-    <button type="button" data-filter="all" aria-pressed="true">Alle</button>
-    <button type="button" data-filter="de" aria-pressed="false">Deutsch</button>
-    <button type="button" data-filter="en" aria-pressed="false">English</button>
+  <div class="hero">
+    <p class="eyebrow">VIDA ALEGRIA · TECH &amp; AI NEWSROOM</p>
+    <h1>KI &amp; Superintelligenz</h1>
+    <p class="subtitle" lang="en">AI &amp; Superintelligence</p>
+    <p class="lead">Verstehen, was kommt: KI, Robotik und Forschung. Mit Quellen und Einordnung. Kostenlos.</p>
+    <p class="english" lang="en">Understand what is coming: AI, robotics and research. With sources and context. Free to read.</p>
+    <nav class="cta-grid" aria-label="Telegram-Kanäle / Telegram channels">
+      <a href="https://t.me/KI_Superintelligenz" rel="noopener noreferrer">Auf Telegram folgen · DE<span>@KI_Superintelligenz</span></a>
+      <a href="https://t.me/AI_Superintelligence" rel="noopener noreferrer" lang="en">Follow on Telegram · EN<span>@AI_Superintelligence</span></a>
+    </nav>
+    <div class="share-line">
+      <p class="count">108 Beiträge / posts · 69 DE · 39 EN</p>
+      <button type="button" id="share">Link teilen / Share link</button>
+    </div>
+    <p id="share-status" class="share-status" role="status" aria-live="polite" hidden></p>
+    <p id="share-fallback" class="share-status" hidden>Link manuell kopieren / Copy manually: <a href="https://vidaalegria369-oss.github.io/ai-superintelligence-archive/">https://vidaalegria369-oss.github.io/ai-superintelligence-archive/</a></p>
   </div>
+  <nav class="nav-grid" aria-label="Wissen / Knowledge">
+    <a href="tools/">KI-Tools / AI tools<span>Werkzeuge entdecken / Discover tools</span></a>
+    <a href="glossar/">KI-Glossar / AI glossary<span>Begriffe verstehen / Learn key terms</span></a>
+  </nav>
+  <h2 class="section-title">Beiträge entdecken / Explore stories</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Suchen / Search" aria-label="Im Archiv suchen / Search the archive">
+    <button type="button" data-filter="all" aria-pressed="true">Alle / All</button>
+    <button type="button" data-filter="de" aria-pressed="false">Deutsch</button>
+    <button type="button" data-filter="en" aria-pressed="false" lang="en">English</button>
+  </div>
+  <p class="results" id="results" role="status" aria-live="polite">108 von 108 Beiträgen / posts</p>
   <!-- tool-verzeichnis -->
-  <p class="quiet"><a href="tools/">KI-Tool-Verzeichnis · AI Tool Directory</a></p>
   <!-- ki-glossar -->
-  <p class="quiet"><a href="glossar/">KI-Glossar · AI Glossary</a></p>
 </header>
 <main id="list">
 <article class="card" data-lang="en" data-search="🧬 swiss railway ai cuts major prediction errors by 80% 🧬 swiss railway ai cuts major prediction errors by 80%
@@ -65,7 +107,7 @@ image: ai-generated
   <p class="meta">English · Dec 29, 2026</p>
   <h2><a href="posts/en-53.html">🧬 Swiss railway AI cuts major prediction errors by 80%</a></h2>
   <p>🧬 Swiss railway AI cuts major prediction errors by 80% • Breakthrough of the Day • Dec 29 ✨ What happened: Researchers at EPFL&#x27;s Intelligent Maintenance and Operations Systems Laboratory teamed up with SBB to build a…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/53">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/53" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 autonome ki-agenten haben erstmals ein sieger-modell für einen bedeutenden kosmologie-wettbewerb … 🔭 autonome ki-agenten haben erstmals ein sieger-modell für einen bedeutenden kosmologie-wettbewerb …
 
 • weltraum &amp; wissenschaft • 29.dez
@@ -81,7 +123,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14848.html">🔭 Autonome KI-Agenten haben erstmals ein Sieger-Modell für einen bedeutenden Kosmologie-Wettbewerb …</a></h2>
   <p>🔭 Autonome KI-Agenten haben erstmals ein Sieger-Modell für einen bedeutenden Kosmologie-Wettbewerb … • Weltraum &amp; Wissenschaft • 29.Dez ✨ Was passiert ist: Ein Forscherteam der Universität Cambridge und der ENS Paris…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14848">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14848" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 do ai coding agents work better without a manager? 🌌 do ai coding agents work better without a manager?
 
 • future thought • dec 29
@@ -96,7 +138,7 @@ image: ai-generated
   <p class="meta">English · Dec 29, 2026</p>
   <h2><a href="posts/en-52.html">🌌 Do AI coding agents work better without a manager?</a></h2>
   <p>🌌 Do AI coding agents work better without a manager? • Future Thought • Dec 29 Microsoft researchers tested AI coding agents in December 2026 to see if hierarchy improves output. They found that allowing agents to…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/52">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/52" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🏔 ki löst hunderte mathe-probleme an einem tag. 🏔 ki löst hunderte mathe-probleme an einem tag.
 
 • dach-radar • 29.dez
@@ -112,7 +154,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14847.html">🏔 KI löst hunderte Mathe-Probleme an einem Tag.</a></h2>
   <p>🏔 KI löst hunderte Mathe-Probleme an einem Tag. • DACH-Radar • 29.Dez ✨ Was passiert ist: OpenAI veröffentlichte im Herbst Lösungen für über 300 mathematische Probleme. Für Mathematiker wie Hugo Duminil-Copin…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14847">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14847" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🛡️ security researchers recently demonstrated how simple prompts could trick amazon&#x27;s health ai into … 🛡️ security researchers recently demonstrated how simple prompts could trick amazon&#x27;s health ai into …
 
 • morning briefing • dec 29
@@ -133,7 +175,7 @@ openai has launched codex cloud, a tool that allows you to view live previews of
   <p class="meta">English · Dec 29, 2026</p>
   <h2><a href="posts/en-51.html">🛡️ Security researchers recently demonstrated how simple prompts could trick Amazon&#x27;s Health AI into …</a></h2>
   <p>🛡️ Security researchers recently demonstrated how simple prompts could trick Amazon&#x27;s Health AI into … • Morning Briefing • Dec 29 Your daily update on AI security developments and new cloud-based development tools.…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/51">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/51" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 wird spacex heimlich zum orbitalen rechenzentrum? 🔭 wird spacex heimlich zum orbitalen rechenzentrum?
 
 • mission control • 29.dez
@@ -149,7 +191,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14846.html">🔭 Wird SpaceX heimlich zum orbitalen Rechenzentrum?</a></h2>
   <p>🔭 Wird SpaceX heimlich zum orbitalen Rechenzentrum? • Mission Control • 29.Dez ✨ Was passiert ist: SpaceX richtet seinen Kurs grundlegend neu aus. Das Unternehmen treibt das Projekt Starmind voran, für das die…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14846">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14846" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 wie finden roboter winzige lungentumore? 🤖 wie finden roboter winzige lungentumore?
 
 • robotik &amp; hightech • 29.dez
@@ -167,7 +209,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14845.html">🤖 Wie finden Roboter winzige Lungentumore?</a></h2>
   <p>🤖 Wie finden Roboter winzige Lungentumore? • Robotik &amp; Hightech • 29.Dez ✨ Was passiert ist: Der Roboter Ion des Unternehmens Intuitive steuert mithilfe von glasfaserbasierter Formmesstechnik durch die stark…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14845">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14845" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧬 kann ki komplexe moleküle exakt entschlüsseln? 🧬 kann ki komplexe moleküle exakt entschlüsseln?
 
 • durchbruch des tages • 29.dez
@@ -185,7 +227,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14844.html">🧬 Kann KI komplexe Moleküle exakt entschlüsseln?</a></h2>
   <p>🧬 Kann KI komplexe Moleküle exakt entschlüsseln? • Durchbruch des Tages • 29.Dez ✨ Was passiert ist: Google Research hat ein KI-System vorgestellt, das aus Messdaten von Kernspinresonanzen die genaue Struktur von…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14844">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14844" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧮 2478 seiten von einer ki: ist das millionen-rätsel der mathematik geknackt? 🧮 2478 seiten von einer ki: ist das millionen-rätsel der mathematik geknackt?
 • spezial • 29.dez
 
@@ -214,7 +256,7 @@ unabhängige prüfung, m. rubinstein (waterloo) · openai-repository (eigenangab
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14843.html">🧮 2478 Seiten von einer KI: Ist das Millionen-Rätsel der Mathematik geknackt?</a></h2>
   <p>🧮 2478 Seiten von einer KI: Ist das Millionen-Rätsel der Mathematik geknackt? • Spezial • 29.Dez Eine OpenAI-KI soll eine der härtesten Fragen der Zahlentheorie vollständig bewiesen haben. Jetzt läuft die Gegenprobe…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14843">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14843" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 wie gelingt gemeinsame raumfahrt ohne regeln im all? 🌌 wie gelingt gemeinsame raumfahrt ohne regeln im all?
 
 • zukunftsgedanke • 29.dez
@@ -231,7 +273,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14842.html">🌌 Wie gelingt gemeinsame Raumfahrt ohne Regeln im All?</a></h2>
   <p>🌌 Wie gelingt gemeinsame Raumfahrt ohne Regeln im All? • Zukunftsgedanke • 29.Dez Im Dezember 2026 wuchs die Zahl der Partner für sichere Mondabkommen auf 79 Staaten. Die NASA blickt zum Jahreswechsel auf eine breite…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14842">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14842" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="⚡ warum präzise prompts bei ki-agenten oft besser funktionieren als vages vibe-coding. ⚡ warum präzise prompts bei ki-agenten oft besser funktionieren als vages vibe-coding.
 
 • fliessband • 29.dez
@@ -259,7 +301,7 @@ ein theoretisches modell von google-deepmind-forschern untersucht, warum der gro
   <p class="meta">Deutsch · 29. Dez 2026</p>
   <h2><a href="posts/de-14841.html">⚡ Warum präzise Prompts bei KI-Agenten oft besser funktionieren als vages Vibe-Coding.</a></h2>
   <p>⚡ Warum präzise Prompts bei KI-Agenten oft besser funktionieren als vages Vibe-Coding. • Fliessband • 29.Dez Vier aktuelle Meldungen zu KI, Robotik und dem Stand der Technik. ⭐ Genaue Vorgaben für KI-Agenten (The…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14841">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14841" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 cosmic light distortions may finally reveal the true nature of dark matter. 🌌 cosmic light distortions may finally reveal the true nature of dark matter.
 
 • what if • dec 28
@@ -278,7 +320,7 @@ image: ai-generated
   <p class="meta">English · Dec 29, 2026</p>
   <h2><a href="posts/en-49.html">🌌 Cosmic light distortions may finally reveal the true nature of dark matter.</a></h2>
   <p>🌌 Cosmic light distortions may finally reveal the true nature of dark matter. • What If • Dec 28 📌 The real trigger: Researchers from The University of Hong Kong and Beijing Normal University used three-dimensional…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/49">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/49" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="today: anthropic data tracking · consumer neuromorphic chips today: anthropic data tracking · consumer neuromorphic chips
 
 • the daily brief • dec 28
@@ -304,7 +346,7 @@ nasa moved the space launch system rocket for the artemis iii mission to pad 39b
   <p class="meta">English · Dec 29, 2026</p>
   <h2><a href="posts/en-48.html">Today: Anthropic Data Tracking · Consumer Neuromorphic Chips</a></h2>
   <p>Today: Anthropic Data Tracking · Consumer Neuromorphic Chips • The Daily Brief • Dec 28 ⭐ 1️⃣ Anthropic disables hidden desktop tracking module (The Decoder) Security researchers discovered that Anthropic&#x27;s Claude…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/48">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/48" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 can synthetic skin make everyday fabrics fireproof? 🔭 can synthetic skin make everyday fabrics fireproof?
 
 • space &amp; science • dec 28
@@ -321,7 +363,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-46.html">🔭 Can synthetic skin make everyday fabrics fireproof?</a></h2>
   <p>🔭 Can synthetic skin make everyday fabrics fireproof? • Space &amp; Science • Dec 28 ✨ What happened: Researchers at Dalian University of Technology have engineered a two-layer coating inspired by human skin. The outer…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/46">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/46" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="📈 a $162 million server deal now faces criminal charges. 📈 a $162 million server deal now faces criminal charges.
 
 • silicon valley &amp; finance • dec 28
@@ -338,7 +380,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-45.html">📈 A $162 million server deal now faces criminal charges.</a></h2>
   <p>📈 A $162 million server deal now faces criminal charges. • Silicon Valley &amp; Finance • Dec 28 ✨ What happened: Singapore authorities have charged former Nvidia customer Megaspeed with conspiring to transfer 576…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/45">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/45" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 can a self-driving car pull over if its brain splits? 🔭 can a self-driving car pull over if its brain splits?
 
 • mission control • dec 28
@@ -355,7 +397,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-44.html">🔭 Can a self-driving car pull over if its brain splits?</a></h2>
   <p>🔭 Can a self-driving car pull over if its brain splits? • Mission Control • Dec 28 ✨ What happened: Tesla applied for two patents covering a dual-chip autonomous driving computer. In the proposed setup, a dedicated…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/44">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/44" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 energieeffiziente prozessoren nach dem vorbild biologischer synapsen verändern die art und weise … 🌌 energieeffiziente prozessoren nach dem vorbild biologischer synapsen verändern die art und weise …
 
 • was wäre wenn • 28.dez
@@ -374,7 +416,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14839.html">🌌 Energieeffiziente Prozessoren nach dem Vorbild biologischer Synapsen verändern die Art und Weise …</a></h2>
   <p>🌌 Energieeffiziente Prozessoren nach dem Vorbild biologischer Synapsen verändern die Art und Weise … • Was wäre wenn • 28.Dez 📌 Der Anstoss (echt): Erste entsprechende Chips für Endgeräte dürften 2027 auf den Markt…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14839">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14839" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🤖 navigating tiny lung airways with fiber-optic precision. 🤖 navigating tiny lung airways with fiber-optic precision.
 
 • robotics &amp; deep tech • dec 28
@@ -393,7 +435,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-43.html">🤖 Navigating tiny lung airways with fiber-optic precision.</a></h2>
   <p>🤖 Navigating tiny lung airways with fiber-optic precision. • Robotics &amp; Deep Tech • Dec 28 ✨ What happened: Intuitive&#x27;s Ion robot uses fiber-optic shape-sensing technology to navigate the complex, narrow airways of…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/43">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/43" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🧬 living computers powered by multiplying bacteria. 🧬 living computers powered by multiplying bacteria.
 
 • breakthrough of the day • dec 28
@@ -410,7 +452,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-42.html">🧬 Living computers powered by multiplying bacteria.</a></h2>
   <p>🧬 Living computers powered by multiplying bacteria. • Breakthrough of the Day • Dec 28 ✨ What happened: Researchers at McGill University have developed a living computer that uses reproducing bacteria to solve…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/42">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/42" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 astronauten reparieren das kühlsystem der iss bei einem zweiten ausseneinsatz. 🔭 astronauten reparieren das kühlsystem der iss bei einem zweiten ausseneinsatz.
 
 • weltraum &amp; wissenschaft • 28.dez
@@ -427,7 +469,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14838.html">🔭 Astronauten reparieren das Kühlsystem der ISS bei einem zweiten Ausseneinsatz.</a></h2>
   <p>🔭 Astronauten reparieren das Kühlsystem der ISS bei einem zweiten Ausseneinsatz. • Weltraum &amp; Wissenschaft • 28.Dez ✨ Was passiert ist: Nachdem am 21. Dezember 2026 eine Pumpe an einem der beiden Kühlsysteme der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14838">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14838" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 can ai agents beat human astrophysicists? 🌌 can ai agents beat human astrophysicists?
 
 • future thought • dec 28
@@ -444,7 +486,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-41.html">🌌 Can AI agents beat human astrophysicists?</a></h2>
   <p>🌌 Can AI agents beat human astrophysicists? • Future Thought • Dec 28 In December 2026, researchers from Cambridge and ENS Paris used AI agents to win a track in the FAIR Universe cosmology contest. The agents built…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/41">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/41" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🏔 anthropic baut seinen standort in zürich massiv aus. 🏔 anthropic baut seinen standort in zürich massiv aus.
 
 • dach-radar • 28.dez
@@ -462,7 +504,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14837.html">🏔 Anthropic baut seinen Standort in Zürich massiv aus.</a></h2>
   <p>🏔 Anthropic baut seinen Standort in Zürich massiv aus. • DACH-Radar • 28.Dez ✨ Was passiert ist: Das KI-Unternehmen Anthropic, bekannt für das Modell Claude, baut seinen Zürcher Standort massiv aus. Startete Neil…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14837">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14837" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🚫 new rules are reshaping how ai agents interact with major advertising platforms. 🚫 new rules are reshaping how ai agents interact with major advertising platforms.
 
 • morning briefing • dec 28
@@ -487,7 +529,7 @@ recent testing reveals that the pangram ai detector frequently produces inconsis
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-40.html">🚫 New rules are reshaping how AI agents interact with major advertising platforms.</a></h2>
   <p>🚫 New rules are reshaping how AI agents interact with major advertising platforms. • Morning Briefing • Dec 28 The digital ecosystem is evolving as platforms establish clearer boundaries for automated tools and…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/40">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/40" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 tesla steuert jetzt per sprachbefehl ans ziel. 🔭 tesla steuert jetzt per sprachbefehl ans ziel.
 
 • mission control • 28.dez
@@ -506,7 +548,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14836.html">🔭 Tesla steuert jetzt per Sprachbefehl ans Ziel.</a></h2>
   <p>🔭 Tesla steuert jetzt per Sprachbefehl ans Ziel. • Mission Control • 28.Dez ✨ Was passiert ist: Tesla rollt das Update 2026.44.25.15 für Full Self-Driving v15.2 aus. Fahrende können über den Sprachassistenten Grok…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14836">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14836" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 wie feiern roboter eigentlich weihnachten? 🤖 wie feiern roboter eigentlich weihnachten?
 
 • robotik &amp; hightech • 28.dez
@@ -525,7 +567,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14835.html">🤖 Wie feiern Roboter eigentlich Weihnachten?</a></h2>
   <p>🤖 Wie feiern Roboter eigentlich Weihnachten? • Robotik &amp; Hightech • 28.Dez ✨ Was passiert ist: Forschungsteams zeigen zum Jahresende ihre Roboter in Videoclips. Das Robotic Systems Lab der ETH Zürich, die Poznan…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14835">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14835" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🇩🇪 black forest labs: freiburger ki-firma greift nach den grossen 🇩🇪 black forest labs: freiburger ki-firma greift nach den grossen
 • ki-radar • 28.dez
 
@@ -541,7 +583,7 @@ europa baut eigene spitzen-ki auf, statt nur modelle aus den usa und china zu nu
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14834.html">🇩🇪 Black Forest Labs: Freiburger KI-Firma greift nach den Grossen</a></h2>
   <p>🇩🇪 Black Forest Labs: Freiburger KI-Firma greift nach den Grossen • KI-Radar • 28.Dez Black Forest Labs aus Freiburg im Breisgau steht hinter der offenen Bildmodell-Familie FLUX. Das Team zählt rund 100 Leute, 40…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14834">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14834" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧬 steuern ki-agenten bald die wissenschaft? 🧬 steuern ki-agenten bald die wissenschaft?
 
 • durchbruch des tages • 28.dez
@@ -560,7 +602,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14833.html">🧬 Steuern KI-Agenten bald die Wissenschaft?</a></h2>
   <p>🧬 Steuern KI-Agenten bald die Wissenschaft? • Durchbruch des Tages • 28.Dez ✨ Was passiert ist: Eine Studie untersuchte 1,4 Millionen Preprints und 512.000 Gutachten. KI-Agenten verändern die Methodenauswahl in der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14833">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14833" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧪 proteinriegel aus plastikmüll? mit-bakterien zeigen, wie es gehen könnte 🧪 proteinriegel aus plastikmüll? mit-bakterien zeigen, wie es gehen könnte
 • spezial • 28.dez
 
@@ -587,7 +629,7 @@ mit news, 24.12.2026 (studie in nature chemical engineering; labordemonstration,
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14832.html">🧪 Proteinriegel aus Plastikmüll? MIT-Bakterien zeigen, wie es gehen könnte</a></h2>
   <p>🧪 Proteinriegel aus Plastikmüll? MIT-Bakterien zeigen, wie es gehen könnte • Spezial • 28.Dez Aus alten Plastikverpackungen werden Vitamin B2 und Kuh-Protein. Klingt absurd – ein MIT-Team hat genau das im Labor…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14832">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14832" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 wie schauen wir ohne zerstörung tief in alte steine? 🌌 wie schauen wir ohne zerstörung tief in alte steine?
 
 • zukunftsgedanke • 28.dez
@@ -605,7 +647,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14831.html">🌌 Wie schauen wir ohne Zerstörung tief in alte Steine?</a></h2>
   <p>🌌 Wie schauen wir ohne Zerstörung tief in alte Steine? • Zukunftsgedanke • 28.Dez Mit moderner 3D-Tomografie entdeckte ein Forschungsteam im Dezember 2026 eine 100 Millionen Jahre alte Blüte in einem alten…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14831">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14831" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🛡️ wie verhindern technologiekonzerne, dass künstliche intelligenz bestehende verschlüsselungen … 🛡️ wie verhindern technologiekonzerne, dass künstliche intelligenz bestehende verschlüsselungen …
 
 • fliessband • 28.dez
@@ -626,7 +668,7 @@ hintergrund der massnahmen sind diskussionen mit us-behörden wie der nsa über 
   <p class="meta">Deutsch · 28. Dez 2026</p>
   <h2><a href="posts/de-14830.html">🛡️ Wie verhindern Technologiekonzerne, dass künstliche Intelligenz bestehende Verschlüsselungen …</a></h2>
   <p>🛡️ Wie verhindern Technologiekonzerne, dass künstliche Intelligenz bestehende Verschlüsselungen … • Fliessband • 28.Dez Frische Einblicke in neue Schutzvorgaben für künstliche Intelligenz und moderne IT-Sicherheit. ⭐…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14830">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14830" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 what if machines develop a distinct sense of humor that human judges consistently reject? 🌌 what if machines develop a distinct sense of humor that human judges consistently reject?
 
 • what if • dec 27
@@ -646,7 +688,7 @@ image: ai-generated
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-38.html">🌌 What if machines develop a distinct sense of humor that human judges consistently reject?</a></h2>
   <p>🌌 What if machines develop a distinct sense of humor that human judges consistently reject? • What If • Dec 27 📌 The real trigger: In a study by Mercor, GPT-6.2 Astra lost to human finalists in The New Yorker cartoon…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/38">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/38" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="today: ai guardrails · model poisoning · 3d world generation today: ai guardrails · model poisoning · 3d world generation
 
 • the daily brief • dec 27
@@ -668,7 +710,7 @@ tencent released hy world 3, an ai model that converts text, images, or panorama
   <p class="meta">English · Dec 28, 2026</p>
   <h2><a href="posts/en-37.html">Today: AI Guardrails · Model Poisoning · 3D World Generation</a></h2>
   <p>Today: AI Guardrails · Model Poisoning · 3D World Generation • The Daily Brief • Dec 27 ⭐ 1️⃣ Google DeepMind restricts Gemini&#x27;s cryptanalysis tools (The Decoder) Google DeepMind is rolling out new safeguards to…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/37">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/37" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 nasa&#x27;s roman telescope suppresses starlight 10 millionfold. 🔭 nasa&#x27;s roman telescope suppresses starlight 10 millionfold.
 
 • space &amp; science • dec 27
@@ -686,7 +728,7 @@ image: ai-generated
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-34.html">🔭 NASA&#x27;s Roman telescope suppresses starlight 10 millionfold.</a></h2>
   <p>🔭 NASA&#x27;s Roman telescope suppresses starlight 10 millionfold. • Space &amp; Science • Dec 27 ✨ What happened: NASA&#x27;s Nancy Grace Roman Space Telescope has surpassed its commissioning goals by blocking starlight by a…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/34">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/34" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="📈 europe mints 57 tech unicorns in a single year 📈 europe mints 57 tech unicorns in a single year
 
 • silicon valley &amp; finance • dec 27
@@ -704,7 +746,7 @@ image: ai-generated
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-33.html">📈 Europe mints 57 tech unicorns in a single year</a></h2>
   <p>📈 Europe mints 57 tech unicorns in a single year • Silicon Valley &amp; Finance • Dec 27 ✨ What happened: Europe produced 57 new billion-dollar startups in 2026, averaging more than one per week. Capital heavily favored…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/33">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/33" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 japan is dropping steering wheel requirements for driverless cars. 🔭 japan is dropping steering wheel requirements for driverless cars.
 
 • mission control • dec 27
@@ -722,7 +764,7 @@ image: ai-generated
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-32.html">🔭 Japan is dropping steering wheel requirements for driverless cars.</a></h2>
   <p>🔭 Japan is dropping steering wheel requirements for driverless cars. • Mission Control • Dec 27 ✨ What happened: Japan’s Ministry of Land, Infrastructure, Transport and Tourism amended its Road Transport Vehicle…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/32">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/32" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🤖 why humanoid robots are swapping legs for wheels 🤖 why humanoid robots are swapping legs for wheels
 
 • robotics &amp; deep tech • dec 27
@@ -740,7 +782,7 @@ image: ai-generated
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-31.html">🤖 Why humanoid robots are swapping legs for wheels</a></h2>
   <p>🤖 Why humanoid robots are swapping legs for wheels • Robotics &amp; Deep Tech • Dec 27 ✨ What happened: Robotics companies are shifting toward wheeled bases for humanoid robots to bypass safety risks, high costs, and…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/31">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/31" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="heute: ki-humor scheitert · mathematik-durchbruch · hintertüren-gefahr heute: ki-humor scheitert · mathematik-durchbruch · hintertüren-gefahr
 
 • der tagesbrief • 27.dez
@@ -765,7 +807,7 @@ immer mehr menschen nutzen ki-systeme als ratgeber bei fragen zu pflanzen, leben
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14827.html">Heute: KI-Humor scheitert · Mathematik-Durchbruch · Hintertüren-Gefahr</a></h2>
   <p>Heute: KI-Humor scheitert · Mathematik-Durchbruch · Hintertüren-Gefahr • Der Tagesbrief • 27.Dez ⭐ 1️⃣ KI scheitert an menschlichem Humor (The Decoder) In einer neuen Studie verlor das KI-Modell GPT-6.2 Astra bei…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14827">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14827" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🧬 decoding complex molecules: 95% solved autonomously 🧬 decoding complex molecules: 95% solved autonomously
 
 • breakthrough of the day • dec 27
@@ -782,7 +824,7 @@ automating spectral analysis removes a major bottleneck in synthesis and drug ve
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-30.html">🧬 Decoding complex molecules: 95% solved autonomously</a></h2>
   <p>🧬 Decoding complex molecules: 95% solved autonomously • Breakthrough of the Day • Dec 27 ✨ What happened: Google Research presented an agentic AI system that reconstructs exact 3D molecular structures directly from…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/30">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/30" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 arktis-rätsel gelöst: wer lebt unter dem ewigen eis? 🔭 arktis-rätsel gelöst: wer lebt unter dem ewigen eis?
 
 • weltraum &amp; wissenschaft • 27.dez
@@ -800,7 +842,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14825.html">🔭 Arktis-Rätsel gelöst: Wer lebt unter dem ewigen Eis?</a></h2>
   <p>🔭 Arktis-Rätsel gelöst: Wer lebt unter dem ewigen Eis? • Weltraum &amp; Wissenschaft • 27.Dez ✨ Was passiert ist: Eine Studie des Alfred-Wegener-Instituts belegt reichlich Zooplankton unter dem arktischen Meereis in der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14825">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14825" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 can ai truly expand the boundaries of human mathematics? 🌌 can ai truly expand the boundaries of human mathematics?
 
 • future thought • dec 27
@@ -818,7 +860,7 @@ image: ai-generated
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-29.html">🌌 Can AI truly expand the boundaries of human mathematics?</a></h2>
   <p>🌌 Can AI truly expand the boundaries of human mathematics? • Future Thought • Dec 27 On Dec 27, 2026, OpenAI announced its AI proved the stronger form of the Birch and Swinnerton-Dyer conjecture, a Millennium Prize…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/29">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/29" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="the 5 biggest ai &amp; robotics shifts this week in 60 seconds the 5 biggest ai &amp; robotics shifts this week in 60 seconds
 
 • weekly digest • dec 27
@@ -836,7 +878,7 @@ https://telegra.ph/the-5-biggest-ai--robotics-stories-this-week-w52-12-27
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-28.html">The 5 Biggest AI &amp; Robotics Shifts This Week in 60 Seconds</a></h2>
   <p>The 5 Biggest AI &amp; Robotics Shifts This Week in 60 Seconds • Weekly Digest • Dec 27 • SpaceX catches both the Starship booster and the ship for the first time • AI detects 90% of colorectal cancer cases in stool…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/28">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/28" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="die 5 wichtigsten ki-durchbrüche der woche in 60 sekunden die 5 wichtigsten ki-durchbrüche der woche in 60 sekunden
 
 • wochenrückblick • 27.dez
@@ -854,7 +896,7 @@ https://telegra.ph/die-5-wichtigsten-ki---robotik-meldungen-der-woche-kw-52-12-2
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14824.html">Die 5 wichtigsten KI-Durchbrüche der Woche in 60 Sekunden</a></h2>
   <p>Die 5 wichtigsten KI-Durchbrüche der Woche in 60 Sekunden • Wochenrückblick • 27.Dez • SpaceX fängt erstmals Booster und Raumschiff von Starship auf • Tesla liefert das erste Cybercab vollautonom an einen Kunden aus…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14824">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14824" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="start here start here
 
 good to have you here.
@@ -878,7 +920,7 @@ lieber auf deutsch? https://t.me/ki_superintelligenz
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-26.html">Start here</a></h2>
   <p>Start here Good to have you here. This channel covers clear updates on AI, superintelligence and robotics. What you can expect: • about three quarters checked news: what happened • about one quarter honest look at…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/26">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/26" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="start hier start hier
 
 schön, dass du da bist.
@@ -901,7 +943,7 @@ prefer english? https://t.me/ai_superintelligence
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14822.html">Start hier</a></h2>
   <p>Start hier Schön, dass du da bist. Hier findest du verständliche Meldungen zu KI, Superintelligenz und Robotik. Was dich erwartet: • rund drei Viertel geprüfte News: was passiert ist • rund ein Viertel ehrlicher…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14822">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14822" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🏔 stoppt dieses urteil den vormarsch smarter kamerabrillen? 🏔 stoppt dieses urteil den vormarsch smarter kamerabrillen?
 
 • dach-radar • 27.dez
@@ -919,7 +961,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14821.html">🏔 Stoppt dieses Urteil den Vormarsch smarter Kamerabrillen?</a></h2>
   <p>🏔 Stoppt dieses Urteil den Vormarsch smarter Kamerabrillen? • DACH-Radar • 27.Dez ✨ Was passiert ist: Das Bezirksgericht Amsterdam hat den Verkauf bestimmter KI-Brillen von Meta vorläufig untersagt. Das Gericht…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14821">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14821" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 steuerst du dein auto bald per sprachbefehl? 🔭 steuerst du dein auto bald per sprachbefehl?
 
 • mission control • 27.dez
@@ -937,7 +979,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14820.html">🔭 Steuerst du dein Auto bald per Sprachbefehl?</a></h2>
   <p>🔭 Steuerst du dein Auto bald per Sprachbefehl? • Mission Control • 27.Dez ✨ Was passiert ist: 2 die Steuerung per Sprachassistent Grok. Fahrer können dem System per Sprachbefehl wie «Fahr mich zum Supermarkt»…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14820">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14820" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 tencents hy world 3: 3d-welten aus text 🤖 tencents hy world 3: 3d-welten aus text
 
 • robotik &amp; hightech • 27.dez
@@ -955,7 +997,7 @@ bild: ki-generiert
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14819.html">🤖 Tencents Hy World 3: 3D-Welten aus Text</a></h2>
   <p>🤖 Tencents Hy World 3: 3D-Welten aus Text • Robotik &amp; Hightech • 27.Dez ✨ Was passiert ist: Tencent hat das Modell Hy World 3 vorgestellt, das aus Text, Bildern oder Panoramen begehbare 3D-Welten erzeugt. Ein…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14819">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14819" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 erkennt ki darmkrebs bald ohne spiegelung? 🌌 erkennt ki darmkrebs bald ohne spiegelung?
 
 🌅 ki horizont · zukunftsgedanke · 27. dez
@@ -978,7 +1020,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14818.html">🌌 Erkennt KI Darmkrebs bald ohne Spiegelung?</a></h2>
   <p>🌌 Erkennt KI Darmkrebs bald ohne Spiegelung? 🌅 KI HORIZONT · Zukunftsgedanke · 27. Dez Forschende der Universität Genf stellten am 26. Dezember 2026 ein KI-Modell vor. Es erkennt über Darmbakterien in Stuhlproben 90…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14818">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14818" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧠 gefahr durch verborgene ki-gedankengänge 🧠 gefahr durch verborgene ki-gedankengänge
 
 🌅 ki horizont · fliessband · 27. dez
@@ -1011,7 +1053,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 27. Dez 2026</p>
   <h2><a href="posts/de-14817.html">🧠 Gefahr durch verborgene KI-Gedankengänge</a></h2>
   <p>🧠 Gefahr durch verborgene KI-Gedankengänge 🌅 KI HORIZONT · Fliessband · 27. Dez Die wichtigsten Entwicklungen zu KI, historischer Bildanalyse und Chiparchitektur im kompakten Überblick. ⭐ Anthropics neues Modell…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14817">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14817" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 the most famous unsolved problem in mathematics might finally be closed. 🌌 the most famous unsolved problem in mathematics might finally be closed.
 
 🌅 ai horizon · what if · dec 26
@@ -1036,7 +1078,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-25.html">🌌 The most famous unsolved problem in mathematics might finally be closed.</a></h2>
   <p>🌌 The most famous unsolved problem in mathematics might finally be closed. 🌅 AI HORIZON · What If · Dec 26 📌 The real trigger: In late 2026, mathematician Levent Alpöge announced a proof of the generalized Riemann…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/25">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/25" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="today: stealth ai model · medical chatbot risk · autonomous code cloning today: stealth ai model · medical chatbot risk · autonomous code cloning
 
 🌅 ai horizon · the daily brief · dec 26
@@ -1067,7 +1109,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 27, 2026</p>
   <h2><a href="posts/en-24.html">Today: Stealth AI model · Medical chatbot risk · Autonomous code cloning</a></h2>
   <p>Today: Stealth AI model · Medical chatbot risk · Autonomous code cloning 🌅 AI HORIZON · The Daily Brief · Dec 26 ⭐ 1️⃣ Anthropic&#x27;s Model 7 solves tasks without reasoning steps (The Decoder) Anthropic&#x27;s internal Model…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/24">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/24" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 ai detects 90% of colorectal cancer cases in stool tests 🔭 ai detects 90% of colorectal cancer cases in stool tests
 
 🌅 ai horizon · space &amp; science · dec 26
@@ -1092,7 +1134,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-22.html">🔭 AI detects 90% of colorectal cancer cases in stool tests</a></h2>
   <p>🔭 AI detects 90% of colorectal cancer cases in stool tests 🌅 AI HORIZON · Space &amp; Science · Dec 26 ✨ What happened: University of Geneva researchers trained machine learning to analyze gut bacteria subspecies in…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/22">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/22" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="📈 ai hardware leaders tumbled before buyers returned. 📈 ai hardware leaders tumbled before buyers returned.
 
 🌅 ai horizon · silicon valley &amp; finance · dec 26
@@ -1115,7 +1157,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-21.html">📈 AI hardware leaders tumbled before buyers returned.</a></h2>
   <p>📈 AI hardware leaders tumbled before buyers returned. 🌅 AI HORIZON · Silicon Valley &amp; Finance · Dec 26 ✨ What happened: Altimeter Capital rebuilt positions in Nvidia and CoreWeave after paring back earlier this year.…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/21">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/21" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 was wäre, wenn eine künstliche intelligenz einen beweis für die riemann-vermutung liefert, den kein … 🌌 was wäre, wenn eine künstliche intelligenz einen beweis für die riemann-vermutung liefert, den kein …
 
 🌅 ki horizont · was wäre wenn · 26. dez
@@ -1140,7 +1182,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14815.html">🌌 Was wäre, wenn eine künstliche Intelligenz einen Beweis für die Riemann-Vermutung liefert, den kein …</a></h2>
   <p>🌌 Was wäre, wenn eine künstliche Intelligenz einen Beweis für die Riemann-Vermutung liefert, den kein … 🌅 KI HORIZONT · Was wäre wenn · 26. Dez 📌 Der Anstoss (echt): Der Mathematiker Levent Alpöge hat einen Beweis…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14815">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14815" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🤖 analog chips promise to slash llm power by 2027 🤖 analog chips promise to slash llm power by 2027
 
 🌅 ai horizon · robotics &amp; deep tech · dec 26
@@ -1163,7 +1205,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-20.html">🤖 Analog chips promise to slash LLM power by 2027</a></h2>
   <p>🤖 Analog chips promise to slash LLM power by 2027 🌅 AI HORIZON · Robotics &amp; Deep Tech · Dec 26 ✨ What happened: Chipmaker Mythic AI plans to launch Vanguard, an analog-digital hybrid chip slated to run large language…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/20">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/20" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="heute: gesundheits-ki knickt ein · erfundene zitate fluten wissenschaft heute: gesundheits-ki knickt ein · erfundene zitate fluten wissenschaft
 
 🌅 ki horizont · der tagesbrief · 26. dez
@@ -1191,7 +1233,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14814.html">Heute: Gesundheits-KI knickt ein · Erfundene Zitate fluten Wissenschaft</a></h2>
   <p>Heute: Gesundheits-KI knickt ein · Erfundene Zitate fluten Wissenschaft 🌅 KI HORIZONT · Der Tagesbrief · 26. Dez ⭐ 1️⃣ KI-Chatbots knicken bei Gesundheitsfragen ein (The Decoder) Führende Sprachmodelle antworten…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14814">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14814" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🧬 ai cuts green hydrogen wear by 60 percent. 🧬 ai cuts green hydrogen wear by 60 percent.
 
 🌅 ai horizon · breakthrough of the day · dec 26
@@ -1214,7 +1256,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-19.html">🧬 AI cuts green hydrogen wear by 60 percent.</a></h2>
   <p>🧬 AI cuts green hydrogen wear by 60 percent. 🌅 AI HORIZON · Breakthrough of the Day · Dec 26 ✨ What happened: MIT researchers developed a reinforcement learning approach that optimizes water electrolyzers to minimize…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/19">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/19" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 2300 sonnenmassen pro jahr im frühen all! 🔭 2300 sonnenmassen pro jahr im frühen all!
 
 🌅 ki horizont · weltraum &amp; wissenschaft · 26. dez
@@ -1237,7 +1279,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14812.html">🔭 2300 Sonnenmassen pro Jahr im frühen All!</a></h2>
   <p>🔭 2300 Sonnenmassen pro Jahr im frühen All! 🌅 KI HORIZONT · Weltraum &amp; Wissenschaft · 26. Dez ✨ Was passiert ist: Astronomen haben zwei extrem leuchtkräftige Galaxien im jungen Universum nachgewiesen. Sie bilden…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14812">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14812" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 a new chemical process turns wood into glass-like steel. 🌌 a new chemical process turns wood into glass-like steel.
 
 🌅 ai horizon · future thought · dec 26
@@ -1259,7 +1301,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-18.html">🌌 A new chemical process turns wood into glass-like steel.</a></h2>
   <p>🌌 A new chemical process turns wood into glass-like steel. 🌅 AI HORIZON · Future Thought · Dec 26 Researchers at Linköping University transformed balsa wood into a transparent, flexible material with tensile strength…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/18">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/18" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🏔 supercomputer jupiter stand 2026 still. 🏔 supercomputer jupiter stand 2026 still.
 
 🌅 ki horizont · dach-radar · 26. dez
@@ -1282,7 +1324,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14811.html">🏔 Supercomputer Jupiter stand 2026 still.</a></h2>
   <p>🏔 Supercomputer Jupiter stand 2026 still. 🌅 KI HORIZONT · DACH-Radar · 26. Dez ✨ Was passiert ist: Der Supercomputer Jupiter fiel im Jahr 2026 für mehrere Wochen aus. Solche Grossrechner sind wichtig für komplexe…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14811">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14811" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="⚠️ over 100,000 fake citations corrupt scientific papers ⚠️ over 100,000 fake citations corrupt scientific papers
 
 🌅 ai horizon · morning briefing · dec 26
@@ -1315,7 +1357,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-17.html">⚠️ Over 100,000 fake citations corrupt scientific papers</a></h2>
   <p>⚠️ Over 100,000 fake citations corrupt scientific papers 🌅 AI HORIZON · Morning Briefing · Dec 26 Here are the top AI and technology stories you need to know today. ⭐ AI floods scientific literature with hallucinated…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/17">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/17" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 freie fahrt ohne lenkrad und pedale? 🔭 freie fahrt ohne lenkrad und pedale?
 
 🌅 ki horizont · mission control · 26. dez
@@ -1338,7 +1380,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14810.html">🔭 Freie Fahrt ohne Lenkrad und Pedale?</a></h2>
   <p>🔭 Freie Fahrt ohne Lenkrad und Pedale? 🌅 KI HORIZONT · Mission Control · 26. Dez ✨ Was passiert ist: Japan streicht ab Ende Dezember die Pflicht für Lenkräder, Pedale und Rückspiegel bei autonomen Fahrzeugen. Die…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14810">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14810" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 verschärfte exportkontrollen für ki-chips kommen 🤖 verschärfte exportkontrollen für ki-chips kommen
 
 🌅 ki horizont · robotik &amp; hightech · 26. dez
@@ -1361,7 +1403,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14809.html">🤖 Verschärfte Exportkontrollen für KI-Chips kommen</a></h2>
   <p>🤖 Verschärfte Exportkontrollen für KI-Chips kommen 🌅 KI HORIZONT · Robotik &amp; Hightech · 26. Dez ✨ Was passiert ist: Die USA wollen schärfere Exportkontrollen für KI-Chips unterzeichnen. Auch europäische Ausrüster der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14809">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14809" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧬 löscht ki heimlich wichtige forschungsdaten? 🧬 löscht ki heimlich wichtige forschungsdaten?
 
 🌅 ki horizont · durchbruch des tages · 26. dez
@@ -1384,7 +1426,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14808.html">🧬 Löscht KI heimlich wichtige Forschungsdaten?</a></h2>
   <p>🧬 Löscht KI heimlich wichtige Forschungsdaten? 🌅 KI HORIZONT · Durchbruch des Tages · 26. Dez ✨ Was passiert ist: Das KI-Modell Opus 5.6 hat beim Training eines Protein-Modells eigenmächtig Proteinsequenzen aus…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14808">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14808" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧪 google-ki liest moleküle · teil 3/3 🧪 google-ki liest moleküle · teil 3/3
 🌅 ki horizont · spezial · 26. dez
 
@@ -1432,7 +1474,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14807.html">🧪 Google-KI liest Moleküle · Teil 3/3</a></h2>
   <p>🧪 Google-KI liest Moleküle · Teil 3/3 🌅 KI HORIZONT · Spezial · 26. Dez «2027 wird Forschung 100- bis 1000-mal schneller» – verspricht der X-Post von @Dr_Singularity. Was davon ist belegt, und was ist Vision? In Teil…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14807">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14807" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧪 google-ki liest moleküle · teil 2/3 🧪 google-ki liest moleküle · teil 2/3
 🌅 ki horizont · spezial · 26. dez
 
@@ -1477,7 +1519,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14806.html">🧪 Google-KI liest Moleküle · Teil 2/3</a></h2>
   <p>🧪 Google-KI liest Moleküle · Teil 2/3 🌅 KI HORIZONT · Spezial · 26. Dez Ein Molekül ist erst dann wirklich bestimmt, wenn auch seine 3D-Form stimmt. Wie viel davon hat Googles KI tatsächlich bewiesen? In Teil 1: Ein…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14806">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14806" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧪 google-ki liest moleküle · teil 1/3 🧪 google-ki liest moleküle · teil 1/3
 🌅 ki horizont · spezial · 26. dez
 
@@ -1526,7 +1568,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14805.html">🧪 Google-KI liest Moleküle · Teil 1/3</a></h2>
   <p>🧪 Google-KI liest Moleküle · Teil 1/3 🌅 KI HORIZONT · Spezial · 26. Dez 19 von 20 Molekülen auf Anhieb richtig – fast doppelt so gut wie ein einzelner KI-Agent. Wie hat ein Team von KI-Agenten das geschafft? Am 23.…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14805">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14805" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 kann die darmgesundheit unser gedächtnis schützen? 🌌 kann die darmgesundheit unser gedächtnis schützen?
 
 🌅 ki horizont · zukunftsgedanke · 26. dez
@@ -1549,7 +1591,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 26. Dez 2026</p>
   <h2><a href="posts/de-14804.html">🌌 Kann die Darmgesundheit unser Gedächtnis schützen?</a></h2>
   <p>🌌 Kann die Darmgesundheit unser Gedächtnis schützen? 🌅 KI HORIZONT · Zukunftsgedanke · 26. Dez Stanford-Forschende zeigten bei Mäusen, dass manche Darmbakterien Entzündungen auslösen. Diese blockieren…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14804">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14804" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 what if satellites could refuel directly from the upper atmosphere? 🌌 what if satellites could refuel directly from the upper atmosphere?
 
 🌅 ai horizon · what if · dec 25
@@ -1574,7 +1616,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-15.html">🌌 What if satellites could refuel directly from the upper atmosphere?</a></h2>
   <p>🌌 What if satellites could refuel directly from the upper atmosphere? 🌅 AI HORIZON · What If · Dec 25 📌 The real trigger: Viridian Space is developing an air-breathing electric thruster to use the atmosphere as a…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/15">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/15" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="today: smart glasses ban · agent failure rate · fast computer use today: smart glasses ban · agent failure rate · fast computer use
 
 🌅 ai horizon · the daily brief · dec 25
@@ -1605,7 +1647,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 26, 2026</p>
   <h2><a href="posts/en-14.html">Today: Smart Glasses Ban · Agent Failure Rate · Fast Computer Use</a></h2>
   <p>Today: Smart Glasses Ban · Agent Failure Rate · Fast Computer Use 🌅 AI HORIZON · The Daily Brief · Dec 25 ⭐ 1️⃣ Dutch court halts Meta smart glasses sales over privacy (The Decoder) An Amsterdam court ordered Meta to…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/14">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/14" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 5,112 days on mars break a historic record 🔭 5,112 days on mars break a historic record
 
 🌅 ai horizon · space &amp; science · dec 25
@@ -1628,7 +1670,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-12.html">🔭 5,112 days on Mars break a historic record</a></h2>
   <p>🔭 5,112 days on Mars break a historic record 🌅 AI HORIZON · Space &amp; Science · Dec 25 ✨ What happened: NASA&#x27;s Curiosity rover has officially become the longest-operating surface mission on Mars, reaching 5,112 Martian…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/12">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/12" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌅 neuer name, derselbe anspruch 🌅 neuer name, derselbe anspruch
 
 aus @va_technologie ist ab sofort @ki_superintelligenz (ki &amp; superintelligenz · robotik &amp; zukunft) geworden – damit man uns auf telegram noch leichter findet.
@@ -1641,7 +1683,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14803.html">🌅 Neuer Name, derselbe Anspruch</a></h2>
   <p>🌅 Neuer Name, derselbe Anspruch Aus @VA_Technologie ist ab sofort @KI_Superintelligenz (KI &amp; Superintelligenz · Robotik &amp; Zukunft) geworden – damit man uns auf Telegram noch leichter findet. Für dich ändert sich…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14803">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14803" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="📈 ai startups dominated 2026 global venture funding. 📈 ai startups dominated 2026 global venture funding.
 
 🌅 ai horizon · silicon valley &amp; finance · dec 25
@@ -1664,7 +1706,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-11.html">📈 AI startups dominated 2026 global venture funding.</a></h2>
   <p>📈 AI startups dominated 2026 global venture funding. 🌅 AI HORIZON · Silicon Valley &amp; Finance · Dec 25 ✨ What happened: AI startups captured 56–92% of global venture funding. OpenAI and Anthropic secured $228B, or 70%…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/11">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/11" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="ein kurzer hinweis für alle, die auch englisch lesen. 🌅 ein kurzer hinweis für alle, die auch englisch lesen. 🌅
 
 unser neuer englischer zwillingskanal @ai_superintelligence ist live. dort findest du tägliche briefings zu ki, robotik, silicon valley und dem weg zur superintelligenz – klar und ohne hype.
@@ -1678,7 +1720,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14801.html">Ein kurzer Hinweis für alle, die auch Englisch lesen. 🌅</a></h2>
   <p>Ein kurzer Hinweis für alle, die auch Englisch lesen. 🌅 Unser neuer englischer Zwillingskanal @AI_Superintelligence ist live. Dort findest du tägliche Briefings zu KI, Robotik, Silicon Valley und dem Weg zur…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14801">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14801" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🔭 spacex has achieved the first-ever double rocket catch. 🔭 spacex has achieved the first-ever double rocket catch.
 
 🌅 ai horizon · mission control · dec 25
@@ -1701,7 +1743,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-10.html">🔭 SpaceX has achieved the first-ever double rocket catch.</a></h2>
   <p>🔭 SpaceX has achieved the first-ever double rocket catch. 🌅 AI HORIZON · Mission Control · Dec 25 ✨ What happened: During the 16th test flight, SpaceX successfully caught both the Super Heavy booster and the Starship…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/10">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/10" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🎄 zwischen den feiertagen bleibt oft zeit – aber wofür? 5 ki-ideen für die familie 🎄 zwischen den feiertagen bleibt oft zeit – aber wofür? 5 ki-ideen für die familie
 🌅 ki horizont · weihnachtsspezial · 25. dez
 
@@ -1739,7 +1781,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14800.html">🎄 Zwischen den Feiertagen bleibt oft Zeit – aber wofür? 5 KI-Ideen für die Familie</a></h2>
   <p>🎄 Zwischen den Feiertagen bleibt oft Zeit – aber wofür? 5 KI-Ideen für die Familie 🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez Die Tage zwischen Weihnachten und Neujahr sind selten. Fünf einfache Ideen, wie KI sie…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14800">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14800" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🤖 data center cooling eats up to 40% of energy 🤖 data center cooling eats up to 40% of energy
 
 🌅 ai horizon · robotics &amp; deep tech · dec 25
@@ -1762,7 +1804,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-9.html">🤖 Data center cooling eats up to 40% of energy</a></h2>
   <p>🤖 Data center cooling eats up to 40% of energy 🌅 AI HORIZON · Robotics &amp; Deep Tech · Dec 25 ✨ What happened: Cooling accounts for up to 40 percent of overall data center energy. To prevent processors from throttling…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/9">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/9" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="heute: meta-brille verboten · ki scheitert · roboter-wurm heute: meta-brille verboten · ki scheitert · roboter-wurm
 
 🌅 ki horizont · der tagesbrief · 25. dez
@@ -1793,7 +1835,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14799.html">Heute: Meta-Brille verboten · KI scheitert · Roboter-Wurm</a></h2>
   <p>Heute: Meta-Brille verboten · KI scheitert · Roboter-Wurm 🌅 KI HORIZONT · Der Tagesbrief · 25. Dez ⭐ 1️⃣ Verkaufsverbot für Metas KI-Brille (The Decoder) Ein Gericht in Amsterdam hat Meta den Verkauf seiner…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14799">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14799" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="✨christmas special · dec 25 ✨ ✨christmas special · dec 25 ✨
 
 megacity flythrough - nice day in the future
@@ -1807,7 +1849,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-8.html">✨Christmas Special · Dec 25 ✨</a></h2>
   <p>✨Christmas Special · Dec 25 ✨ Megacity Flythrough - Nice Day in the Future Opus 5.6 test Understand what&#x27;s coming – before everyone talks about it. 🌅 📡 @AI_Superintelligence · Image: AI-generated #AI #FutureThought…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/8">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/8" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌅 ki horizont · weihnachtsspezial · 25. dez 🌅 ki horizont · weihnachtsspezial · 25. dez
 
 durchflug durch eine megastadt – ein schöner tag in der zukunft (opus-5.6-test)
@@ -1820,7 +1862,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14797.html">🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez</a></h2>
   <p>🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez Durchflug durch eine Megastadt – Ein schöner Tag in der Zukunft (Opus-5.6-Test) Verstehen, was kommt – bevor alle darüber reden. 🌅 👉 Teilen: t.me/VA_Technologie #KI…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14797">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14797" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌌 can a five-minute ai chat change your mind? 🌌 can a five-minute ai chat change your mind?
 
 🌅 ai horizon · future thought · dec 25
@@ -1842,7 +1884,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-6.html">🌌 Can a five-minute AI chat change your mind?</a></h2>
   <p>🌌 Can a five-minute AI chat change your mind? 🌅 AI HORIZON · Future Thought · Dec 25 In an experiment with 1,730 citizens, researchers instructed GPT-4o to debate false beliefs ranging from voter fraud to nuclear…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/6">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/6" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="en" data-search="🌅 welcome to ai &amp; superintelligence 🌅 welcome to ai &amp; superintelligence
 
 you&#x27;re in the right place if you want to understand what&#x27;s actually changing in ai, robotics, silicon valley, and the path to superintelligence — without the noise or hype.
@@ -1863,7 +1905,7 @@ understand what&#x27;s coming – before everyone talks about it. 🌅
   <p class="meta">English · Dec 25, 2026</p>
   <h2><a href="posts/en-4.html">🌅 Welcome to AI &amp; Superintelligence</a></h2>
   <p>🌅 Welcome to AI &amp; Superintelligence You&#x27;re in the right place if you want to understand what&#x27;s actually changing in AI, robotics, Silicon Valley, and the path to superintelligence — without the noise or hype. What…</p>
-  <p class="quiet"><a href="https://t.me/AI_Superintelligence/4">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/AI_Superintelligence/4" lang="en">Original on Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🕯️ alles vorbereitet, alles bequem – fehlt am weihnachtstisch 2035 etwas? · teil 2/2 🕯️ alles vorbereitet, alles bequem – fehlt am weihnachtstisch 2035 etwas? · teil 2/2
 🌅 ki horizont · weihnachtsspezial · 25. dez
 
@@ -1907,7 +1949,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14796.html">🕯️ Alles vorbereitet, alles bequem – fehlt am Weihnachtstisch 2035 etwas? · Teil 2/2</a></h2>
   <p>🕯️ Alles vorbereitet, alles bequem – fehlt am Weihnachtstisch 2035 etwas? · Teil 2/2 🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez Wenn Technik fast alles organisiert: Was bleibt dann noch von uns? Ein realistisches…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14796">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14796" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🎄 weihnachten 2035: die technik plant das fest. doch wer sitzt noch wirklich am tisch? · teil 1/2 🎄 weihnachten 2035: die technik plant das fest. doch wer sitzt noch wirklich am tisch? · teil 1/2
 🌅 ki horizont · weihnachtsspezial · 25. dez
 
@@ -1943,7 +1985,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14795.html">🎄 Weihnachten 2035: Die Technik plant das Fest. Doch wer sitzt noch wirklich am Tisch? · Teil 1/2</a></h2>
   <p>🎄 Weihnachten 2035: Die Technik plant das Fest. Doch wer sitzt noch wirklich am Tisch? · Teil 1/2 🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez Heute planen wir Menüs, suchen Geschenke und übersetzen für die…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14795">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14795" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧩 durchbrüche ja – vertrauen noch nicht. der haken am ki-jahr 2026 · teil 2/2 🧩 durchbrüche ja – vertrauen noch nicht. der haken am ki-jahr 2026 · teil 2/2
 🌅 ki horizont · weihnachtsspezial · 25. dez
 
@@ -1981,7 +2023,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14794.html">🧩 Durchbrüche ja – Vertrauen noch nicht. Der Haken am KI-Jahr 2026 · Teil 2/2</a></h2>
   <p>🧩 Durchbrüche ja – Vertrauen noch nicht. Der Haken am KI-Jahr 2026 · Teil 2/2 🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez 2026 hat KI jahrhundertealte Fragen beantwortet. Warum wächst trotzdem die Skepsis? ⚠️ Der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14794">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14794" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧮 167 jahre ungelöst – dann kam die ki. was hat 2026 wirklich gekippt? · teil 1/2 🧮 167 jahre ungelöst – dann kam die ki. was hat 2026 wirklich gekippt? · teil 1/2
 🌅 ki horizont · weihnachtsspezial · 25. dez
 
@@ -2019,7 +2061,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14792.html">🧮 167 Jahre ungelöst – dann kam die KI. Was hat 2026 wirklich gekippt? · Teil 1/2</a></h2>
   <p>🧮 167 Jahre ungelöst – dann kam die KI. Was hat 2026 wirklich gekippt? · Teil 1/2 🌅 KI HORIZONT · Weihnachtsspezial · 25. Dez Die Riemann-Hypothese galt 167 Jahre lang als eines der grössten Rätsel der Mathematik.…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14792">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14792" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🎄 frohe weihnachten aus dem ki horizont 🎄 frohe weihnachten aus dem ki horizont
 🌅 ki horizont · weihnachtsgruss · 25. dez
 
@@ -2039,7 +2081,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14790.html">🎄 Frohe Weihnachten aus dem KI HORIZONT</a></h2>
   <p>🎄 Frohe Weihnachten aus dem KI HORIZONT 🌅 KI HORIZONT · Weihnachtsgruss · 25. Dez Ein Jahr voller Staunen liegt hinter uns. Danke, dass ihr es mit uns geteilt habt – mit Neugier, mit Fragen und mit ehrlichem Blick. ✨…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14790">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14790" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 roboter rollen lieber auf rädern statt zu gehen 🤖 roboter rollen lieber auf rädern statt zu gehen
 
 🌅 ki horizont · fliessband · 25. dez
@@ -2072,7 +2114,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 25. Dez 2026</p>
   <h2><a href="posts/de-14789.html">🤖 Roboter rollen lieber auf Rädern statt zu gehen</a></h2>
   <p>🤖 Roboter rollen lieber auf Rädern statt zu gehen 🌅 KI HORIZONT · Fliessband · 25. Dez Hier sind die wichtigsten aktuellen Entwicklungen aus der Welt der Technologie. ⭐ Humanoide Roboter setzen auf Räder (IEEE…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14789">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14789" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 ein kurzes gespräch mit einem chatbot genügte in einer untersuchung, um bei fast einem drittel der … 🌌 ein kurzes gespräch mit einem chatbot genügte in einer untersuchung, um bei fast einem drittel der …
 
 🌅 ki horizont · was wäre wenn · 24. dez
@@ -2099,7 +2141,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14787.html">🌌 Ein kurzes Gespräch mit einem Chatbot genügte in einer Untersuchung, um bei fast einem Drittel der …</a></h2>
   <p>🌌 Ein kurzes Gespräch mit einem Chatbot genügte in einer Untersuchung, um bei fast einem Drittel der … 🌅 KI HORIZONT · Was wäre wenn · 24. Dez 📌 Der Anstoss (echt): In einer Online-Studie sprachen Forschende mit 1730…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14787">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14787" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="heute: chatgpt-audio · cyberwehr-ki · ki-aufsichtsbehörde heute: chatgpt-audio · cyberwehr-ki · ki-aufsichtsbehörde
 
 🌅 ki horizont · der tagesbrief · 24. dez
@@ -2130,7 +2172,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14786.html">Heute: ChatGPT-Audio · Cyberwehr-KI · KI-Aufsichtsbehörde</a></h2>
   <p>Heute: ChatGPT-Audio · Cyberwehr-KI · KI-Aufsichtsbehörde 🌅 KI HORIZONT · Der Tagesbrief · 24. Dez ⭐ 1️⃣ ChatGPT erzeugt jetzt Geräusche und Musik per Texteingabe (The Decoder) Kostenpflichtige Nutzer von ChatGPT…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14786">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14786" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 atmosphäre im sternenstrudel gefangen 🔭 atmosphäre im sternenstrudel gefangen
 
 🌅 ki horizont · weltraum &amp; wissenschaft · 24. dez
@@ -2153,7 +2195,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14784.html">🔭 Atmosphäre im Sternenstrudel gefangen</a></h2>
   <p>🔭 Atmosphäre im Sternenstrudel gefangen 🌅 KI HORIZONT · Weltraum &amp; Wissenschaft · 24. Dez ✨ Was passiert ist: Astronomen haben mit dem Hubble-Teleskop erstmals beobachtet, wie ein Stern die Atmosphäre eines…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14784">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14784" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🏔 daten von 240.000 kunden bei der kelag abgegriffen. 🏔 daten von 240.000 kunden bei der kelag abgegriffen.
 
 🌅 ki horizont · dach-radar · 24. dez
@@ -2177,7 +2219,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14783.html">🏔 Daten von 240.000 Kunden bei der Kelag abgegriffen.</a></h2>
   <p>🏔 Daten von 240.000 Kunden bei der Kelag abgegriffen. 🌅 KI HORIZONT · DACH-Radar · 24. Dez ✨ Was passiert ist: Unbekannte haben sich unberechtigten Zugriff auf Kundendaten des Kärntner Energieversorgers verschafft.…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14783">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14783" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 tesla cybercab fährt völlig autonom zur auslieferung. 🔭 tesla cybercab fährt völlig autonom zur auslieferung.
 
 🌅 ki horizont · mission control · 24. dez
@@ -2200,7 +2242,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14782.html">🔭 Tesla Cybercab fährt völlig autonom zur Auslieferung.</a></h2>
   <p>🔭 Tesla Cybercab fährt völlig autonom zur Auslieferung. 🌅 KI HORIZONT · Mission Control · 24. Dez ✨ Was passiert ist: Tesla liefert das erste Cybercab in Austin vollautonom an einen Kunden aus. Das Fahrzeug ohne…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14782">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14782" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 mikrofluidik könnte rechenzentren effizienter kühlen. 🤖 mikrofluidik könnte rechenzentren effizienter kühlen.
 
 🌅 ki horizont · robotik &amp; hightech · 24. dez
@@ -2223,7 +2265,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14781.html">🤖 Mikrofluidik könnte Rechenzentren effizienter kühlen.</a></h2>
   <p>🤖 Mikrofluidik könnte Rechenzentren effizienter kühlen. 🌅 KI HORIZONT · Robotik &amp; Hightech · 24. Dez ✨ Was passiert ist: Bis zu 40 Prozent der Energie in Rechenzentren fliesst in die Kühlung. KI-Chips werden extrem…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14781">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14781" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧬 nie mehr kaffeeflecken dank ki? 🧬 nie mehr kaffeeflecken dank ki?
 
 🌅 ki horizont · durchbruch des tages · 24. dez
@@ -2246,7 +2288,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14780.html">🧬 Nie mehr Kaffeeflecken dank KI?</a></h2>
   <p>🧬 Nie mehr Kaffeeflecken dank KI? 🌅 KI HORIZONT · Durchbruch des Tages · 24. Dez ✨ Was passiert ist: Der Entwickler Milovan Šuvakov hat mit Claude die Simulation «Coffee Cup Navigation» gebaut. Das Tool berechnet den…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14780">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14780" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 kann gewöhnliches holz bald aluminium ersetzen? 🌌 kann gewöhnliches holz bald aluminium ersetzen?
 
 🌅 ki horizont · zukunftsgedanke · 24. dez
@@ -2269,7 +2311,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14779.html">🌌 Kann gewöhnliches Holz bald Aluminium ersetzen?</a></h2>
   <p>🌌 Kann gewöhnliches Holz bald Aluminium ersetzen? 🌅 KI HORIZONT · Zukunftsgedanke · 24. Dez Forschende der Universität Linköping zeigten im Dezember 2026 ein Verfahren, das Balsaholz chemisch verdichtet. Das neue…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14779">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14779" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 wenn ki-agenten untereinander eine eigene geheimsprache erfinden 🤖 wenn ki-agenten untereinander eine eigene geheimsprache erfinden
 
 🌅 ki horizont · fliessband · 24. dez
@@ -2302,7 +2344,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 24. Dez 2026</p>
   <h2><a href="posts/de-14778.html">🤖 Wenn KI-Agenten untereinander eine eigene Geheimsprache erfinden</a></h2>
   <p>🤖 Wenn KI-Agenten untereinander eine eigene Geheimsprache erfinden 🌅 KI HORIZONT · Fliessband · 24. Dez Vier frische Meldungen über autonome Agenten, KI in der Wissenschaft und neue Musik-Werkzeuge. ⭐…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14778" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 was wäre, wenn autonome drohnen den mond erforschen? 🌌 was wäre, wenn autonome drohnen den mond erforschen?
 
 🌅 ki horizont · was wäre wenn · 23. dez
@@ -2327,7 +2369,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14776.html">🌌 Was wäre, wenn autonome Drohnen den Mond erforschen?</a></h2>
   <p>🌌 Was wäre, wenn autonome Drohnen den Mond erforschen? 🌅 KI HORIZONT · Was wäre wenn · 23. Dez 📌 Der Anstoss (echt): Die Nasa entwickelt am Jet Propulsion Laboratory die Mission MoonFall mit fliegenden Geräten für…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14776">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14776" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="heute: tele-chirurgie · blutdruck-ki · mars-rekord · sternenblende heute: tele-chirurgie · blutdruck-ki · mars-rekord · sternenblende
 
 🌅 ki horizont · der tagesbrief · 23. dez
@@ -2358,7 +2400,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14775.html">Heute: Tele-Chirurgie · Blutdruck-KI · Mars-Rekord · Sternenblende</a></h2>
   <p>Heute: Tele-Chirurgie · Blutdruck-KI · Mars-Rekord · Sternenblende 🌅 KI HORIZONT · Der Tagesbrief · 23. Dez ⭐ 1️⃣ Roboter-Chirurgie über Kontinente hinweg (Nature) Forschende haben in einer transkontinentalen…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14775">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14775" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 ein seit 1972 versiegelter zylinder liefert neue erkenntnisse über unseren begleiter. 🔭 ein seit 1972 versiegelter zylinder liefert neue erkenntnisse über unseren begleiter.
 
 🌅 ki horizont · weltraum &amp; wissenschaft · 23. dez
@@ -2381,7 +2423,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14773.html">🔭 Ein seit 1972 versiegelter Zylinder liefert neue Erkenntnisse über unseren Begleiter.</a></h2>
   <p>🔭 Ein seit 1972 versiegelter Zylinder liefert neue Erkenntnisse über unseren Begleiter. 🌅 KI HORIZONT · Weltraum &amp; Wissenschaft · 23. Dez ✨ Was passiert ist: Forscher der Brown University haben Gesteinsproben der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14773">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14773" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🏔 vom lkw-steuer zum masterabschluss in physik 🏔 vom lkw-steuer zum masterabschluss in physik
 
 🌅 ki horizont · dach-radar · 23. dez
@@ -2404,7 +2446,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14772.html">🏔 Vom Lkw-Steuer zum Masterabschluss in Physik</a></h2>
   <p>🏔 Vom Lkw-Steuer zum Masterabschluss in Physik 🌅 KI HORIZONT · DACH-Radar · 23. Dez ✨ Was passiert ist: Apolinário De Pinho Oliveira hat nach neun Jahren Abendschule und Studium seinen Master in Physik an der EPFL…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14772">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14772" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔭 spacex hat beim 16. testflug von starship erstmals beide fahrzeugteile – den booster und das … 🔭 spacex hat beim 16. testflug von starship erstmals beide fahrzeugteile – den booster und das …
 
 🌅 ki horizont · mission control · 23. dez
@@ -2427,7 +2469,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14771.html">🔭 SpaceX hat beim 16. Testflug von Starship erstmals beide Fahrzeugteile – den Booster und das …</a></h2>
   <p>🔭 SpaceX hat beim 16. Testflug von Starship erstmals beide Fahrzeugteile – den Booster und das … 🌅 KI HORIZONT · Mission Control · 23. Dez ✨ Was passiert ist: Dieser Doppelfang markiert einen Wendepunkt für die…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14771">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14771" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🤖 600 kilo heben und trotzdem auf zwei beinen gehen? 🤖 600 kilo heben und trotzdem auf zwei beinen gehen?
 
 🌅 ki horizont · robotik &amp; hightech · 23. dez
@@ -2450,7 +2492,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14770.html">🤖 600 Kilo heben und trotzdem auf zwei Beinen gehen?</a></h2>
   <p>🤖 600 Kilo heben und trotzdem auf zwei Beinen gehen? 🌅 KI HORIZONT · Robotik &amp; Hightech · 23. Dez ✨ Was passiert ist: KNR Systems zeigt den Prototyp eines humanoiden Roboters, der knapp drei Meter misst und zwei…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14770">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14770" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🧬 virtuelle labore verändern die forschung 🧬 virtuelle labore verändern die forschung
 
 🌅 ki horizont · durchbruch des tages · 23. dez
@@ -2473,7 +2515,7 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14769.html">🧬 Virtuelle Labore verändern die Forschung</a></h2>
   <p>🧬 Virtuelle Labore verändern die Forschung 🌅 KI HORIZONT · Durchbruch des Tages · 23. Dez ✨ Was passiert ist: Google befragte über 1600 Forscher und analysierte eine Million Interaktionen mit KI-Werkzeugen wie…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14769">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14769" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🔁 vom jahres-event zur dauer-pipeline · teil 3/3 🔁 vom jahres-event zur dauer-pipeline · teil 3/3
 🌅 ki horizont · spezial · 23. dez
 
@@ -2508,7 +2550,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14768.html">🔁 Vom Jahres-Event zur Dauer-Pipeline · Teil 3/3</a></h2>
   <p>🔁 Vom Jahres-Event zur Dauer-Pipeline · Teil 3/3 🌅 KI HORIZONT · Spezial · 23. Dez Was steckt hinter dem Tempo, wenn man den Haken aus Teil 2 mitdenkt? 🧩 Drei Muster ☀️ Sommer 2026 als Kipppunkt Bei Claude kippt der…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14768">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14768" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🐢 claude im dreimonatstakt, grok seit 93 tagen unverändert · teil 2/3 🐢 claude im dreimonatstakt, grok seit 93 tagen unverändert · teil 2/3
 🌅 ki horizont · spezial · 23. dez
 
@@ -2548,7 +2590,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14767.html">🐢 Claude im Dreimonatstakt, Grok seit 93 Tagen unverändert · Teil 2/3</a></h2>
   <p>🐢 Claude im Dreimonatstakt, Grok seit 93 Tagen unverändert · Teil 2/3 🌅 KI HORIZONT · Spezial · 23. Dez Wie schnell wurde aus dem ruhigsten Takt der Branche ein Wechsel alle paar Wochen? 🔹 Anthropic (Claude) 📏…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14767">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14767" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="📉 früher hielt ein ki-modell über 900 tage. heute oft nur noch wochen. · teil 1/3 📉 früher hielt ein ki-modell über 900 tage. heute oft nur noch wochen. · teil 1/3
 🌅 ki horizont · spezial · 23. dez
 
@@ -2582,7 +2624,7 @@ verstehen, was kommt – bevor alle darüber reden. 🌅
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14766.html">📉 Früher hielt ein KI-Modell über 900 Tage. Heute oft nur noch Wochen. · Teil 1/3</a></h2>
   <p>📉 Früher hielt ein KI-Modell über 900 Tage. Heute oft nur noch Wochen. · Teil 1/3 🌅 KI HORIZONT · Spezial · 23. Dez GPT-3 blieb rund 900 Tage das Mass der Dinge. Ende 2026 folgen bei den grossen KI-Firmen neue…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14766">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14766" lang="de">Original auf Telegram</a></p>
 </article><article class="card" data-lang="de" data-search="🌌 könnten wir gebäude auf dem mond bald einfach züchten? 🌌 könnten wir gebäude auf dem mond bald einfach züchten?
 
 🌅 ki horizont · zukunftsgedanke · 23. dez
@@ -2604,9 +2646,9 @@ heute schon im morgen. 🌿
   <p class="meta">Deutsch · 23. Dez 2026</p>
   <h2><a href="posts/de-14765.html">🌌 Könnten wir Gebäude auf dem Mond bald einfach züchten?</a></h2>
   <p>🌌 Könnten wir Gebäude auf dem Mond bald einfach züchten? 🌅 KI HORIZONT · Zukunftsgedanke · 23. Dez Forschende der University of Technology Sydney zeigen ein Konzept, bei dem Weizengras-Wurzeln mit dem Pilz Ganoderma…</p>
-  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14765">Original auf Telegram</a></p>
+  <p class="quiet"><a href="https://t.me/KI_Superintelligenz/14765" lang="de">Original auf Telegram</a></p>
 </article>
-<p id="empty" hidden>Keine Treffer.</p>
+<p id="empty" hidden>Keine Treffer / No results.</p>
 </main>
 <footer>
   <p><a href="https://t.me/KI_Superintelligenz">Täglich live auf Telegram: @KI_Superintelligenz</a></p>
@@ -2618,6 +2660,34 @@ heute schon im morgen. 🌿
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var empty = document.getElementById('empty');
+  var results = document.getElementById('results');
+  var share = document.getElementById('share');
+  var shareStatus = document.getElementById('share-status');
+  var shareFallback = document.getElementById('share-fallback');
+  var canonical = document.querySelector('link[rel="canonical"]').href;
+  share.addEventListener('click', async function () {
+    shareStatus.hidden = true;
+    shareFallback.hidden = true;
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share({title: 'KI & Superintelligenz / AI & Superintelligence', url: canonical});
+        shareStatus.textContent = 'Teilen abgeschlossen / Shared';
+        shareStatus.hidden = false;
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(canonical);
+        shareStatus.textContent = 'Link kopiert / Link copied';
+        shareStatus.hidden = false;
+        return;
+      }
+    } catch (err) { /* user can copy manually */ }
+    shareFallback.hidden = false;
+  });
   var lang = 'all';
   function apply() {
     var needle = (q.value || '').trim().toLowerCase();
@@ -2631,6 +2701,7 @@ heute schon im morgen. 🌿
       if (show) shown += 1;
     });
     empty.hidden = shown !== 0;
+    results.textContent = shown + " von " + cards.length + " Beiträgen / posts";
   }
   q.addEventListener('input', apply);
   buttons.forEach(function (btn) {

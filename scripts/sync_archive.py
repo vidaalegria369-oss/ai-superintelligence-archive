@@ -316,7 +316,32 @@ article p { margin: 0 0 14px; }
 """
 
 
-def page_shell(title: str, description: str, canonical: str, body: str, lang: str) -> str:
+INDEX_CSS = """
+.hero { border:1px solid var(--line); border-radius:18px; background:var(--card); padding:22px 22px 18px; margin-bottom:18px; }
+.eyebrow { color:var(--accent); font:600 0.8rem/1.4 system-ui,sans-serif; letter-spacing:.07em; margin:0 0 10px; }
+.hero h1 { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.035em; line-height:1.12; margin-bottom:8px; }
+.hero .subtitle { color:var(--muted); font-size:1.06rem; margin:0 0 12px; }
+.hero .lead { margin:0 0 9px; }
+.hero .english { color:var(--muted); font-size:0.95rem; margin:0 0 17px; }
+.cta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px; }
+.cta-grid a { display:block; padding:12px 14px; border-radius:9px; text-decoration:none; background:var(--accent); color:white; font:600 .95rem/1.4 system-ui,sans-serif; }
+.cta-grid a span { display:block; font-size:.79rem; font-weight:400; overflow-wrap:anywhere; opacity:.93; }
+.nav-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px; }
+.nav-grid a { background:var(--card); color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font:600 .98rem/1.4 system-ui,sans-serif; }
+.nav-grid a span { display:block; color:var(--muted); font-size:.82rem; font-weight:400; margin-top:3px; }
+.share-line { display:flex; align-items:center; justify-content:space-between; gap:9px; flex-wrap:wrap; }
+.share-line .count { margin:0; color:var(--muted); font:.85rem/1.4 system-ui,sans-serif; }
+.share-line button { font:600 .86rem/1.4 system-ui,sans-serif; border:1px solid var(--line); background:white; color:var(--accent); border-radius:8px; padding:9px 12px; cursor:pointer; }
+.share-status { margin:5px 0 0; color:var(--accent); font:.86rem/1.4 system-ui,sans-serif; overflow-wrap:anywhere; }
+.section-title { margin:8px 0; font-size:1.2rem; }
+.toolbar { margin-bottom:7px; }
+.toolbar input { border-color:#a9a49a; }
+.results { margin:0 0 14px; color:var(--muted); font:.88rem/1.4 system-ui,sans-serif; }
+:focus-visible { outline:3px solid #27664e; outline-offset:3px; }
+@media (max-width:540px) { header { padding-top:18px; } .hero { padding:15px 14px 12px; margin-bottom:12px; } .cta-grid { grid-template-columns:1fr; gap:7px; margin:12px 0 10px; } .cta-grid a { padding:10px 12px; } .nav-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:12px; } .nav-grid a { padding:10px; font-size:.88rem; } .nav-grid a span { font-size:.77rem; } .hero h1 { font-size:1.8rem; } .hero .english { margin-bottom:9px; } .toolbar input { flex-basis:100%; } }
+"""
+
+def page_shell(title: str, description: str, canonical: str, body: str, lang: str, css: str = CSS, og_type: str = "article") -> str:
     return f"""<!DOCTYPE html>
 <html lang="{esc(lang)}">
 <head>
@@ -325,12 +350,12 @@ def page_shell(title: str, description: str, canonical: str, body: str, lang: st
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical)}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canonical)}">
   <meta name="robots" content="index,follow">
-  <style>{CSS}</style>
+  <style>{css}</style>
 </head>
 <body>
 {body}
@@ -354,26 +379,47 @@ def render_index(posts: list[dict]) -> str:
   <p class="meta">{esc(label)} · {esc(format_date(post.get('date',''), lang))}</p>
   <h2><a href="{esc(href)}">{esc(post['title'])}</a></h2>
   <p>{esc(snippet)}</p>
-  <p class="quiet"><a href="{esc(post['url'])}">Original auf Telegram</a></p>
+  <p class="quiet"><a href="{esc(post['url'])}" lang="{esc(lang)}">{esc(CHANNELS[lang]["original"])}</a></p>
 </article>"""
         )
+    count_de = sum(1 for post in posts if post["lang"] == "de")
+    count_en = sum(1 for post in posts if post["lang"] == "en")
     body = f"""<header>
-  <h1>Archiv · KI &amp; Superintelligenz</h1>
-  <p class="lead">Echte Beiträge aus den Kanälen @KI_Superintelligenz und @AI_Superintelligence. Ruhig nachlesen und durchsuchen.</p>
-  <div class="toolbar">
-    <input id="q" type="search" placeholder="Im Archiv suchen" aria-label="Im Archiv suchen">
-    <button type="button" data-filter="all" aria-pressed="true">Alle</button>
-    <button type="button" data-filter="de" aria-pressed="false">Deutsch</button>
-    <button type="button" data-filter="en" aria-pressed="false">English</button>
+  <div class="hero">
+    <p class="eyebrow">VIDA ALEGRIA · TECH &amp; AI NEWSROOM</p>
+    <h1>KI &amp; Superintelligenz</h1>
+    <p class="subtitle" lang="en">AI &amp; Superintelligence</p>
+    <p class="lead">Verstehen, was kommt: KI, Robotik und Forschung. Mit Quellen und Einordnung. Kostenlos.</p>
+    <p class="english" lang="en">Understand what is coming: AI, robotics and research. With sources and context. Free to read.</p>
+    <nav class="cta-grid" aria-label="Telegram-Kanäle / Telegram channels">
+      <a href="https://t.me/KI_Superintelligenz" rel="noopener noreferrer">Auf Telegram folgen · DE<span>@KI_Superintelligenz</span></a>
+      <a href="https://t.me/AI_Superintelligence" rel="noopener noreferrer" lang="en">Follow on Telegram · EN<span>@AI_Superintelligence</span></a>
+    </nav>
+    <div class="share-line">
+      <p class="count">{len(posts)} Beiträge / posts · {count_de} DE · {count_en} EN</p>
+      <button type="button" id="share">Link teilen / Share link</button>
+    </div>
+    <p id="share-status" class="share-status" role="status" aria-live="polite" hidden></p>
+    <p id="share-fallback" class="share-status" hidden>Link manuell kopieren / Copy manually: <a href="{esc(SITE_URL + "/")}">{esc(SITE_URL + "/")}</a></p>
   </div>
+  <nav class="nav-grid" aria-label="Wissen / Knowledge">
+    <a href="tools/">KI-Tools / AI tools<span>Werkzeuge entdecken / Discover tools</span></a>
+    <a href="glossar/">KI-Glossar / AI glossary<span>Begriffe verstehen / Learn key terms</span></a>
+  </nav>
+  <h2 class="section-title">Beiträge entdecken / Explore stories</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Suchen / Search" aria-label="Im Archiv suchen / Search the archive">
+    <button type="button" data-filter="all" aria-pressed="true">Alle / All</button>
+    <button type="button" data-filter="de" aria-pressed="false">Deutsch</button>
+    <button type="button" data-filter="en" aria-pressed="false" lang="en">English</button>
+  </div>
+  <p class="results" id="results" role="status" aria-live="polite">{len(posts)} von {len(posts)} Beiträgen / posts</p>
   <!-- tool-verzeichnis -->
-  <p class="quiet"><a href="tools/">KI-Tool-Verzeichnis · AI Tool Directory</a></p>
   <!-- ki-glossar -->
-  <p class="quiet"><a href="glossar/">KI-Glossar · AI Glossary</a></p>
 </header>
 <main id="list">
 {''.join(cards)}
-<p id="empty" hidden>Keine Treffer.</p>
+<p id="empty" hidden>Keine Treffer / No results.</p>
 </main>
 <footer>
   <p><a href="https://t.me/KI_Superintelligenz">Täglich live auf Telegram: @KI_Superintelligenz</a></p>
@@ -385,6 +431,34 @@ def render_index(posts: list[dict]) -> str:
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var empty = document.getElementById('empty');
+  var results = document.getElementById('results');
+  var share = document.getElementById('share');
+  var shareStatus = document.getElementById('share-status');
+  var shareFallback = document.getElementById('share-fallback');
+  var canonical = document.querySelector('link[rel="canonical"]').href;
+  share.addEventListener('click', async function () {{
+    shareStatus.hidden = true;
+    shareFallback.hidden = true;
+    try {{
+      if (typeof navigator.share === 'function') {{
+        await navigator.share({{title: 'KI & Superintelligenz / AI & Superintelligence', url: canonical}});
+        shareStatus.textContent = 'Teilen abgeschlossen / Shared';
+        shareStatus.hidden = false;
+        return;
+      }}
+    }} catch (err) {{
+      if (err && err.name === 'AbortError') return;
+    }}
+    try {{
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {{
+        await navigator.clipboard.writeText(canonical);
+        shareStatus.textContent = 'Link kopiert / Link copied';
+        shareStatus.hidden = false;
+        return;
+      }}
+    }} catch (err) {{ /* user can copy manually */ }}
+    shareFallback.hidden = false;
+  }});
   var lang = 'all';
   function apply() {{
     var needle = (q.value || '').trim().toLowerCase();
@@ -398,6 +472,7 @@ def render_index(posts: list[dict]) -> str:
       if (show) shown += 1;
     }});
     empty.hidden = shown !== 0;
+    results.textContent = shown + " von " + cards.length + " Beiträgen / posts";
   }}
   q.addEventListener('input', apply);
   buttons.forEach(function (btn) {{
@@ -411,11 +486,13 @@ def render_index(posts: list[dict]) -> str:
 </script>
 """
     return page_shell(
-        "Archiv · KI & Superintelligenz",
-        "Durchsuchbares Archiv der echten Beiträge von @KI_Superintelligenz und @AI_Superintelligence.",
+        "KI & Superintelligenz | AI & Superintelligence – Archiv",
+        "KI, Robotik und Forschung: kostenlose deutsch-englische Telegram-Meldungen mit Quellen und Einordnung. Search AI, robotics and research briefings.",
         SITE_URL + "/",
         body,
         "de",
+        CSS + INDEX_CSS,
+        "website",
     )
 
 
