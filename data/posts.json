@@ -1214,9 +1214,12 @@
       "title": "🔭 Autonome KI-Agenten haben erstmals ein Sieger-Modell für einen bedeutenden Kosmologie-Wettbewerb …",
       "text": "🔭 Autonome KI-Agenten haben erstmals ein Sieger-Modell für einen bedeutenden Kosmologie-Wettbewerb …\n\n• Weltraum & Wissenschaft • 29.Dez\n\n✨ Was passiert ist:\nEin Forscherteam der Universität Cambridge und der ENS Paris hat bei der FAIR Universe Competition einen Wettbewerb gewonnen. Für die Analyse von stark durch Gravitation verzerrten Weltraumbildern nutzten die Wissenschaftler ein Modell, das sie nicht selbst programmierten. Stattdessen bauten autonome KI-Agenten die Architektur des Systems. Das überrascht, weil das Team selbst keine Experten für die Auswertung dieser astronomischen Bilddaten war. Die Ergebnisse wurden am 15.\n\n💡 Was ist dein Nutzen in Zukunft?\nWissenschaftliche Datenanalysen lassen sich künftig auch in Fachgebieten durchführen, in denen du kein Spezialist bist. Achte darauf, KI-Agenten stets gezielt zu leiten und ihre Ergebnisse kritisch zu prüfen.\n\nBild: KI-generiert\n📡 @KI_Superintelligenz",
       "links": [
-        "https://t.me/KI_Superintelligenz"
+        "https://t.me/KI_Superintelligenz",
+        "https://www.space.com/technology/ai-agents-helped-researchers-beat-human-competitors-in-top-cosmology-contest"
       ],
-      "sources": [],
+      "sources": [
+        "https://www.space.com/technology/ai-agents-helped-researchers-beat-human-competitors-in-top-cosmology-contest"
+      ],
       "url": "https://t.me/KI_Superintelligenz/14848"
     },
     {
@@ -1297,9 +1300,12 @@
       "title": "Teil 1/3: Nvidias Riesenmodell: Was stimmt und was ist Hype",
       "text": "Teil 1/3: Nvidias Riesenmodell: Was stimmt und was ist Hype\n• KI-Modelle • 30.Dez\n\nAuf X macht ein Post die Runde: Nvidias neues Modell schlage Claude und GPT überall, sei in 72 Stunden entstanden und komme im Februar gratis. Wir haben nachgeprüft. Belegt ist: Nvidia-Forscher George Grigorev bestätigt ein Flaggschiff mit rund 2 Billionen Parametern, davon 100 Milliarden gleichzeitig aktiv. Es soll später im Jahr 2027 erscheinen, nicht im Februar. Nicht belegt ist der Sieg über Claude und GPT. Im Gegenteil: Im Intelligence Index von Artificial Analysis lag Nvidias bestes Sprachmodell am 26. Dezember bei 13 Punkten, das beste von Anthropic bei 65. Für die «72 Stunden» gibt es keine Quelle.\n\nWas ist dein Nutzen in Zukunft? Grosse Zahlen sind oft echt, Sieger-Behauptungen selten. Ein Blick auf die Quelle spart dir Fehlurteile.\n\n📡 @KI_Superintelligenz",
       "links": [
-        "https://t.me/KI_Superintelligenz"
+        "https://t.me/KI_Superintelligenz",
+        "https://wccftech.com/nvidia-2t-parameter-nemotron-model-2027-launch/"
       ],
-      "sources": [],
+      "sources": [
+        "https://wccftech.com/nvidia-2t-parameter-nemotron-model-2027-launch/"
+      ],
       "url": "https://t.me/KI_Superintelligenz/14855"
     },
     {
@@ -1310,9 +1316,12 @@
       "title": "Teil 2/3: Warum Nvidia sein Modell verschenken kann",
       "text": "Teil 2/3: Warum Nvidia sein Modell verschenken kann\n• KI-Modelle • 30.Dez\n\nOpenAI und Anthropic verdienen an jeder Anfrage. Nvidia verdient an den Chips, auf denen die Modelle laufen. Darum kann Nvidia offene Modelle gratis herausgeben. 26 Milliarden Dollar sollen über fünf Jahre in offene Modelle fliessen; die Zahl stammt aus einer Nvidia-Meldung, über die Wired berichtet hat. Zudem hat Nvidia angekündigt, Hugging Face für 12,9 Milliarden Dollar zu kaufen. Abgeschlossen ist der Kauf noch nicht, weil US-Senatoren eine Kartellprüfung verlangen.\n\nWas ist dein Nutzen in Zukunft? Starke Gratis-Modelle drücken die Preise für KI-Dienste. Gleichzeitig kontrolliert ein einziger Konzern immer mehr: Chips, Modelle und die Plattform dazu.\n\n📡 @KI_Superintelligenz",
       "links": [
-        "https://t.me/KI_Superintelligenz"
+        "https://t.me/KI_Superintelligenz",
+        "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
       ],
-      "sources": [],
+      "sources": [
+        "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
+      ],
       "url": "https://t.me/KI_Superintelligenz/14856"
     },
     {
@@ -1323,9 +1332,12 @@
       "title": "Teil 3/3: Sind OpenAI, Google und Anthropic jetzt erledigt?",
       "text": "Teil 3/3: Sind OpenAI, Google und Anthropic jetzt erledigt?\n• KI-Modelle • 30.Dez\n\nKurz: nein. Nvidias Sprachmodelle liegen heute klar hinter den besten von Anthropic, OpenAI und Google. Ob Nemotron 4 aufholt, zeigen erst unabhängige Tests nach dem Start 2027. Offene Modelle, deren Gewichte jeder herunterladen kann, werden aber stärker.\n\nWas ist dein Nutzen in Zukunft? Ab 2027 gibt es wohl mehr gute KI ohne Abo. Wer jetzt lernt, offene Modelle zu nutzen, ist früh dabei.\n\n📡 @KI_Superintelligenz",
       "links": [
-        "https://t.me/KI_Superintelligenz"
+        "https://t.me/KI_Superintelligenz",
+        "https://dealroom.co/news/185343-nvidia-aims-to-be-a-frontier-ai-model-company-but-trails-in-language/"
       ],
-      "sources": [],
+      "sources": [
+        "https://dealroom.co/news/185343-nvidia-aims-to-be-a-frontier-ai-model-company-but-trails-in-language/"
+      ],
       "url": "https://t.me/KI_Superintelligenz/14857"
     },
     {
@@ -2104,9 +2116,12 @@
       "title": "Part 1/3: Nvidia's giant model: what's true and what's hype",
       "text": "Part 1/3: Nvidia's giant model: what's true and what's hype\n• AI Models • Dec 30\n\nA post is making the rounds on X: Nvidia's new model supposedly beats Claude and GPT across the board, was created in 72 hours and will be available for free in February. We checked the facts. What is confirmed: Nvidia researcher George Grigorev confirms a flagship model with around 2 trillion parameters, 100 billion of which are active at the same time. It is expected to appear later in 2027, not in February. The claim that it beats Claude and GPT is not confirmed. On the contrary: in Artificial Analysis' Intelligence Index on December 26, Nvidia's best language model scored 13 points, while Anthropic's best scored 65. There is no source for the \"72 hours\".\n\nWhat's in it for you in the future? Big numbers are often real; claims of victory rarely are. A look at the source saves you from misjudging a situation.\n\n📡 @AI_Superintelligence",
       "links": [
-        "https://t.me/AI_Superintelligence"
+        "https://t.me/AI_Superintelligence",
+        "https://wccftech.com/nvidia-2t-parameter-nemotron-model-2027-launch/"
       ],
-      "sources": [],
+      "sources": [
+        "https://wccftech.com/nvidia-2t-parameter-nemotron-model-2027-launch/"
+      ],
       "url": "https://t.me/AI_Superintelligence/61"
     },
     {
@@ -2117,9 +2132,12 @@
       "title": "Part 2/3: Why Nvidia can give its model away",
       "text": "Part 2/3: Why Nvidia can give its model away\n• AI Models • Dec 30\n\nOpenAI and Anthropic earn money on every request. Nvidia earns money on the chips the models run on. That's why Nvidia can release open models for free. $26 billion is reportedly set to go into open models over five years; the figure comes from an Nvidia announcement reported by Wired. Nvidia has also announced that it will buy Hugging Face for $12.9 billion. The purchase has not yet been completed because US senators are demanding an antitrust review.\n\nWhat's in it for you in the future? Strong free models push down prices for AI services. At the same time, a single corporation controls more and more: the chips, the models and the platform that comes with them.\n\n📡 @AI_Superintelligence",
       "links": [
-        "https://t.me/AI_Superintelligence"
+        "https://t.me/AI_Superintelligence",
+        "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
       ],
-      "sources": [],
+      "sources": [
+        "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
+      ],
       "url": "https://t.me/AI_Superintelligence/62"
     },
     {
@@ -2130,9 +2148,12 @@
       "title": "Part 3/3: Are OpenAI, Google and Anthropic finished now?",
       "text": "Part 3/3: Are OpenAI, Google and Anthropic finished now?\n• AI Models • Dec 30\n\nShort answer: no. Nvidia's language models currently lag clearly behind the best ones from Anthropic, OpenAI and Google. Only independent tests after the 2027 launch will show whether Nemotron 4 catches up. Open models, whose weights anyone can download, are getting stronger, though.\n\nWhat's in it for you in the future? From 2027, there will probably be more good AI available without a subscription. If you learn to use open models now, you'll be among the early adopters.\n\n📡 @AI_Superintelligence",
       "links": [
-        "https://t.me/AI_Superintelligence"
+        "https://t.me/AI_Superintelligence",
+        "https://dealroom.co/news/185343-nvidia-aims-to-be-a-frontier-ai-model-company-but-trails-in-language/"
       ],
-      "sources": [],
+      "sources": [
+        "https://dealroom.co/news/185343-nvidia-aims-to-be-a-frontier-ai-model-company-but-trails-in-language/"
+      ],
       "url": "https://t.me/AI_Superintelligence/63"
     }
   ]
