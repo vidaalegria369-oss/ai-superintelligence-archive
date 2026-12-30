@@ -32,6 +32,14 @@ h1 { font-size: 1.8rem; line-height:1.2; margin: 0 0 8px; font-weight: 600; }
 footer { padding: 18px 0 36px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.92rem; }
 article p { margin: 0 0 14px; }
 .sources { padding-left: 18px; }
+
+header, main, footer { overflow-wrap: anywhere; }
+article a { overflow-wrap: anywhere; word-break: normal; }
+a:focus-visible { outline:3px solid #27664e; outline-offset:3px; }
+@media (max-width:540px) {
+  header .meta a, article .quiet a { display:inline-block; max-width:100%; min-height:44px; padding:10px 0; }
+  article li > a { display:block; max-width:100%; min-height:44px; padding:10px 0; }
+}
 </style>
 </head>
 <body>

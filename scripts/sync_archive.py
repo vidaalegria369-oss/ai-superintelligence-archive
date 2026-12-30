@@ -317,6 +317,17 @@ article p { margin: 0 0 14px; }
 """
 
 
+ARTICLE_CSS = CSS + """
+header, main, footer { overflow-wrap: anywhere; }
+article a { overflow-wrap: anywhere; word-break: normal; }
+a:focus-visible { outline:3px solid #27664e; outline-offset:3px; }
+@media (max-width:540px) {
+  header .meta a, article .quiet a { display:inline-block; max-width:100%; min-height:44px; padding:10px 0; }
+  article li > a { display:block; max-width:100%; min-height:44px; padding:10px 0; }
+}
+"""
+
+
 INDEX_CSS = """
 .hero { border:1px solid var(--line); border-radius:18px; background:var(--card); padding:22px 22px 18px; margin-bottom:18px; }
 .eyebrow { color:var(--accent); font:600 0.8rem/1.4 system-ui,sans-serif; letter-spacing:.07em; margin:0 0 10px; }
@@ -557,7 +568,7 @@ def render_post(post: dict) -> str:
   <p>📡 @{esc(cfg['username'])}</p>
 </footer>
 """
-    return page_shell(post["title"], description_of(post["text"]), canonical, body, lang)
+    return page_shell(post["title"], description_of(post["text"]), canonical, body, lang, css=ARTICLE_CSS)
 
 
 def write_sitemap(posts: list[dict]) -> int:
