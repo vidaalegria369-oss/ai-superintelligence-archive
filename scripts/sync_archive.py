@@ -8,6 +8,7 @@ Bereits gespeicherte Beitraege werden zusammengefuehrt und nie geloescht.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -578,6 +579,75 @@ def write_sitemap(posts: list[dict]) -> int:
     return len(urls)
 
 
+# Seven original Telegram source buttons, native readback stored privately.
+# Activate this exact map only with release approval; no native scraping here.
+VERIFIED_SOURCE_BUTTONS = {
+    ("de", 14848): ("9be450bc0815d9175d086d5781dcce087e460e8f3a1de591ea8654a90eba9f31", "https://www.space.com/technology/ai-agents-helped-researchers-beat-human-competitors-in-top-cosmology-contest"),
+    ("de", 14855): ("e27f8572bd612311e6b42e848704a86b80dc5a72680f0968b82a00b97de3be47", "https://wccftech.com/nvidia-2t-parameter-nemotron-model-2027-launch/"),
+    ("de", 14856): ("8e8e7dbea92a0323025e471cd4afbd030ce418c858558027a4aef6869f5661c1", "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"),
+    ("de", 14857): ("90d5d78f26158f1fc07a667c08f84050a0041a59483b9213849bf2471db87a55", "https://dealroom.co/news/185343-nvidia-aims-to-be-a-frontier-ai-model-company-but-trails-in-language/"),
+    ("en", 61): ("4969097fb100e6e279b4b6d65946e36718bcf0e73b6d2ce819ef35fe28a1478b", "https://wccftech.com/nvidia-2t-parameter-nemotron-model-2027-launch/"),
+    ("en", 62): ("0e5a388264eae21949b601fa87df2d7f78ec6516b34e923f5ae2e0138d6fe590", "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"),
+    ("en", 63): ("11b21d58bc8d879c5635e727c2bc89c1c96941d1c322f3fd316751e31724073c", "https://dealroom.co/news/185343-nvidia-aims-to-be-a-frontier-ai-model-company-but-trails-in-language/"),
+}
+_SOURCE_IMMUTABLE_FIELDS = ("lang", "id", "channel", "date", "title", "text", "url")
+
+
+def _source_button_hash(post: dict) -> str:
+    raw = json.dumps({k: post[k] for k in _SOURCE_IMMUTABLE_FIELDS},
+                     ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _source_button_checked(post: dict, key: tuple[str, int], spec: tuple[str, str]) -> bool:
+    """Exact known text identity and one of the two allowed source metadata states."""
+    lang, post_id = key
+    prior_hash, source = spec
+    channel = CHANNELS[lang]["username"]
+    bare = f"https://t.me/{channel}"
+    return (
+        type(post.get("id")) is int and post.get("id") == post_id and
+        post.get("lang") == lang and post.get("channel") == channel and
+        post.get("url") == f"{bare}/{post_id}" and
+        _source_button_hash(post) == prior_hash and
+        ((post.get("links") == [bare] and post.get("sources") == []) or
+         (post.get("links") == [bare, source] and post.get("sources") == [source]))
+    )
+
+
+def apply_verified_source_buttons(merged: list[dict], previous: list[dict]) -> tuple[list[dict], tuple[str, ...]]:
+    """Add only seven exact public source URLs; retain prior row on recrawl drift."""
+    wanted = set(VERIFIED_SOURCE_BUTTONS)
+    current = {}
+    prior = {}
+    for rows, found in ((merged, current), (previous, prior)):
+        for p in rows:
+            key = (p["lang"], p["id"])
+            if key not in wanted:
+                continue
+            if key in found:
+                raise ValueError("SOURCE_BUTTON_DUPLICATE_POST")
+            found[key] = p
+    if set(current) != wanted or set(prior) != wanted:
+        raise ValueError("SOURCE_BUTTON_REQUIRED_ID_MISSING")
+    candidates = {}
+    holds = []
+    for key, spec in VERIFIED_SOURCE_BUTTONS.items():
+        old = prior[key]
+        new = current[key]
+        # The approved previous canonical text and source state must match.
+        # Do not attach stored source evidence to changed text.
+        if not _source_button_checked(old, key, spec):
+            raise ValueError("SOURCE_BUTTON_PRIOR_SHA_OR_METADATA_MISMATCH")
+        if not _source_button_checked(new, key, spec):
+            new = old
+            holds.append(f"{key[0]}:{key[1]}")
+        bare = f"https://t.me/{CHANNELS[key[0]]['username']}"
+        candidates[key] = dict(new, links=[bare, spec[1]], sources=[spec[1]])
+    # Never mutate inputs; unrelated rows unchanged.
+    return [candidates.get((p["lang"], p["id"]), p) for p in merged], tuple(holds)
+
+
 def main() -> int:
     fresh = []
     stats = {}
@@ -586,7 +656,11 @@ def main() -> int:
         fresh.extend(posts)
         stats[lang] = st
         print(f"{lang}: {st['text_posts']} Textbeiträge aus {st['pages']} Seiten, {st['skipped_service']} Service-Hinweise übersprungen")
-    merged = merge(load_existing(), fresh)
+    previous = load_existing()
+    merged = merge(previous, fresh)
+    merged, source_button_holds = apply_verified_source_buttons(merged, previous)
+    if source_button_holds:
+        print("SOURCE_BUTTON_RECRAWL_DRIFT_HOLD: " + ",".join(source_button_holds))
     DATA.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
