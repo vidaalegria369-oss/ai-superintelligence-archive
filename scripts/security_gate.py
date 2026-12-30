@@ -24,7 +24,7 @@ APPROVED={
  'tools/index.html':('091f631f3c5885ccf6be370e0316e5d3f5ade2c609114906755c7e382a52d22a','d05a5cb6d129112349e41a959a4d2c50612a27c6601f5b7a2e1cf71a57b84f0f','tools-data'),
  'glossar/index.html':('5eb92ad575ecf7d2599db7466427b0f1d6b95e6dca862e3a9bbad24168b2bc5c','88423f60cff667910a43418c7607672e6a1fb2c59a731b07fd65bfc0a4440a59','glossary-data'),
 }
-ART=('ccb5bc47c2c291f366fe36325cec7d76e3d966945f6d5c94905fcdedca167068',None,None)
+ART=('77fe7f877eaf99ab43c96f7baed2585f7c161664a4206242926a366eb2eb3ecb',None,None)
 SECRET_QUERY={'token','access_token','refresh_token','api_key','apikey','key','secret','password','auth','authorization','sig','signature'}
 EXTRA_PATTERNS=(re.compile(r'\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b'),re.compile(r'(?i)\bbearer [a-z0-9_.~-]{24,}\b'),re.compile(r'(?i)(?:api[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|password|passwd|private[_-]?key)\s*["\']?\s*[:=]\s*["\'][A-Za-z0-9_./+=-]{12,}["\']'),re.compile(r'(?i)https?://(?:drive|docs)\.google\.com/'),re.compile(r'\bCH\d{2}(?:[\s-]?\d){5}(?:[\s-]?[A-Z0-9]){12}\b'),re.compile(r'\b756[ .-]?\d{4}[ .-]?\d{4}[ .-]?\d{2}\b'),re.compile(r'(?<!\d)(?:\+41|0041)\s?[1-9]\d(?:[\s.-]?\d){7}(?!\d)'),re.compile(r'(?i)\b[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}\b'))
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
