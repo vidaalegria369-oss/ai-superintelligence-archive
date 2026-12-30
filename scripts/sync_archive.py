@@ -496,11 +496,36 @@ def render_index(posts: list[dict]) -> str:
     )
 
 
+# Channel navigation is not a separate source. Keep the historical JSON and
+# original post text untouched; classify only the links shown in the article.
+CHANNEL_NAV_HANDLES = frozenset(
+    {"va_technologie", *(cfg["username"].lower() for cfg in CHANNELS.values())}
+)
+
+
+def is_channel_navigation_url(href: str) -> bool:
+    # Exact bare channel/preview URLs only. Never discard message permalinks,
+    # other Telegram channels, or links merely containing a channel name.
+    if not isinstance(href, str) or re.search(r"[\x00-\x20\x7f\\]", href):
+        return False
+    try:
+        url = urlsplit(href)
+    except ValueError:
+        return False
+    if url.scheme.lower() not in {"http", "https"} or url.netloc.lower() != "t.me":
+        return False
+    if url.query or url.fragment:
+        return False
+    match = re.fullmatch(r"/(?:s/)?([a-z0-9_]+)/?", url.path, re.IGNORECASE | re.ASCII)
+    return bool(match and match.group(1).lower() in CHANNEL_NAV_HANDLES)
+
+
 def render_post(post: dict) -> str:
     lang = post["lang"]
     cfg = CHANNELS[lang]
     canonical = f"{SITE_URL}/posts/{lang}-{post['id']}.html"
-    sources = post.get("sources") or []
+    sources = [href for href in (post.get("sources") or [])
+               if not is_channel_navigation_url(href)]
     source_html = ""
     if sources:
         items = "\n".join(
@@ -508,6 +533,12 @@ def render_post(post: dict) -> str:
             for href in sources
         )
         source_html = f"<h2>{esc(cfg['source'])}</h2>\n<ul class=\"sources\">\n{items}\n</ul>"
+    else:
+        # Absence in this archive is not proof that the original had no source.
+        notice = ("Keine separate Quellenverlinkung im Archiv belegt."
+                  if lang == "de" else
+                  "No separate source link is evidenced in the archive.")
+        source_html = f"<h2>{esc(cfg['source'])}</h2>\n<p class=\"quiet\">{esc(notice)}</p>"
     body = f"""<header>
   <p class="meta"><a href="../index.html">{esc(cfg['archive'])}</a></p>
   <p class="meta">{esc(cfg['label'])} · {esc(format_date(post.get('date',''), lang))}</p>
