@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-31",
   "terms": [
     {
       "id": "algorithmus",
@@ -260,6 +260,16 @@
       "explain_en": "Training is the learning phase of an AI: the model sees a very large number of examples and adjusts its internal values so that its answers improve. What it learns depends strongly on the quality of that data.",
       "example_post_url": "https://t.me/KI_Superintelligenz/14767",
       "added_date": "2026-12-27"
+    },
+    {
+      "id": "world-model",
+      "term_de": "World Model (Weltmodell)",
+      "term_en": "World model",
+      "category": "Modelle & Training",
+      "explain_de": "Ein World Model ist ein KI-Modell, das lernt, wie sich eine Umgebung verhält und was als Nächstes passieren könnte. Damit können Roboter oder Programme Handlungen planen, bevor sie sie ausführen.",
+      "explain_en": "A world model is an AI model that learns how an environment behaves and what might happen next. This lets robots or programs plan actions before carrying them out.",
+      "example_post_url": "https://t.me/AI_Superintelligence/71",
+      "added_date": "2026-12-31"
     }
   ]
 }
